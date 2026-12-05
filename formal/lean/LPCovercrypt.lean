@@ -1,2 +1,5 @@
 import LPCovercrypt.Static
 import LPCovercrypt.Migration
+import LPCovercrypt.Properties
+import LPCovercrypt.Executable
+import LPCovercrypt.Translation

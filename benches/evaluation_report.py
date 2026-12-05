@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Merge Covercrypt/LP-Covercrypt CSV files and generate paper table values."""
+"""Validate the main-text shared-domain authorization corpus (no cost reporting)."""
 
 from __future__ import annotations
 
@@ -10,7 +10,6 @@ import platform
 import subprocess
 from collections import defaultdict
 from pathlib import Path
-from statistics import fmean, median
 
 
 EXPECTED = {
@@ -78,11 +77,6 @@ def ciphertext_rights(
     return compiled
 
 
-def average_us(rows: list[dict[str, str]], variant: str) -> float:
-    """Unweighted mean of the fixed-count timed-loop mean for each policy pair."""
-    return fmean(float(row[f"{variant}_mean_ns"]) for row in rows) / 1_000.0
-
-
 def command_output(command: list[str], fallback: str = "unknown") -> str:
     try:
         return subprocess.check_output(command, text=True).strip()
@@ -148,13 +142,6 @@ def main() -> None:
         raise ValueError("Covercrypt rows do not match the requested scenario")
     if {row["scenario"] for row in lp.values()} != {args.scenario}:
         raise ValueError("LP-Covercrypt rows do not match the requested scenario")
-
-    cover_iterations = {int(row["iterations"]) for row in cover.values()}
-    lp_iterations = {int(row["iterations"]) for row in lp.values()}
-    if len(cover_iterations) != 1 or cover_iterations != lp_iterations:
-        raise ValueError(
-            "all policy pairs and both variants must use one identical iteration count"
-        )
 
     cover_x = ciphertext_rights(cover, "Covercrypt")
     lp_x = ciphertext_rights(lp, "LP-Covercrypt")
@@ -252,8 +239,6 @@ def main() -> None:
                 "lp_rights": lp_row["user_rights"],
                 "covercrypt_outcome": c_outcome,
                 "lp_outcome": lp_outcome,
-                "covercrypt_mean_ns": c_row["mean_ns"],
-                "lp_mean_ns": lp_row["mean_ns"],
             }
         )
 
@@ -287,120 +272,21 @@ def main() -> None:
             f"unexpected={len(grouped['unexpected'])}"
         )
 
-    user_metrics: dict[str, tuple[str, int, int, int, int]] = {}
+    user_metrics: dict[str, tuple[str, int, int]] = {}
     for row in merged:
-        pair = (row["enc_ap"], row["user_ap"])
-        metrics = (
-            row["y_relation"],
-            int(row["covercrypt_rights"]),
-            int(row["lp_rights"]),
-            int(cover[pair]["user_key_bytes"]),
-            int(lp[pair]["user_key_bytes"]),
-        )
+        metrics = (row["y_relation"], int(row["covercrypt_rights"]), int(row["lp_rights"]))
         previous = user_metrics.setdefault(row["user_ap"], metrics)
         if previous != metrics:
-            raise ValueError(f"inconsistent key metrics for {row['user_ap']!r}")
-
-    ciphertext_metrics: dict[str, tuple[int, int]] = {}
-    for row in merged:
-        pair = (row["enc_ap"], row["user_ap"])
-        metrics = (
-            int(cover[pair]["ciphertext_bytes"]),
-            int(lp[pair]["ciphertext_bytes"]),
-        )
-        previous = ciphertext_metrics.setdefault(row["enc_ap"], metrics)
-        if previous != metrics:
-            raise ValueError(
-                f"inconsistent ciphertext sizes for {row['enc_ap']!r}"
-            )
-
-    all_user_metrics = list(user_metrics.values())
-    different_user_metrics = [
-        metrics for metrics in all_user_metrics if metrics[0] == "different"
-    ]
-    if len(all_user_metrics) != 79 or len(different_user_metrics) != 43:
+            raise ValueError(f"inconsistent key-right counts for {row['user_ap']!r}")
+    if len(user_metrics) != 79 or sum(m[0] == "different" for m in user_metrics.values()) != 43:
         raise ValueError("unexpected unique user-policy counts")
-
-    def reduction_percent(baseline: float, lp: float) -> float:
-        return round((baseline - lp) / baseline * 100, 2)
-
-    cover_rights_all = fmean(row[1] for row in all_user_metrics)
-    lp_rights_all = fmean(row[2] for row in all_user_metrics)
-    cover_rights_different = fmean(row[1] for row in different_user_metrics)
-    lp_rights_different = fmean(row[2] for row in different_user_metrics)
-    cover_key_bytes_all = fmean(row[3] for row in all_user_metrics)
-    lp_key_bytes_all = fmean(row[4] for row in all_user_metrics)
-    cover_key_bytes_different = fmean(row[3] for row in different_user_metrics)
-    lp_key_bytes_different = fmean(row[4] for row in different_user_metrics)
-    cover_ciphertext_bytes = fmean(row[0] for row in ciphertext_metrics.values())
-    lp_ciphertext_bytes = fmean(row[1] for row in ciphertext_metrics.values())
-    compiled_policy_and_sizes = {
-        "unique_user_policies": len(all_user_metrics),
-        "different_y_user_policies": len(different_user_metrics),
-        "mean_rights_all": {
-            "covercrypt": round(cover_rights_all, 2),
-            "lp": round(lp_rights_all, 2),
-            "reduction_percent": reduction_percent(cover_rights_all, lp_rights_all),
-        },
-        "mean_rights_different_y": {
-            "covercrypt": round(cover_rights_different, 2),
-            "lp": round(lp_rights_different, 2),
-            "reduction_percent": reduction_percent(
-                cover_rights_different, lp_rights_different
-            ),
-        },
-        "median_rights_different_y": {
-            "covercrypt": round(median(row[1] for row in different_user_metrics), 2),
-            "lp": round(median(row[2] for row in different_user_metrics), 2),
-        },
-        "mean_user_key_bytes_all": {
-            "covercrypt": round(cover_key_bytes_all, 2),
-            "lp": round(lp_key_bytes_all, 2),
-            "reduction_percent": reduction_percent(
-                cover_key_bytes_all, lp_key_bytes_all
-            ),
-        },
-        "mean_user_key_bytes_different_y": {
-            "covercrypt": round(cover_key_bytes_different, 2),
-            "lp": round(lp_key_bytes_different, 2),
-            "reduction_percent": reduction_percent(
-                cover_key_bytes_different, lp_key_bytes_different
-            ),
-        },
-        "mean_ciphertext_bytes": {
-            "covercrypt": round(cover_ciphertext_bytes, 2),
-            "lp": round(lp_ciphertext_bytes, 2),
-            "reduction_percent": reduction_percent(
-                cover_ciphertext_bytes, lp_ciphertext_bytes
-            ),
-        },
-    }
-
     same_outcomes = {}
-    for outcome in ["success", "failure"]:
+    for outcome in ("success", "failure"):
         rows = [row for row in same if row["oracle_outcome"] == outcome]
         if any(row["covercrypt_outcome"] != outcome for row in rows):
             raise ValueError(f"same-Y {outcome} outcomes differ between variants")
-        lp_us = average_us(rows, "lp")
-        cover_us = average_us(rows, "covercrypt")
-        same_outcomes[outcome] = {
-            "pairs": len(rows),
-            "lp_us": round(lp_us, 2),
-            "covercrypt_us": round(cover_us, 2),
-            "reduction_percent": round((cover_us - lp_us) / cover_us * 100, 2),
-        }
-
-    group_results = {}
-    for name in result_pairs:
-        rows = grouped[name]
-        lp_us = average_us(rows, "lp")
-        cover_us = average_us(rows, "covercrypt")
-        group_results[name] = {
-            "pairs": len(rows),
-            "lp_us": round(lp_us, 2),
-            "covercrypt_us": round(cover_us, 2),
-            "reduction_percent": round((cover_us - lp_us) / cover_us * 100, 2),
-        }
+        same_outcomes[outcome] = {"pairs": len(rows)}
+    group_results = {name: {"pairs": len(grouped[name])} for name in result_pairs}
 
     native = [
         row
@@ -415,19 +301,6 @@ def main() -> None:
         or len(native) != 1_225
     ):
         raise ValueError("unexpected v15-native sensitivity corpus size")
-
-    native_user_metrics: dict[str, tuple[int, int, int, int]] = {}
-    for row in native:
-        pair = (row["enc_ap"], row["user_ap"])
-        metrics = (
-            int(row["covercrypt_rights"]),
-            int(row["lp_rights"]),
-            int(cover[pair]["user_key_bytes"]),
-            int(lp[pair]["user_key_bytes"]),
-        )
-        previous = native_user_metrics.setdefault(row["user_ap"], metrics)
-        if previous != metrics:
-            raise ValueError(f"inconsistent key metrics for {row['user_ap']!r}")
 
     native_oracle_positive = sum(
         row["oracle_outcome"] == "success" for row in native
@@ -450,11 +323,6 @@ def main() -> None:
     ):
         raise ValueError("unexpected v15-native sensitivity outcomes")
 
-    native_metric_rows = list(native_user_metrics.values())
-    cover_rights = fmean(row[0] for row in native_metric_rows)
-    lp_rights = fmean(row[1] for row in native_metric_rows)
-    cover_bytes = fmean(row[2] for row in native_metric_rows)
-    lp_bytes = fmean(row[3] for row in native_metric_rows)
     native_sensitivity = {
         "criterion": "both source policies contain no dimension-local maximum '$'",
         "ciphertext_policies": len(native_enc_policies),
@@ -469,23 +337,8 @@ def main() -> None:
             2,
         ),
         "lp_oracle_relative_precision_percent": 100.0,
-        "unique_user_policy_mean_rights": {
-            "covercrypt": round(cover_rights, 2),
-            "lp": round(lp_rights, 2),
-            "reduction_percent": round(
-                (cover_rights - lp_rights) / cover_rights * 100, 2
-            ),
-        },
-        "unique_user_policy_mean_key_bytes": {
-            "covercrypt": round(cover_bytes, 2),
-            "lp": round(lp_bytes, 2),
-            "reduction_percent": round(
-                (cover_bytes - lp_bytes) / cover_bytes * 100, 2
-            ),
-        },
     }
 
-    iterations = lp_iterations.pop()
     oracle_relative_enforcement = {
         "covercrypt": {
             "true_positive": len(oracle_positive),
@@ -510,7 +363,7 @@ def main() -> None:
     summary = {
         "scenario": args.scenario,
         "baseline_ref": next(iter(cover.values()))["baseline_ref"],
-        "iterations_per_pair": iterations,
+        "measurement_kind": "authorization-only",
         "policy_corpus": {
             "ciphertext_policies": 79,
             "user_policies": 79,
@@ -524,7 +377,6 @@ def main() -> None:
             "implementation_policy_recorded": implementation_policy_recorded,
         },
         "ciphertext_compiler_observation": ciphertext_compiler_observation,
-        "compiled_policy_and_sizes": compiled_policy_and_sizes,
         "oracle_relative_enforcement": oracle_relative_enforcement,
         "same_y": same_outcomes,
         "different_y": group_results,

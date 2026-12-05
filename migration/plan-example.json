@@ -1,0 +1,89 @@
+{
+  "schema": "lp-domain-migration-1",
+  "source_snapshot": "synthetic-frozen-native-v15",
+  "review_note": "Demonstration only. Replace this inventory and review every target policy before migrating real data.",
+  "mode": "classic",
+  "target_relation": "reduce",
+  "dimensions": [
+    {"name": "SEC", "kind": "hierarchy", "attributes": ["LOW", "MED", "HIG"]},
+    {"name": "DPT", "kind": "anarchy", "attributes": ["DEV", "MKG"]},
+    {"name": "CTR", "kind": "anarchy", "attributes": ["EN", "FR"]}
+  ],
+  "users": [
+    {
+      "id": "alice",
+      "old_key": "legacy-usk-alice.bin",
+      "source_policy": "SEC::MED && CTR::FR",
+      "target_policy": "SEC::MED && CTR::FR",
+      "review_note": "Omitted department now means no concrete department grant."
+    },
+    {
+      "id": "bob",
+      "old_key": "legacy-usk-bob.bin",
+      "source_policy": "SEC::MED && DPT::DEV && CTR::FR",
+      "target_policy": "SEC::MED && DPT::DEV && CTR::FR",
+      "review_note": "Retain the explicit grant."
+    },
+    {
+      "id": "admin",
+      "old_key": "legacy-usk-admin.bin",
+      "source_policy": "*",
+      "target_policy": "SEC::$ && DPT::$ && CTR::$",
+      "review_note": "Explicitly approve universality; do not blindly copy legacy key-side *."
+    },
+    {
+      "id": "retired",
+      "old_key": "legacy-usk-retired.bin",
+      "source_policy": "SEC::HIG && DPT::MKG && CTR::EN",
+      "target_policy": null,
+      "review_note": "Do not issue a key in the new domain."
+    }
+  ],
+  "documents": [
+    {
+      "id": "development",
+      "old_ciphertext": "legacy-ct-development.bin",
+      "decryptor": "admin",
+      "source_policy": "DPT::DEV",
+      "target_policy": "DPT::DEV",
+      "allowed_users": ["bob", "admin"],
+      "review_note": "Alice's previous omission-derived access must disappear."
+    },
+    {
+      "id": "low",
+      "old_ciphertext": "legacy-ct-low.bin",
+      "decryptor": "admin",
+      "source_policy": "SEC::LOW",
+      "target_policy": "SEC::LOW",
+      "allowed_users": ["alice", "bob", "admin"],
+      "review_note": "Preserve hierarchical dominance for active users."
+    },
+    {
+      "id": "high",
+      "old_ciphertext": "legacy-ct-high.bin",
+      "decryptor": "admin",
+      "source_policy": "SEC::HIG",
+      "target_policy": "SEC::HIG",
+      "allowed_users": ["admin"],
+      "review_note": "Retired users receive no replacement key."
+    },
+    {
+      "id": "boolean",
+      "old_ciphertext": "legacy-ct-boolean.bin",
+      "decryptor": "admin",
+      "source_policy": "DPT::DEV || SEC::HIG",
+      "target_policy": "DPT::DEV || SEC::HIG",
+      "allowed_users": ["bob", "admin"],
+      "review_note": "Approve LP Boolean meaning explicitly, not an assumed legacy compiler equivalence."
+    },
+    {
+      "id": "broadcast",
+      "old_ciphertext": "legacy-ct-broadcast.bin",
+      "decryptor": "admin",
+      "source_policy": "*",
+      "target_policy": "*",
+      "allowed_users": ["alice", "bob", "admin"],
+      "review_note": "Broadcast to key holders in the new domain, not to holders of old-domain keys."
+    }
+  ]
+}

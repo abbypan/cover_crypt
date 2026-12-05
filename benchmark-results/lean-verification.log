@@ -1,6 +1,24 @@
-Checked at 2026-12-04T08:41:47Z
-Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
-Build completed successfully.
+Checked at 2026-12-05T09:15:11Z
+Lean (version 4.27.0, x86_64-pc-linux-gnu, commit 4cb1b2466ded03701c4a349ed1debdfe54946daa, Release)
+✔ [2/9] Built LPCovercrypt.Model (463ms)
+✔ [3/9] Built LPCovercrypt.Static (353ms)
+✔ [4/9] Built LPCovercrypt.Properties (394ms)
+✔ [5/9] Built LPCovercrypt.Migration (485ms)
+✔ [6/9] Built LPCovercrypt.Executable (527ms)
+✔ [7/9] Built LPCovercrypt.Translation (354ms)
+✔ [8/9] Built LPCovercrypt (248ms)
+Build completed successfully (9 jobs).
+[("valid_plan", true),
+ ("reject_extra_authority", true),
+ ("reject_masked_conflict", true),
+ ("reject_invalid_ciphertext", true),
+ ("reject_changed_plaintext", true),
+ ("reject_unissued_target_row", true),
+ ("reject_changed_target", true),
+ ("accept_empty_target", true),
+ ("translation_exposes_omitted_authority", true),
+ ("maximum_stays_dimension_local", true),
+ ("broadcast_key_does_not_expand", true)]
 'LPCovercrypt.Domain.dnf_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LPCovercrypt.Domain.greatest_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LPCovercrypt.Domain.rejection_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -36,14 +54,39 @@ Build completed successfully.
 'LPCovercrypt.Migration.unreissued_denied' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LPCovercrypt.Migration.approved_activation_reachable' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LPCovercrypt.Migration.retained_copies_unchanged' does not depend on any axioms
-55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea  formal/lean/lean-toolchain
+'LPCovercrypt.Domain.key_branch_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LPCovercrypt.Domain.complete_policy_preservation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LPCovercrypt.Domain.explicit_raise_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LPCovercrypt.Domain.explicit_raise_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LPCovercrypt.Domain.explicit_raise_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LPCovercrypt.Domain.explicit_maximum_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LPCovercrypt.Domain.expression_strictness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LPCovercrypt.Domain.validator_dilemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LPCovercrypt.Domain.validator_cannot_be_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LPCovercrypt.FiniteDomain.branches_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LPCovercrypt.FiniteDomain.greatest_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LPCovercrypt.FiniteDomain.valid_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LPCovercrypt.FiniteDomain.auth_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LPCovercrypt.FiniteDomain.auth_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LPCovercrypt.FiniteDomain.translate_key' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LPCovercrypt.FiniteDomain.checked_translation_preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LPCovercrypt.Migration.checkPlan_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LPCovercrypt.Migration.checked_verify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LPCovercrypt.Migration.checked_compiled_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LPCovercrypt.Migration.checked_activation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Verification completed successfully.
+d55ca0039a5479db5b38919d005b2c427b89b3be4f0184a20f2f4eae931f5bdb  formal/lean/lean-toolchain
 35fe8b64ef2b4049ce072d1292b2742b24958dcb2cdb7481034b66bdd961b083  formal/lean/lakefile.toml
 de314f6777bc013d1c08247c70533918ac9c49a42e20119fae5a11d9fb701256  formal/lean/lake-manifest.json
-e31f390bac5a516182242861e39c2063bfa9638f9e05ca693978a72faa2e0bb6  formal/lean/LPCovercrypt.lean
-0469ba393add4102daa5b937fa458c07b6b9e92c9bff7d8d04ebe3d65195ca4c  formal/lean/LPCovercrypt/Model.lean
-7dc8efb934185153cdaca2a70a0dd964a343c49ed5fa34406104ff94aaf13b17  formal/lean/LPCovercrypt/Static.lean
+3498201176d5fb241749bf1869a39984e0cf1b0bcaed19e823fa998b78630c51  formal/lean/LPCovercrypt.lean
+518d0b0c832e7de5937a09478b1d4a8f2376e50c26d17974bf645f708be3b53b  formal/lean/LPCovercrypt/Executable.lean
 95ecdb129ab756d7d377b83ca3502bb714039465d7be54b9895f0659c1c5cecd  formal/lean/LPCovercrypt/Migration.lean
+0469ba393add4102daa5b937fa458c07b6b9e92c9bff7d8d04ebe3d65195ca4c  formal/lean/LPCovercrypt/Model.lean
+c11929c9995827df274b3efec13cf0e526ed551dc8a557ddcecdbc103fdb4736  formal/lean/LPCovercrypt/Properties.lean
+0a5000cdceea66a3674a3ec59a48560f37a3bbe145ab2ddea5c6fe97e9a41443  formal/lean/LPCovercrypt/Static.lean
+99a85d7a761b5c955929d11be1306afb1bcfd5d881a909014adb647305313c31  formal/lean/LPCovercrypt/Translation.lean
 db7c9a9a9d62223385dcd407b8499bd57b097c3f0dc445642057b8daa44dd20a  formal/lean/Examples.lean
-73986c138a0bc59fc97e9477fd3bc00b15ed507bebe9ccf329658b5e4cc76771  formal/lean/Audit.lean
-7487139da553a8e5cae8ef1734c6e8a98306f5da6593c808cc06e43dab49be9f  formal/lean/check.sh
-e3eb59b84a64525220ba76cd533832921dd39faf960427e082d7e9aac4a70270  formal/lean/README.md
+7a51972a0cb3a7b2f628d252bf5bfc681a2eeac530692b57b4b1d971738c51ef  formal/lean/Checks.lean
+99a437caeadb65446f8589e7c2033a39644d5e36ede49f34c5eb0d52530bd59b  formal/lean/Audit.lean
+d29bb6deb856eac7f643175ca217d5d60de79ef3957e420c261c411ff11197fc  formal/lean/check.sh
+8f71cc584051839e9e5cf4e40dfd36d2ac847095ba3166e2ffbf3a57af7a4a74  formal/lean/README.md

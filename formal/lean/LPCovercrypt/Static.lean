@@ -149,7 +149,7 @@ theorem default_minimal_subset (e : A.Expr) {r : A.Right}
   refine ⟨c, hc, ?_⟩
   intro d
   have hd := hr d
-  cases he : A.normalize c d <;> simp_all [UniversalClause]
+  cases he : A.normalize c d <;> simp_all
 
 def FillMax (c : A.Clause) : A.Clause := fun d => some ((c d).getD (A.top d))
 
@@ -157,7 +157,7 @@ theorem explicit_completion (c : A.Clause) (r : A.Right) :
     A.ClauseKey (A.FillMax c) r ↔ A.UniversalClause c r := by
   constructor <;> intro h d
   · have hd := h d
-    cases he : c d <;> simp_all [ClauseKey, FillMax, UniversalClause]
+    cases he : c d <;> simp_all [ClauseKey, FillMax]
   · change A.le d (r d) ((c d).getD (A.top d))
     cases he : c d with
     | none => simpa [he] using A.le_top d (r d)
@@ -188,7 +188,7 @@ theorem bottom_in_every_key (e : A.Expr) : A.Key e A.Bottom := by
   refine ⟨c, (A.dnf_correct e c).mpr hc, ?_⟩
   intro d
   cases he : A.normalize c d with
-  | none => simp [he, Bottom]
+  | none => simp [Bottom]
   | some v => simpa [he, Bottom] using A.bot_le d v
 
 theorem broadcast_key (r : A.Right) : A.Key .broadcast r ↔ r = A.Bottom := by

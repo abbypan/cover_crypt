@@ -20,11 +20,6 @@ name = "cosmian_cover_crypt"
 # The cdylib is only interesting if the `--features ffi` flag is set on build
 # This does not seem to be actionable conditionally https://github.com/rust-lang/cargo/issues/4881
 
-[[bench]]
-name = "benches"
-harness = false
-required-features = ["test-utils"]
-
 [[example]]
 name = "encrypt"
 required-features = ["test-utils"]
@@ -65,6 +60,8 @@ zeroize = "1.6.0"
 
 [dev-dependencies]
 base64 = { version = "0.21.0" }
+# Keep the shared lockfile compatible with the unmodified v15 baseline's
+# development dependencies, even though its Criterion suite is not reproduced.
 criterion = { version = "0.5", features = [
   "html_reports",
 ], default-features = false }

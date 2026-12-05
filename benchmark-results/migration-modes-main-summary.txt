@@ -1,0 +1,45 @@
+Paired compatibility coexistence / strict cutover (offline prototype)
+Measured pairs: 144; activations: 288
+Within-pair identical source/stage; mode order alternated. Never pool with previous campaigns.
+
+encryption | target | migration mode | legacy accepts | LP accepts | combined accepts
+classic | preserve | compatibility | 60 | 60 | 60
+classic | preserve | strict | 0 | 60 | 60
+classic | reduce | compatibility | 60 | 34 | 60
+classic | reduce | strict | 0 | 34 | 34
+hybridized | preserve | compatibility | 60 | 60 | 60
+hybridized | preserve | strict | 0 | 60 | 60
+hybridized | reduce | compatibility | 60 | 34 | 60
+hybridized | reduce | strict | 0 | 34 | 34
+
+shape | encryption | target | common prepare s | compatibility activate s (SD) | strict activate s (SD) | paired strict-minus-compatibility s (SD)
+u32-o36-k1 | classic | preserve | 5.159462 | 4.206381 (0.171676) | 4.361480 (0.228927) | 0.155099 (0.239705)
+u32-o36-k1 | classic | reduce | 3.615449 | 2.793096 (0.049126) | 2.732826 (0.079500) | -0.060270 (0.094813)
+u32-o36-k1 | hybridized | preserve | 8.826518 | 7.547177 (0.163575) | 7.673186 (0.311704) | 0.126009 (0.442387)
+u32-o36-k1 | hybridized | reduce | 5.888174 | 4.779029 (0.155591) | 4.789369 (0.171566) | 0.010341 (0.209600)
+u32-o36-m1 | classic | preserve | 8.801916 | 6.683603 (0.098462) | 6.628178 (0.047803) | -0.055424 (0.137215)
+u32-o36-m1 | classic | reduce | 6.837513 | 4.836217 (0.077835) | 4.852990 (0.106657) | 0.016772 (0.089145)
+u32-o36-m1 | hybridized | preserve | 12.602892 | 10.110077 (0.142230) | 10.060454 (0.118334) | -0.049624 (0.112047)
+u32-o36-m1 | hybridized | reduce | 9.325864 | 6.966529 (0.149871) | 6.829535 (0.112854) | -0.136995 (0.214482)
+u32-o9-k1 | classic | preserve | 1.463003 | 1.198750 (0.116921) | 1.204182 (0.147923) | 0.005432 (0.247459)
+u32-o9-k1 | classic | reduce | 1.060396 | 0.821608 (0.061847) | 0.825640 (0.037828) | 0.004032 (0.087521)
+u32-o9-k1 | hybridized | preserve | 2.520536 | 2.077770 (0.091640) | 2.035124 (0.051817) | -0.042646 (0.129987)
+u32-o9-k1 | hybridized | reduce | 1.676840 | 1.337916 (0.069277) | 1.331929 (0.058151) | -0.005988 (0.127079)
+u8-o36-k1 | classic | preserve | 1.561644 | 1.264175 (0.024460) | 1.276237 (0.043494) | 0.012062 (0.057296)
+u8-o36-k1 | classic | reduce | 1.192750 | 0.926064 (0.039556) | 0.933169 (0.031624) | 0.007104 (0.067865)
+u8-o36-k1 | hybridized | preserve | 2.721899 | 2.122337 (0.029828) | 2.200288 (0.109998) | 0.077951 (0.092497)
+u8-o36-k1 | hybridized | reduce | 1.916988 | 1.411541 (0.027683) | 1.450711 (0.030150) | 0.039171 (0.051505)
+u8-o9-k1 | classic | preserve | 0.451013 | 0.422781 (0.021582) | 0.419791 (0.021126) | -0.002990 (0.036525)
+u8-o9-k1 | classic | reduce | 0.352157 | 0.309814 (0.010024) | 0.321327 (0.014192) | 0.011512 (0.018260)
+u8-o9-k1 | hybridized | preserve | 0.779997 | 0.639130 (0.038759) | 0.646107 (0.030466) | 0.006977 (0.068850)
+u8-o9-k1 | hybridized | reduce | 0.538617 | 0.450964 (0.024434) | 0.452034 (0.019068) | 0.001070 (0.037311)
+u8-o9-m1 | classic | preserve | 0.867989 | 0.651453 (0.018686) | 0.665660 (0.029554) | 0.014207 (0.037156)
+u8-o9-m1 | classic | reduce | 0.721604 | 0.541421 (0.008591) | 0.545818 (0.022134) | 0.004397 (0.028586)
+u8-o9-m1 | hybridized | preserve | 1.156174 | 0.889716 (0.015470) | 0.892140 (0.025412) | 0.002424 (0.028839)
+u8-o9-m1 | hybridized | reduce | 0.917444 | 0.677788 (0.018204) | 0.685823 (0.021815) | 0.008035 (0.033027)
+
+One fresh source and LP stage per shape/encryption/target/repetition. Both modes activate identical cryptographic material; independent old pointer and public-export directory. Mode order alternates across batches; six measured pairs and one excluded warm-up per cell.
+Common inspect/stage measured once per pair. Mode activation includes verification, public export, route descriptor publication and process startup. Accounted workflow sums common preparation and that mode's activation; it is not an independently repeated full pipeline. Read timings include one local Python command, hashes and at most one cryptographic probe; no network/throughput claim.
+Exhaustive explicit-route decisions only for base 8-user/9-object fixture in batch 1, across encryption/target/migration modes; expected old and target matrices independently authored. Every activation also checks LP allow and development decisions, legacy admission, retained-copy decryption and exact pointer rollback.
+Mode-specific logical footprint of shared source/stage, one LP public export and both recipient packages; excludes plan, locks, controls and allocation/RAM. Control bytes separately reported. Admitted public/key bytes are logical referenced cryptographic materials, not physical erasure or reduced retained storage.
+Synthetic cloned inventories, frozen local private filesystem; no live writes, network, secure erasure, remote delivery, distributed cutover, power-loss or production-throughput claims. Human approval/delivery simulated and excluded. Warm caches; load/governor observed, not controlled. No pooling with older timings. Strict closure applies only to cooperating readers, never retained offline copies.

@@ -1,7 +1,7 @@
 {
   "scenario": "hybridized",
   "baseline_ref": "089a548",
-  "iterations_per_pair": 1,
+  "measurement_kind": "authorization-only",
   "policy_corpus": {
     "ciphertext_policies": 79,
     "user_policies": 79,
@@ -19,39 +19,6 @@
     "scope": "79 normalized single-conjunction policies",
     "policies_checked": 79,
     "canonical_right_sets_equal_on_corpus": true
-  },
-  "compiled_policy_and_sizes": {
-    "unique_user_policies": 79,
-    "different_y_user_policies": 43,
-    "mean_rights_all": {
-      "covercrypt": 33.62,
-      "lp": 15.37,
-      "reduction_percent": 54.29
-    },
-    "mean_rights_different_y": {
-      "covercrypt": 40.93,
-      "lp": 7.4,
-      "reduction_percent": 81.93
-    },
-    "median_rights_different_y": {
-      "covercrypt": 40,
-      "lp": 6
-    },
-    "mean_user_key_bytes_all": {
-      "covercrypt": 54645.33,
-      "lp": 24175.28,
-      "reduction_percent": 55.76
-    },
-    "mean_user_key_bytes_different_y": {
-      "covercrypt": 66848.21,
-      "lp": 10868.35,
-      "reduction_percent": 83.74
-    },
-    "mean_ciphertext_bytes": {
-      "covercrypt": 946.0,
-      "lp": 946.0,
-      "reduction_percent": 0.0
-    }
   },
   "oracle_relative_enforcement": {
     "covercrypt": {
@@ -71,36 +38,21 @@
   },
   "same_y": {
     "success": {
-      "pairs": 860,
-      "lp_us": 1585.29,
-      "covercrypt_us": 1584.92,
-      "reduction_percent": -0.02
+      "pairs": 860
     },
     "failure": {
-      "pairs": 1984,
-      "lp_us": 1647.67,
-      "covercrypt_us": 1646.61,
-      "reduction_percent": -0.06
+      "pairs": 1984
     }
   },
   "different_y": {
     "TP_TP": {
-      "pairs": 275,
-      "lp_us": 600.02,
-      "covercrypt_us": 2087.4,
-      "reduction_percent": 71.26
+      "pairs": 275
     },
     "TN_TN": {
-      "pairs": 1680,
-      "lp_us": 495.83,
-      "covercrypt_us": 2505.17,
-      "reduction_percent": 80.21
+      "pairs": 1680
     },
     "TN_FP": {
-      "pairs": 1442,
-      "lp_us": 661.5,
-      "covercrypt_us": 2322.66,
-      "reduction_percent": 71.52
+      "pairs": 1442
     }
   },
   "v15_native_sensitivity": {
@@ -113,17 +65,7 @@
     "covercrypt_false_positive_pairs": 352,
     "lp_false_positive_pairs": 0,
     "covercrypt_oracle_relative_precision_percent": 37.81,
-    "lp_oracle_relative_precision_percent": 100.0,
-    "unique_user_policy_mean_rights": {
-      "covercrypt": 23.31,
-      "lp": 7.11,
-      "reduction_percent": 69.49
-    },
-    "unique_user_policy_mean_key_bytes": {
-      "covercrypt": 37440.94,
-      "lp": 10400.51,
-      "reduction_percent": 72.22
-    }
+    "lp_oracle_relative_precision_percent": 100.0
   },
   "environment": {
     "workers": 12,

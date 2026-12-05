@@ -3,8 +3,6 @@ set -euo pipefail
 
 repo_dir=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 baseline_ref=089a548
-iterations=${ITERATIONS:-2000}
-warmup=${WARMUP:-20}
 jobs=${JOBS:-1}
 pin_workers=${PIN_WORKERS:-0}
 results_dir=${RESULTS_DIR:-"$repo_dir/benchmark-results"}
@@ -62,8 +60,6 @@ run_shards() {
         "${command[@]}" \
             --variant "$variant" \
             --scenario "$scenario" \
-            --iterations "$iterations" \
-            --warmup "$warmup" \
             --shard-index "$shard" \
             --shard-count "$jobs" \
             --output "$results_dir/$scenario-$variant.part-$shard.csv" &
@@ -93,7 +89,7 @@ echo "Building original Covercrypt"
 cargo build --quiet --offline --locked --release \
     --manifest-path "$baseline_dir/Cargo.toml" \
     --example evaluation_benchmark
-echo "Benchmarking original Covercrypt ($iterations iterations per pair, $jobs worker(s))"
+echo "Checking CC+T authorization (one decryption per pair, $jobs worker(s))"
 for scenario in classic hybridized; do
     run_shards "$scenario" covercrypt \
         "$baseline_dir/target/release/examples/evaluation_benchmark"
@@ -103,7 +99,7 @@ echo "Building LP-Covercrypt"
 cargo build --quiet --offline --locked --release \
     --manifest-path "$repo_dir/Cargo.toml" \
     --example evaluation_benchmark
-echo "Benchmarking LP-Covercrypt ($iterations iterations per pair, $jobs worker(s))"
+echo "Checking LP-Covercrypt authorization (one decryption per pair, $jobs worker(s))"
 for scenario in classic hybridized; do
     run_shards "$scenario" lp-covercrypt \
         "$repo_dir/target/release/examples/evaluation_benchmark"

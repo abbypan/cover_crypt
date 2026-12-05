@@ -1,0 +1,23 @@
+Extended offline migration and isolated-domain read validation
+
+Modes: classic, hybridized; profiles: reference, boolean; targets: preserve, reduce.
+Completed 8 scenarios; reference has 4 users/5 documents, Boolean has 8/9.
+272 expected failure gates rejected; all plaintext and reviewed authorization checks passed.
+Old-domain keys cannot decrypt the tested new-domain ciphertexts, including broadcast.
+Retained old key/ciphertext pairs remain usable; rollback restores old authority.
+Interrupted/tampered stages never changed the local active pointer.
+Successful local cutover and exact offline pointer rollback were checked.
+Published bundles contain only MPK, ciphertexts and a public manifest, never MSK/USK files.
+Source files were unchanged; synthetic secrets were removed with private temporary workspaces.
+Both observed preserve equality and reduce subset relations are checked before staging.
+The frozen local check-read adapter binds a domain/key package and never falls back after denial.
+Scope: serialized PkeAc pairs, frozen single-writer snapshots, uniform modes, local cooperating readers.
+No in-place V1 upgrader, production service cutover, remote key delivery, secure erase, or live-write migration is implemented.
+classic/reference/preserve: 17 -> 17 allows; 20 target decisions; 40 domain reads; 34 expected failure gates.
+classic/reference/reduce: 17 -> 11 allows; 20 target decisions; 35 domain reads; 34 expected failure gates.
+classic/boolean/preserve: 60 -> 60 allows; 72 target decisions; 144 domain reads; 34 expected failure gates.
+classic/boolean/reduce: 60 -> 34 allows; 72 target decisions; 135 domain reads; 34 expected failure gates.
+hybridized/reference/preserve: 17 -> 17 allows; 20 target decisions; 40 domain reads; 34 expected failure gates.
+hybridized/reference/reduce: 17 -> 11 allows; 20 target decisions; 35 domain reads; 34 expected failure gates.
+hybridized/boolean/preserve: 60 -> 60 allows; 72 target decisions; 144 domain reads; 34 expected failure gates.
+hybridized/boolean/reduce: 60 -> 34 allows; 72 target decisions; 135 domain reads; 34 expected failure gates.

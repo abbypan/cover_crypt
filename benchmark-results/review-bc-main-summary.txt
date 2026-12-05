@@ -1,0 +1,45 @@
+B/C additions: application-inspired policies and controlled local migration
+
+Authored synthetic workload, not deployment observations; timings are not pooled with older studies.
+Application: profile | mode | variant | TP FP TN FN | mean USK bytes
+collaboration | classic | stock | 156 162 194 0 | 2875.94
+collaboration | classic | cc-t | 156 162 194 0 | 4226.56
+collaboration | classic | lp | 156 0 356 0 | 1107.88
+collaboration | hybridized | stock | 156 162 194 0 | 118951.94
+collaboration | hybridized | cc-t | 156 162 194 0 | 178340.56
+collaboration | hybridized | lp | 156 0 356 0 | 40887.88
+tenant-sharing | classic | stock | 144 159 209 0 | 3106.50
+tenant-sharing | classic | cc-t | 144 159 209 0 | 4476.25
+tenant-sharing | classic | lp | 144 0 368 0 | 1028.31
+tenant-sharing | hybridized | stock | 144 159 209 0 | 129076.50
+tenant-sharing | hybridized | cc-t | 144 159 209 0 | 189300.25
+tenant-sharing | hybridized | lp | 144 0 368 0 | 37340.31
+
+Migration: shape | mode | relation | inspect | stage | activate | total seconds (sample SD) | resident MiB
+u32-o36-k1 | classic | preserve | 0.6522 | 4.2616 | 4.2113 | 9.1277 (0.22449282772321494) | 0.503
+u32-o36-k1 | classic | reduce | 0.6903 | 2.9139 | 2.7034 | 6.3102 (0.17335248004949164) | 0.462
+u32-o36-k1 | hybridized | preserve | 1.1185 | 7.6993 | 7.6110 | 16.4315 (0.3521618422110554) | 4.082
+u32-o36-k1 | hybridized | reduce | 1.1606 | 4.7903 | 4.8130 | 10.7667 (0.31712507073703466) | 2.702
+u32-o36-m1 | classic | preserve | 1.8784 | 7.0520 | 6.6698 | 15.6031 (0.23262263091051474) | 108.398
+u32-o36-m1 | classic | reduce | 1.8278 | 5.0447 | 4.8976 | 11.7727 (0.1965140932230476) | 108.357
+u32-o36-m1 | hybridized | preserve | 2.3058 | 10.4637 | 10.1763 | 22.9489 (0.26469604791083384) | 111.977
+u32-o36-m1 | hybridized | reduce | 2.3186 | 7.0253 | 6.8546 | 16.2020 (0.17423945329201243) | 110.597
+u32-o9-k1 | classic | preserve | 0.1672 | 1.3312 | 1.1253 | 2.6244 (0.11822774867344168) | 0.212
+u32-o9-k1 | classic | reduce | 0.1654 | 0.8986 | 0.7585 | 1.8234 (0.05105276805998493) | 0.178
+u32-o9-k1 | hybridized | preserve | 0.2905 | 2.1760 | 1.9920 | 4.4594 (0.10734663904328876) | 3.732
+u32-o9-k1 | hybridized | reduce | 0.2874 | 1.3831 | 1.2857 | 2.9571 (0.06432038334276526) | 2.359
+u8-o36-k1 | classic | preserve | 0.1901 | 1.3898 | 1.2700 | 2.8507 (0.05909711644953667) | 0.247
+u8-o36-k1 | classic | reduce | 0.1892 | 1.0042 | 0.9507 | 2.1450 (0.03805529561960473) | 0.236
+u8-o36-k1 | hybridized | preserve | 0.3214 | 2.3676 | 2.1410 | 4.8309 (0.057936946295164826) | 1.444
+u8-o36-k1 | hybridized | reduce | 0.3106 | 1.5705 | 1.4399 | 3.3219 (0.046609193541624155) | 1.099
+u8-o9-k1 | classic | preserve | 0.0518 | 0.4089 | 0.4367 | 0.8978 (0.02419359674079061) | 0.091
+u8-o9-k1 | classic | reduce | 0.0501 | 0.2924 | 0.3126 | 0.6555 (0.01574993903042292) | 0.083
+u8-o9-k1 | hybridized | preserve | 0.0880 | 0.6896 | 0.6242 | 1.4022 (0.039518583409231325) | 1.230
+u8-o9-k1 | hybridized | reduce | 0.0797 | 0.4496 | 0.4375 | 0.9672 (0.05000300482494881) | 0.886
+u8-o9-m1 | classic | preserve | 0.1763 | 0.7297 | 0.6769 | 1.5833 (0.04256561085836877) | 27.065
+u8-o9-m1 | classic | reduce | 0.1696 | 0.5884 | 0.5514 | 1.3098 (0.04946478188091641) | 27.056
+u8-o9-m1 | hybridized | preserve | 0.2086 | 0.9731 | 0.9041 | 2.0862 (0.04874437695813728) | 28.203
+u8-o9-m1 | hybridized | reduce | 0.2113 | 0.7505 | 0.7040 | 1.6662 (0.027579796224882703) | 27.860
+
+Timed inspect + stage (including internal target verification) + activate (including re-verification, public export and pointer switch). Includes process startup, local reads/writes/fsync and JSON handling. Excludes fixture creation, human review, recipient delivery, rollback and postchecks. Reported phase times are non-overlapping command durations, not inner cryptographic phase costs.
+Synthetic scenarios and cloned Boolean inventories, not real deployments or independent security observations. Warm filesystem-cache regime; no cache flushing, power-loss guarantee, remote delivery, network, live writes or distributed cutover. Governor/load are observed, not controlled. No performance inference across old campaigns.
