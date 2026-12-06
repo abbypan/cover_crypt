@@ -1,0 +1,1565 @@
+{
+  "schema": "lp-migration-modes-pair-1",
+  "batch": 6,
+  "warmup": false,
+  "shape": "u8-o9-k1",
+  "encryption_mode": "hybridized",
+  "target_relation": "reduce",
+  "users": 8,
+  "objects": 9,
+  "payload_bytes": 1024,
+  "mode_order": [
+    "strict",
+    "compatibility"
+  ],
+  "inspection": {
+    "schema": "lp-migration-inspection-1",
+    "binding_sha3_256": "4b074aa9b9eee65033a1a97b9356a8c081014febec781be2b42b4f9636b00820",
+    "source_snapshot": "synthetic-controlled-u8-o9-k1",
+    "decisions": [
+      {
+        "document": "development-0",
+        "user": "alice-0",
+        "old_accepts": true,
+        "target_expected": false,
+        "target_compiler": false
+      },
+      {
+        "document": "development-0",
+        "user": "bob-0",
+        "old_accepts": true,
+        "target_expected": true,
+        "target_compiler": true
+      },
+      {
+        "document": "development-0",
+        "user": "admin-0",
+        "old_accepts": true,
+        "target_expected": true,
+        "target_compiler": true
+      },
+      {
+        "document": "development-0",
+        "user": "retired-0",
+        "old_accepts": false,
+        "target_expected": false,
+        "target_compiler": false
+      },
+      {
+        "document": "development-0",
+        "user": "branches-0",
+        "old_accepts": true,
+        "target_expected": true,
+        "target_compiler": true
+      },
+      {
+        "document": "development-0",
+        "user": "overlap-0",
+        "old_accepts": true,
+        "target_expected": true,
+        "target_compiler": true
+      },
+      {
+        "document": "development-0",
+        "user": "broadcast_only-0",
+        "old_accepts": true,
+        "target_expected": false,
+        "target_compiler": false
+      },
+      {
+        "document": "development-0",
+        "user": "repeated-0",
+        "old_accepts": true,
+        "target_expected": true,
+        "target_compiler": true
+      },
+      {
+        "document": "low-0",
+        "user": "alice-0",
+        "old_accepts": true,
+        "target_expected": true,
+        "target_compiler": true
+      },
+      {
+        "document": "low-0",
+        "user": "bob-0",
+        "old_accepts": true,
+        "target_expected": true,
+        "target_compiler": true
+      },
+      {
+        "document": "low-0",
+        "user": "admin-0",
+        "old_accepts": true,
+        "target_expected": true,
+        "target_compiler": true
+      },
+      {
+        "document": "low-0",
+        "user": "retired-0",
+        "old_accepts": true,
+        "target_expected": false,
+        "target_compiler": false
+      },
+      {
+        "document": "low-0",
+        "user": "branches-0",
+        "old_accepts": true,
+        "target_expected": true,
+        "target_compiler": true
+      },
+      {
+        "document": "low-0",
+        "user": "overlap-0",
+        "old_accepts": true,
+        "target_expected": false,
+        "target_compiler": false
+      },
+      {
+        "document": "low-0",
+        "user": "broadcast_only-0",
+        "old_accepts": true,
+        "target_expected": false,
+        "target_compiler": false
+      },
+      {
+        "document": "low-0",
+        "user": "repeated-0",
+        "old_accepts": true,
+        "target_expected": true,
+        "target_compiler": true
+      },
+      {
+        "document": "high-0",
+        "user": "alice-0",
+        "old_accepts": false,
+        "target_expected": false,
+        "target_compiler": false
+      },
+      {
+        "document": "high-0",
+        "user": "bob-0",
+        "old_accepts": false,
+        "target_expected": false,
+        "target_compiler": false
+      },
+      {
+        "document": "high-0",
+        "user": "admin-0",
+        "old_accepts": true,
+        "target_expected": true,
+        "target_compiler": true
+      },
+      {
+        "document": "high-0",
+        "user": "retired-0",
+        "old_accepts": true,
+        "target_expected": false,
+        "target_compiler": false
+      },
+      {
+        "document": "high-0",
+        "user": "branches-0",
+        "old_accepts": true,
+        "target_expected": true,
+        "target_compiler": true
+      },
+      {
+        "document": "high-0",
+        "user": "overlap-0",
+        "old_accepts": true,
+        "target_expected": false,
+        "target_compiler": false
+      },
+      {
+        "document": "high-0",
+        "user": "broadcast_only-0",
+        "old_accepts": true,
+        "target_expected": false,
+        "target_compiler": false
+      },
+      {
+        "document": "high-0",
+        "user": "repeated-0",
+        "old_accepts": false,
+        "target_expected": false,
+        "target_compiler": false
+      },
+      {
+        "document": "boolean-0",
+        "user": "alice-0",
+        "old_accepts": true,
+        "target_expected": false,
+        "target_compiler": false
+      },
+      {
+        "document": "boolean-0",
+        "user": "bob-0",
+        "old_accepts": true,
+        "target_expected": true,
+        "target_compiler": true
+      },
+      {
+        "document": "boolean-0",
+        "user": "admin-0",
+        "old_accepts": true,
+        "target_expected": true,
+        "target_compiler": true
+      },
+      {
+        "document": "boolean-0",
+        "user": "retired-0",
+        "old_accepts": true,
+        "target_expected": false,
+        "target_compiler": false
+      },
+      {
+        "document": "boolean-0",
+        "user": "branches-0",
+        "old_accepts": true,
+        "target_expected": true,
+        "target_compiler": true
+      },
+      {
+        "document": "boolean-0",
+        "user": "overlap-0",
+        "old_accepts": true,
+        "target_expected": true,
+        "target_compiler": true
+      },
+      {
+        "document": "boolean-0",
+        "user": "broadcast_only-0",
+        "old_accepts": true,
+        "target_expected": false,
+        "target_compiler": false
+      },
+      {
+        "document": "boolean-0",
+        "user": "repeated-0",
+        "old_accepts": true,
+        "target_expected": true,
+        "target_compiler": true
+      },
+      {
+        "document": "broadcast-0",
+        "user": "alice-0",
+        "old_accepts": true,
+        "target_expected": true,
+        "target_compiler": true
+      },
+      {
+        "document": "broadcast-0",
+        "user": "bob-0",
+        "old_accepts": true,
+        "target_expected": true,
+        "target_compiler": true
+      },
+      {
+        "document": "broadcast-0",
+        "user": "admin-0",
+        "old_accepts": true,
+        "target_expected": true,
+        "target_compiler": true
+      },
+      {
+        "document": "broadcast-0",
+        "user": "retired-0",
+        "old_accepts": true,
+        "target_expected": false,
+        "target_compiler": false
+      },
+      {
+        "document": "broadcast-0",
+        "user": "branches-0",
+        "old_accepts": true,
+        "target_expected": true,
+        "target_compiler": true
+      },
+      {
+        "document": "broadcast-0",
+        "user": "overlap-0",
+        "old_accepts": true,
+        "target_expected": true,
+        "target_compiler": true
+      },
+      {
+        "document": "broadcast-0",
+        "user": "broadcast_only-0",
+        "old_accepts": true,
+        "target_expected": true,
+        "target_compiler": true
+      },
+      {
+        "document": "broadcast-0",
+        "user": "repeated-0",
+        "old_accepts": true,
+        "target_expected": true,
+        "target_compiler": true
+      },
+      {
+        "document": "fr-0",
+        "user": "alice-0",
+        "old_accepts": true,
+        "target_expected": true,
+        "target_compiler": true
+      },
+      {
+        "document": "fr-0",
+        "user": "bob-0",
+        "old_accepts": true,
+        "target_expected": true,
+        "target_compiler": true
+      },
+      {
+        "document": "fr-0",
+        "user": "admin-0",
+        "old_accepts": true,
+        "target_expected": true,
+        "target_compiler": true
+      },
+      {
+        "document": "fr-0",
+        "user": "retired-0",
+        "old_accepts": false,
+        "target_expected": false,
+        "target_compiler": false
+      },
+      {
+        "document": "fr-0",
+        "user": "branches-0",
+        "old_accepts": true,
+        "target_expected": false,
+        "target_compiler": false
+      },
+      {
+        "document": "fr-0",
+        "user": "overlap-0",
+        "old_accepts": true,
+        "target_expected": true,
+        "target_compiler": true
+      },
+      {
+        "document": "fr-0",
+        "user": "broadcast_only-0",
+        "old_accepts": true,
+        "target_expected": false,
+        "target_compiler": false
+      },
+      {
+        "document": "fr-0",
+        "user": "repeated-0",
+        "old_accepts": true,
+        "target_expected": true,
+        "target_compiler": true
+      },
+      {
+        "document": "en-0",
+        "user": "alice-0",
+        "old_accepts": false,
+        "target_expected": false,
+        "target_compiler": false
+      },
+      {
+        "document": "en-0",
+        "user": "bob-0",
+        "old_accepts": false,
+        "target_expected": false,
+        "target_compiler": false
+      },
+      {
+        "document": "en-0",
+        "user": "admin-0",
+        "old_accepts": true,
+        "target_expected": true,
+        "target_compiler": true
+      },
+      {
+        "document": "en-0",
+        "user": "retired-0",
+        "old_accepts": true,
+        "target_expected": false,
+        "target_compiler": false
+      },
+      {
+        "document": "en-0",
+        "user": "branches-0",
+        "old_accepts": true,
+        "target_expected": false,
+        "target_compiler": false
+      },
+      {
+        "document": "en-0",
+        "user": "overlap-0",
+        "old_accepts": true,
+        "target_expected": false,
+        "target_compiler": false
+      },
+      {
+        "document": "en-0",
+        "user": "broadcast_only-0",
+        "old_accepts": true,
+        "target_expected": false,
+        "target_compiler": false
+      },
+      {
+        "document": "en-0",
+        "user": "repeated-0",
+        "old_accepts": false,
+        "target_expected": false,
+        "target_compiler": false
+      },
+      {
+        "document": "marketing-0",
+        "user": "alice-0",
+        "old_accepts": true,
+        "target_expected": false,
+        "target_compiler": false
+      },
+      {
+        "document": "marketing-0",
+        "user": "bob-0",
+        "old_accepts": false,
+        "target_expected": false,
+        "target_compiler": false
+      },
+      {
+        "document": "marketing-0",
+        "user": "admin-0",
+        "old_accepts": true,
+        "target_expected": true,
+        "target_compiler": true
+      },
+      {
+        "document": "marketing-0",
+        "user": "retired-0",
+        "old_accepts": true,
+        "target_expected": false,
+        "target_compiler": false
+      },
+      {
+        "document": "marketing-0",
+        "user": "branches-0",
+        "old_accepts": true,
+        "target_expected": false,
+        "target_compiler": false
+      },
+      {
+        "document": "marketing-0",
+        "user": "overlap-0",
+        "old_accepts": false,
+        "target_expected": false,
+        "target_compiler": false
+      },
+      {
+        "document": "marketing-0",
+        "user": "broadcast_only-0",
+        "old_accepts": true,
+        "target_expected": false,
+        "target_compiler": false
+      },
+      {
+        "document": "marketing-0",
+        "user": "repeated-0",
+        "old_accepts": false,
+        "target_expected": false,
+        "target_compiler": false
+      },
+      {
+        "document": "joint-0",
+        "user": "alice-0",
+        "old_accepts": true,
+        "target_expected": false,
+        "target_compiler": false
+      },
+      {
+        "document": "joint-0",
+        "user": "bob-0",
+        "old_accepts": true,
+        "target_expected": true,
+        "target_compiler": true
+      },
+      {
+        "document": "joint-0",
+        "user": "admin-0",
+        "old_accepts": true,
+        "target_expected": true,
+        "target_compiler": true
+      },
+      {
+        "document": "joint-0",
+        "user": "retired-0",
+        "old_accepts": false,
+        "target_expected": false,
+        "target_compiler": false
+      },
+      {
+        "document": "joint-0",
+        "user": "branches-0",
+        "old_accepts": true,
+        "target_expected": false,
+        "target_compiler": false
+      },
+      {
+        "document": "joint-0",
+        "user": "overlap-0",
+        "old_accepts": true,
+        "target_expected": false,
+        "target_compiler": false
+      },
+      {
+        "document": "joint-0",
+        "user": "broadcast_only-0",
+        "old_accepts": true,
+        "target_expected": false,
+        "target_compiler": false
+      },
+      {
+        "document": "joint-0",
+        "user": "repeated-0",
+        "old_accepts": true,
+        "target_expected": true,
+        "target_compiler": true
+      }
+    ],
+    "target_relation": {
+      "contract": "reduce",
+      "checked_pairs": 72,
+      "old_accepts": 60,
+      "target_accepts": 34,
+      "removed": 26,
+      "added": 0,
+      "satisfied": true
+    },
+    "users_to_issue": 7,
+    "users_without_new_keys": [
+      "retired-0"
+    ],
+    "documents_to_reencrypt": 9,
+    "warning": "Approval is an operator decision, not provided by a hash. Old copies retain old authority."
+  },
+  "stage": {
+    "schema": "lp-migration-stage-1",
+    "binding_sha3_256": "4b074aa9b9eee65033a1a97b9356a8c081014febec781be2b42b4f9636b00820",
+    "files": [
+      {
+        "name": "ct-boolean-0.bin",
+        "bytes": 2737,
+        "sha3_256": "1c57d63bb2611e5a861dcff3f498ec33b373cc1a1c91c39dfd7f0d2b32193931"
+      },
+      {
+        "name": "ct-broadcast-0.bin",
+        "bytes": 1169,
+        "sha3_256": "f0b4fefcae1beef873f07c67c67ea968aebd6f11d8a5719538d993bd74f7fa12"
+      },
+      {
+        "name": "ct-development-0.bin",
+        "bytes": 1937,
+        "sha3_256": "32fea8b3c848d9313a5c9e2c03a9194fe9412fcb8269a923174ac6b96ec4b708"
+      },
+      {
+        "name": "ct-en-0.bin",
+        "bytes": 1937,
+        "sha3_256": "a53fb20ec96d3e02bf94bf0d61aa97053231eb2c222ea1166b13d340a5ce3f13"
+      },
+      {
+        "name": "ct-fr-0.bin",
+        "bytes": 1937,
+        "sha3_256": "ff8ed5140d75e8fddcbb786224590eee24a2dccc4a7c41dbac561175b9213cd4"
+      },
+      {
+        "name": "ct-high-0.bin",
+        "bytes": 1937,
+        "sha3_256": "27df773e99aa7815941703d0146dfa8d9e9ed2560035d361d345ebf513371086"
+      },
+      {
+        "name": "ct-joint-0.bin",
+        "bytes": 1937,
+        "sha3_256": "330b7acdc28d881bbee12bc89bebbe6dac8586ec9391336725ee546f45814b8d"
+      },
+      {
+        "name": "ct-low-0.bin",
+        "bytes": 1937,
+        "sha3_256": "b45493b10d4f1a7b11119b0e7c9b607fdb84b49610512a8db0730b3329e5f33b"
+      },
+      {
+        "name": "ct-marketing-0.bin",
+        "bytes": 1937,
+        "sha3_256": "f7a60986f3f37a7b5adb6a20738eafb695731529c4dcf90a8d694304719f9a05"
+      },
+      {
+        "name": "mpk.bin",
+        "bytes": 66253,
+        "sha3_256": "96b9264849e0e3558dbe0642a72350732e5dd0cab7a3e9b9f4d4f0f859e2422e"
+      },
+      {
+        "name": "msk.bin",
+        "bytes": 132709,
+        "sha3_256": "785485d5840f6566296438a05e5979f5ae8d747ebc2e415a6339c34133db0a8f"
+      },
+      {
+        "name": "plan.json",
+        "bytes": 6056,
+        "sha3_256": "99b410772fa8dd847087389dc9ccf02de84c19085f050aa3e86871295cec9e2c"
+      },
+      {
+        "name": "usk-admin-0.bin",
+        "bytes": 132075,
+        "sha3_256": "23db5c99f277bd3562364568f15165263ccaf8893d49970031216b17343bd4fd"
+      },
+      {
+        "name": "usk-alice-0.bin",
+        "bytes": 8540,
+        "sha3_256": "3eb080ce3cbc1c8e76e385a50883e708fd5ef9f5f3dcc1febfbb6dfaa53010c5"
+      },
+      {
+        "name": "usk-bob-0.bin",
+        "bytes": 18555,
+        "sha3_256": "17fe90e4f112155ad62dc260b008567c6c581fc7e2e78a26d82d804e9f4b1dd3"
+      },
+      {
+        "name": "usk-branches-0.bin",
+        "bytes": 6870,
+        "sha3_256": "fa232d763b2655fd5ef853e47d17f911fa2e3d769b6936d62c281e668c2eae1d"
+      },
+      {
+        "name": "usk-broadcast_only-0.bin",
+        "bytes": 198,
+        "sha3_256": "c74f3634192e1a6f8bda2eee5ce2bcf21ba8d99b2ec6801e6feab30ca82d4960"
+      },
+      {
+        "name": "usk-overlap-0.bin",
+        "bytes": 5203,
+        "sha3_256": "014141cc9b26082bfbfb32255d003309cf70a380f8ff3996982561224c008bc5"
+      },
+      {
+        "name": "usk-repeated-0.bin",
+        "bytes": 18555,
+        "sha3_256": "fee45b7d1a3ef1edec5fd351079bc49bf7011a40031e95a495b303a8ade2cd09"
+      }
+    ],
+    "checks": {
+      "domain_id": "96b9264849e0e3558dbe0642a72350732e5dd0cab7a3e9b9f4d4f0f859e2422e",
+      "plaintexts_verified": 9,
+      "authorization_decisions": [
+        {
+          "document": "development-0",
+          "user": "alice-0",
+          "accepted": false,
+          "expected": false,
+          "old_key_opens_new": false,
+          "new_key_opens_old": false
+        },
+        {
+          "document": "development-0",
+          "user": "bob-0",
+          "accepted": true,
+          "expected": true,
+          "old_key_opens_new": false,
+          "new_key_opens_old": false
+        },
+        {
+          "document": "development-0",
+          "user": "admin-0",
+          "accepted": true,
+          "expected": true,
+          "old_key_opens_new": false,
+          "new_key_opens_old": false
+        },
+        {
+          "document": "development-0",
+          "user": "retired-0",
+          "accepted": false,
+          "expected": false,
+          "old_key_opens_new": false,
+          "new_key_opens_old": null
+        },
+        {
+          "document": "development-0",
+          "user": "branches-0",
+          "accepted": true,
+          "expected": true,
+          "old_key_opens_new": false,
+          "new_key_opens_old": false
+        },
+        {
+          "document": "development-0",
+          "user": "overlap-0",
+          "accepted": true,
+          "expected": true,
+          "old_key_opens_new": false,
+          "new_key_opens_old": false
+        },
+        {
+          "document": "development-0",
+          "user": "broadcast_only-0",
+          "accepted": false,
+          "expected": false,
+          "old_key_opens_new": false,
+          "new_key_opens_old": false
+        },
+        {
+          "document": "development-0",
+          "user": "repeated-0",
+          "accepted": true,
+          "expected": true,
+          "old_key_opens_new": false,
+          "new_key_opens_old": false
+        },
+        {
+          "document": "low-0",
+          "user": "alice-0",
+          "accepted": true,
+          "expected": true,
+          "old_key_opens_new": false,
+          "new_key_opens_old": false
+        },
+        {
+          "document": "low-0",
+          "user": "bob-0",
+          "accepted": true,
+          "expected": true,
+          "old_key_opens_new": false,
+          "new_key_opens_old": false
+        },
+        {
+          "document": "low-0",
+          "user": "admin-0",
+          "accepted": true,
+          "expected": true,
+          "old_key_opens_new": false,
+          "new_key_opens_old": false
+        },
+        {
+          "document": "low-0",
+          "user": "retired-0",
+          "accepted": false,
+          "expected": false,
+          "old_key_opens_new": false,
+          "new_key_opens_old": null
+        },
+        {
+          "document": "low-0",
+          "user": "branches-0",
+          "accepted": true,
+          "expected": true,
+          "old_key_opens_new": false,
+          "new_key_opens_old": false
+        },
+        {
+          "document": "low-0",
+          "user": "overlap-0",
+          "accepted": false,
+          "expected": false,
+          "old_key_opens_new": false,
+          "new_key_opens_old": false
+        },
+        {
+          "document": "low-0",
+          "user": "broadcast_only-0",
+          "accepted": false,
+          "expected": false,
+          "old_key_opens_new": false,
+          "new_key_opens_old": false
+        },
+        {
+          "document": "low-0",
+          "user": "repeated-0",
+          "accepted": true,
+          "expected": true,
+          "old_key_opens_new": false,
+          "new_key_opens_old": false
+        },
+        {
+          "document": "high-0",
+          "user": "alice-0",
+          "accepted": false,
+          "expected": false,
+          "old_key_opens_new": false,
+          "new_key_opens_old": false
+        },
+        {
+          "document": "high-0",
+          "user": "bob-0",
+          "accepted": false,
+          "expected": false,
+          "old_key_opens_new": false,
+          "new_key_opens_old": false
+        },
+        {
+          "document": "high-0",
+          "user": "admin-0",
+          "accepted": true,
+          "expected": true,
+          "old_key_opens_new": false,
+          "new_key_opens_old": false
+        },
+        {
+          "document": "high-0",
+          "user": "retired-0",
+          "accepted": false,
+          "expected": false,
+          "old_key_opens_new": false,
+          "new_key_opens_old": null
+        },
+        {
+          "document": "high-0",
+          "user": "branches-0",
+          "accepted": true,
+          "expected": true,
+          "old_key_opens_new": false,
+          "new_key_opens_old": false
+        },
+        {
+          "document": "high-0",
+          "user": "overlap-0",
+          "accepted": false,
+          "expected": false,
+          "old_key_opens_new": false,
+          "new_key_opens_old": false
+        },
+        {
+          "document": "high-0",
+          "user": "broadcast_only-0",
+          "accepted": false,
+          "expected": false,
+          "old_key_opens_new": false,
+          "new_key_opens_old": false
+        },
+        {
+          "document": "high-0",
+          "user": "repeated-0",
+          "accepted": false,
+          "expected": false,
+          "old_key_opens_new": false,
+          "new_key_opens_old": false
+        },
+        {
+          "document": "boolean-0",
+          "user": "alice-0",
+          "accepted": false,
+          "expected": false,
+          "old_key_opens_new": false,
+          "new_key_opens_old": false
+        },
+        {
+          "document": "boolean-0",
+          "user": "bob-0",
+          "accepted": true,
+          "expected": true,
+          "old_key_opens_new": false,
+          "new_key_opens_old": false
+        },
+        {
+          "document": "boolean-0",
+          "user": "admin-0",
+          "accepted": true,
+          "expected": true,
+          "old_key_opens_new": false,
+          "new_key_opens_old": false
+        },
+        {
+          "document": "boolean-0",
+          "user": "retired-0",
+          "accepted": false,
+          "expected": false,
+          "old_key_opens_new": false,
+          "new_key_opens_old": null
+        },
+        {
+          "document": "boolean-0",
+          "user": "branches-0",
+          "accepted": true,
+          "expected": true,
+          "old_key_opens_new": false,
+          "new_key_opens_old": false
+        },
+        {
+          "document": "boolean-0",
+          "user": "overlap-0",
+          "accepted": true,
+          "expected": true,
+          "old_key_opens_new": false,
+          "new_key_opens_old": false
+        },
+        {
+          "document": "boolean-0",
+          "user": "broadcast_only-0",
+          "accepted": false,
+          "expected": false,
+          "old_key_opens_new": false,
+          "new_key_opens_old": false
+        },
+        {
+          "document": "boolean-0",
+          "user": "repeated-0",
+          "accepted": true,
+          "expected": true,
+          "old_key_opens_new": false,
+          "new_key_opens_old": false
+        },
+        {
+          "document": "broadcast-0",
+          "user": "alice-0",
+          "accepted": true,
+          "expected": true,
+          "old_key_opens_new": false,
+          "new_key_opens_old": false
+        },
+        {
+          "document": "broadcast-0",
+          "user": "bob-0",
+          "accepted": true,
+          "expected": true,
+          "old_key_opens_new": false,
+          "new_key_opens_old": false
+        },
+        {
+          "document": "broadcast-0",
+          "user": "admin-0",
+          "accepted": true,
+          "expected": true,
+          "old_key_opens_new": false,
+          "new_key_opens_old": false
+        },
+        {
+          "document": "broadcast-0",
+          "user": "retired-0",
+          "accepted": false,
+          "expected": false,
+          "old_key_opens_new": false,
+          "new_key_opens_old": null
+        },
+        {
+          "document": "broadcast-0",
+          "user": "branches-0",
+          "accepted": true,
+          "expected": true,
+          "old_key_opens_new": false,
+          "new_key_opens_old": false
+        },
+        {
+          "document": "broadcast-0",
+          "user": "overlap-0",
+          "accepted": true,
+          "expected": true,
+          "old_key_opens_new": false,
+          "new_key_opens_old": false
+        },
+        {
+          "document": "broadcast-0",
+          "user": "broadcast_only-0",
+          "accepted": true,
+          "expected": true,
+          "old_key_opens_new": false,
+          "new_key_opens_old": false
+        },
+        {
+          "document": "broadcast-0",
+          "user": "repeated-0",
+          "accepted": true,
+          "expected": true,
+          "old_key_opens_new": false,
+          "new_key_opens_old": false
+        },
+        {
+          "document": "fr-0",
+          "user": "alice-0",
+          "accepted": true,
+          "expected": true,
+          "old_key_opens_new": false,
+          "new_key_opens_old": false
+        },
+        {
+          "document": "fr-0",
+          "user": "bob-0",
+          "accepted": true,
+          "expected": true,
+          "old_key_opens_new": false,
+          "new_key_opens_old": false
+        },
+        {
+          "document": "fr-0",
+          "user": "admin-0",
+          "accepted": true,
+          "expected": true,
+          "old_key_opens_new": false,
+          "new_key_opens_old": false
+        },
+        {
+          "document": "fr-0",
+          "user": "retired-0",
+          "accepted": false,
+          "expected": false,
+          "old_key_opens_new": false,
+          "new_key_opens_old": null
+        },
+        {
+          "document": "fr-0",
+          "user": "branches-0",
+          "accepted": false,
+          "expected": false,
+          "old_key_opens_new": false,
+          "new_key_opens_old": false
+        },
+        {
+          "document": "fr-0",
+          "user": "overlap-0",
+          "accepted": true,
+          "expected": true,
+          "old_key_opens_new": false,
+          "new_key_opens_old": false
+        },
+        {
+          "document": "fr-0",
+          "user": "broadcast_only-0",
+          "accepted": false,
+          "expected": false,
+          "old_key_opens_new": false,
+          "new_key_opens_old": false
+        },
+        {
+          "document": "fr-0",
+          "user": "repeated-0",
+          "accepted": true,
+          "expected": true,
+          "old_key_opens_new": false,
+          "new_key_opens_old": false
+        },
+        {
+          "document": "en-0",
+          "user": "alice-0",
+          "accepted": false,
+          "expected": false,
+          "old_key_opens_new": false,
+          "new_key_opens_old": false
+        },
+        {
+          "document": "en-0",
+          "user": "bob-0",
+          "accepted": false,
+          "expected": false,
+          "old_key_opens_new": false,
+          "new_key_opens_old": false
+        },
+        {
+          "document": "en-0",
+          "user": "admin-0",
+          "accepted": true,
+          "expected": true,
+          "old_key_opens_new": false,
+          "new_key_opens_old": false
+        },
+        {
+          "document": "en-0",
+          "user": "retired-0",
+          "accepted": false,
+          "expected": false,
+          "old_key_opens_new": false,
+          "new_key_opens_old": null
+        },
+        {
+          "document": "en-0",
+          "user": "branches-0",
+          "accepted": false,
+          "expected": false,
+          "old_key_opens_new": false,
+          "new_key_opens_old": false
+        },
+        {
+          "document": "en-0",
+          "user": "overlap-0",
+          "accepted": false,
+          "expected": false,
+          "old_key_opens_new": false,
+          "new_key_opens_old": false
+        },
+        {
+          "document": "en-0",
+          "user": "broadcast_only-0",
+          "accepted": false,
+          "expected": false,
+          "old_key_opens_new": false,
+          "new_key_opens_old": false
+        },
+        {
+          "document": "en-0",
+          "user": "repeated-0",
+          "accepted": false,
+          "expected": false,
+          "old_key_opens_new": false,
+          "new_key_opens_old": false
+        },
+        {
+          "document": "marketing-0",
+          "user": "alice-0",
+          "accepted": false,
+          "expected": false,
+          "old_key_opens_new": false,
+          "new_key_opens_old": false
+        },
+        {
+          "document": "marketing-0",
+          "user": "bob-0",
+          "accepted": false,
+          "expected": false,
+          "old_key_opens_new": false,
+          "new_key_opens_old": false
+        },
+        {
+          "document": "marketing-0",
+          "user": "admin-0",
+          "accepted": true,
+          "expected": true,
+          "old_key_opens_new": false,
+          "new_key_opens_old": false
+        },
+        {
+          "document": "marketing-0",
+          "user": "retired-0",
+          "accepted": false,
+          "expected": false,
+          "old_key_opens_new": false,
+          "new_key_opens_old": null
+        },
+        {
+          "document": "marketing-0",
+          "user": "branches-0",
+          "accepted": false,
+          "expected": false,
+          "old_key_opens_new": false,
+          "new_key_opens_old": false
+        },
+        {
+          "document": "marketing-0",
+          "user": "overlap-0",
+          "accepted": false,
+          "expected": false,
+          "old_key_opens_new": false,
+          "new_key_opens_old": false
+        },
+        {
+          "document": "marketing-0",
+          "user": "broadcast_only-0",
+          "accepted": false,
+          "expected": false,
+          "old_key_opens_new": false,
+          "new_key_opens_old": false
+        },
+        {
+          "document": "marketing-0",
+          "user": "repeated-0",
+          "accepted": false,
+          "expected": false,
+          "old_key_opens_new": false,
+          "new_key_opens_old": false
+        },
+        {
+          "document": "joint-0",
+          "user": "alice-0",
+          "accepted": false,
+          "expected": false,
+          "old_key_opens_new": false,
+          "new_key_opens_old": false
+        },
+        {
+          "document": "joint-0",
+          "user": "bob-0",
+          "accepted": true,
+          "expected": true,
+          "old_key_opens_new": false,
+          "new_key_opens_old": false
+        },
+        {
+          "document": "joint-0",
+          "user": "admin-0",
+          "accepted": true,
+          "expected": true,
+          "old_key_opens_new": false,
+          "new_key_opens_old": false
+        },
+        {
+          "document": "joint-0",
+          "user": "retired-0",
+          "accepted": false,
+          "expected": false,
+          "old_key_opens_new": false,
+          "new_key_opens_old": null
+        },
+        {
+          "document": "joint-0",
+          "user": "branches-0",
+          "accepted": false,
+          "expected": false,
+          "old_key_opens_new": false,
+          "new_key_opens_old": false
+        },
+        {
+          "document": "joint-0",
+          "user": "overlap-0",
+          "accepted": false,
+          "expected": false,
+          "old_key_opens_new": false,
+          "new_key_opens_old": false
+        },
+        {
+          "document": "joint-0",
+          "user": "broadcast_only-0",
+          "accepted": false,
+          "expected": false,
+          "old_key_opens_new": false,
+          "new_key_opens_old": false
+        },
+        {
+          "document": "joint-0",
+          "user": "repeated-0",
+          "accepted": true,
+          "expected": true,
+          "old_key_opens_new": false,
+          "new_key_opens_old": false
+        }
+      ],
+      "cross_domain_old_keys_rejected": true,
+      "cross_domain_old_to_new_checks": 72,
+      "cross_domain_new_to_old_checks": 63,
+      "target_relation": {
+        "contract": "reduce",
+        "checked_pairs": 72,
+        "old_accepts": 60,
+        "target_accepts": 34,
+        "removed": 26,
+        "added": 0,
+        "satisfied": true
+      },
+      "retained_old_pairs_still_usable": true
+    },
+    "complete": true
+  },
+  "common_seconds": {
+    "inspect": 0.078733093,
+    "stage": 0.481985134
+  },
+  "modes": [
+    {
+      "migration_mode": "strict",
+      "activation": {
+        "activated": true,
+        "pointer_sha3_256": "c50607b4c703c656b0da9cad75bea228431bfbead383c86cd35d6d960f8f3961",
+        "receipt": "/mnt/code/lp_cover_crypt/tmp/experiment-refresh.FOfDBd/tmp/lp-modes-trial-p0_rmzyt/workspace/strict-8mryibv4/intent.json",
+        "receipt_sha3_256": "400b7b49749c775caff01b8124a8644e57b6ca2bbd4b0b0a9bc6e0e2966113a8",
+        "migration_mode": "strict",
+        "phase_seconds": {
+          "verify": 0.36677819499891484,
+          "public_export": 0.045996287000889424,
+          "publication": 0.009730963000038173
+        }
+      },
+      "active_configuration": {
+        "migration_mode": "strict",
+        "routes": {
+          "lp": {
+            "binding_sha3_256": "4b074aa9b9eee65033a1a97b9356a8c081014febec781be2b42b4f9636b00820",
+            "directory": "/mnt/code/lp_cover_crypt/tmp/experiment-refresh.FOfDBd/tmp/lp-modes-trial-p0_rmzyt/workspace/strict-8mryibv4/public",
+            "domain_id": "96b9264849e0e3558dbe0642a72350732e5dd0cab7a3e9b9f4d4f0f859e2422e",
+            "kind": "lp-v2",
+            "schema": "lp-domain-pointer-1",
+            "stage_sha3_256": "458657eb60e115b07ccd58116e50f6417ca638279bcbf152420aab8691903ff0"
+          }
+        },
+        "schema": "lp-domain-routes-1"
+      },
+      "seconds": {
+        "activate": 0.476073835,
+        "verify": 0.36677819499891484,
+        "public_export": 0.045996287000889424,
+        "publication": 0.009730963000038173,
+        "workflow_accounted": 1.036792062
+      },
+      "read_seconds": {
+        "lp-low-0": 0.054861156,
+        "legacy-development-0": 0.051122052,
+        "lp-development-0": 0.053827588
+      },
+      "witnesses": {
+        "lp-low-0": {
+          "schema": "lp-domain-read-check-1",
+          "domain_id": "96b9264849e0e3558dbe0642a72350732e5dd0cab7a3e9b9f4d4f0f859e2422e",
+          "kind": "lp-v2",
+          "document": "low-0",
+          "cryptographic_attempts": 1,
+          "route": "lp",
+          "admitted": true,
+          "accepted": true,
+          "plaintext_sha3_256": "e2fec2e57a5ee0fab40a6dd38873140798208c9b5c20926d22df08b543dc062f"
+        },
+        "legacy-development-0": {
+          "schema": "lp-domain-read-check-1",
+          "route": "legacy",
+          "admitted": false,
+          "accepted": false,
+          "cryptographic_attempts": 0,
+          "document": "development-0",
+          "plaintext_sha3_256": null,
+          "reason": "legacy admission closed"
+        },
+        "lp-development-0": {
+          "schema": "lp-domain-read-check-1",
+          "domain_id": "96b9264849e0e3558dbe0642a72350732e5dd0cab7a3e9b9f4d4f0f859e2422e",
+          "kind": "lp-v2",
+          "document": "development-0",
+          "cryptographic_attempts": 1,
+          "route": "lp",
+          "admitted": true,
+          "accepted": false,
+          "plaintext_sha3_256": null
+        }
+      },
+      "offline_legacy_witness": {
+        "schema": "lp-domain-read-probe-1",
+        "accepted": true,
+        "plaintext_sha3_256": "663685cf462a40bad67b740f58a2193de190d2a00b123bac348c651e25f8bf17"
+      },
+      "matrix": null,
+      "negative_checks": [],
+      "storage": {
+        "source_bytes": 413221,
+        "stage_bytes": 430609,
+        "lp_public_files_bytes": 85461,
+        "recipient_package_files_bytes": 499252,
+        "retained_material_bytes": 1428543,
+        "control_bytes": 18638,
+        "legacy_public_bytes": 46897,
+        "lp_public_bytes": 83718,
+        "admitted_public_bytes": 83718,
+        "admitted_recipient_key_bytes": 189996
+      },
+      "exact_legacy_pointer_rollback": true
+    },
+    {
+      "migration_mode": "compatibility",
+      "activation": {
+        "activated": true,
+        "pointer_sha3_256": "2e294c5a112e9ea971e9d6a9d2827f5bbcba1272fe8332afb81b9eb34ae7ed9c",
+        "receipt": "/mnt/code/lp_cover_crypt/tmp/experiment-refresh.FOfDBd/tmp/lp-modes-trial-p0_rmzyt/workspace/compatibility-erwdrcw3/intent.json",
+        "receipt_sha3_256": "fb52b95e2a3b0b3edb4f702865e503256dc454d0e33e0de667c4a6a0b3b1ac8c",
+        "migration_mode": "compatibility",
+        "phase_seconds": {
+          "verify": 0.35522785899956943,
+          "public_export": 0.046152781000273535,
+          "publication": 0.010065279999253107
+        }
+      },
+      "active_configuration": {
+        "migration_mode": "compatibility",
+        "routes": {
+          "legacy": {
+            "directory": "/mnt/code/lp_cover_crypt/tmp/experiment-refresh.FOfDBd/tmp/lp-modes-trial-p0_rmzyt/workspace/source",
+            "domain_id": "804f72b5d6be31d33e94019008d03d2cd7faef5a1e862eb509b0dd5872f5e1a4",
+            "kind": "stock-v15",
+            "schema": "lp-domain-pointer-1"
+          },
+          "lp": {
+            "binding_sha3_256": "4b074aa9b9eee65033a1a97b9356a8c081014febec781be2b42b4f9636b00820",
+            "directory": "/mnt/code/lp_cover_crypt/tmp/experiment-refresh.FOfDBd/tmp/lp-modes-trial-p0_rmzyt/workspace/compatibility-erwdrcw3/public",
+            "domain_id": "96b9264849e0e3558dbe0642a72350732e5dd0cab7a3e9b9f4d4f0f859e2422e",
+            "kind": "lp-v2",
+            "schema": "lp-domain-pointer-1",
+            "stage_sha3_256": "458657eb60e115b07ccd58116e50f6417ca638279bcbf152420aab8691903ff0"
+          }
+        },
+        "schema": "lp-domain-routes-1"
+      },
+      "seconds": {
+        "activate": 0.463600078,
+        "verify": 0.35522785899956943,
+        "public_export": 0.046152781000273535,
+        "publication": 0.010065279999253107,
+        "workflow_accounted": 1.024318305
+      },
+      "read_seconds": {
+        "lp-low-0": 0.052568275,
+        "legacy-development-0": 0.051322238,
+        "lp-development-0": 0.050520674
+      },
+      "witnesses": {
+        "lp-low-0": {
+          "schema": "lp-domain-read-check-1",
+          "domain_id": "96b9264849e0e3558dbe0642a72350732e5dd0cab7a3e9b9f4d4f0f859e2422e",
+          "kind": "lp-v2",
+          "document": "low-0",
+          "cryptographic_attempts": 1,
+          "route": "lp",
+          "admitted": true,
+          "accepted": true,
+          "plaintext_sha3_256": "e2fec2e57a5ee0fab40a6dd38873140798208c9b5c20926d22df08b543dc062f"
+        },
+        "legacy-development-0": {
+          "schema": "lp-domain-read-check-1",
+          "domain_id": "804f72b5d6be31d33e94019008d03d2cd7faef5a1e862eb509b0dd5872f5e1a4",
+          "kind": "stock-v15",
+          "document": "development-0",
+          "cryptographic_attempts": 1,
+          "route": "legacy",
+          "admitted": true,
+          "accepted": true,
+          "plaintext_sha3_256": "663685cf462a40bad67b740f58a2193de190d2a00b123bac348c651e25f8bf17"
+        },
+        "lp-development-0": {
+          "schema": "lp-domain-read-check-1",
+          "domain_id": "96b9264849e0e3558dbe0642a72350732e5dd0cab7a3e9b9f4d4f0f859e2422e",
+          "kind": "lp-v2",
+          "document": "development-0",
+          "cryptographic_attempts": 1,
+          "route": "lp",
+          "admitted": true,
+          "accepted": false,
+          "plaintext_sha3_256": null
+        }
+      },
+      "offline_legacy_witness": {
+        "schema": "lp-domain-read-probe-1",
+        "accepted": true,
+        "plaintext_sha3_256": "663685cf462a40bad67b740f58a2193de190d2a00b123bac348c651e25f8bf17"
+      },
+      "matrix": null,
+      "negative_checks": [],
+      "storage": {
+        "source_bytes": 413221,
+        "stage_bytes": 430609,
+        "lp_public_files_bytes": 85461,
+        "recipient_package_files_bytes": 499252,
+        "retained_material_bytes": 1428543,
+        "control_bytes": 19291,
+        "legacy_public_bytes": 46897,
+        "lp_public_bytes": 83718,
+        "admitted_public_bytes": 130615,
+        "admitted_recipient_key_bytes": 495346
+      },
+      "exact_legacy_pointer_rollback": true
+    }
+  ],
+  "host_before": {
+    "utc": "2026-12-06T20:44:26.407630+00:00",
+    "loadavg": "1.21 1.23 1.30 1/1870 96735",
+    "cpu_stat": [
+      "cpu  725524 14951 114603 40642727 53883 22176 11675 0 0 0"
+    ],
+    "cpu_mhz": [
+      "cpu MHz\t\t: 3592.664",
+      "cpu MHz\t\t: 1731.347",
+      "cpu MHz\t\t: 1731.347",
+      "cpu MHz\t\t: 1731.347",
+      "cpu MHz\t\t: 3589.710",
+      "cpu MHz\t\t: 3582.018",
+      "cpu MHz\t\t: 3601.024",
+      "cpu MHz\t\t: 3592.253",
+      "cpu MHz\t\t: 3590.389",
+      "cpu MHz\t\t: 3772.673",
+      "cpu MHz\t\t: 1731.347",
+      "cpu MHz\t\t: 1731.347",
+      "cpu MHz\t\t: 1731.347",
+      "cpu MHz\t\t: 3592.409",
+      "cpu MHz\t\t: 3589.220",
+      "cpu MHz\t\t: 3586.722",
+      "cpu MHz\t\t: 1731.347",
+      "cpu MHz\t\t: 1731.347",
+      "cpu MHz\t\t: 3538.094",
+      "cpu MHz\t\t: 1731.347",
+      "cpu MHz\t\t: 1731.347",
+      "cpu MHz\t\t: 1731.347",
+      "cpu MHz\t\t: 1731.347",
+      "cpu MHz\t\t: 1731.347"
+    ],
+    "governor": "powersave",
+    "frequency_khz": "3592664",
+    "temperatures_millidegrees_c": {
+      "/sys/class/hwmon/hwmon8/temp1_input": "49000",
+      "/sys/class/hwmon/hwmon4/temp3_input": "68000",
+      "/sys/class/hwmon/hwmon4/temp1_input": "46000",
+      "/sys/class/hwmon/hwmon4/temp2_input": "48000",
+      "/sys/class/hwmon/hwmon2/temp3_input": "44850",
+      "/sys/class/hwmon/hwmon2/temp1_input": "41850",
+      "/sys/class/hwmon/hwmon2/temp2_input": "41850",
+      "/sys/class/hwmon/hwmon0/temp6_input": "33850",
+      "/sys/class/hwmon/hwmon0/temp3_input": "33850",
+      "/sys/class/hwmon/hwmon0/temp7_input": "33850",
+      "/sys/class/hwmon/hwmon0/temp4_input": "33850",
+      "/sys/class/hwmon/hwmon0/temp8_input": "33850",
+      "/sys/class/hwmon/hwmon0/temp1_input": "33850",
+      "/sys/class/hwmon/hwmon0/temp5_input": "33850",
+      "/sys/class/hwmon/hwmon0/temp9_input": "33850",
+      "/sys/class/hwmon/hwmon0/temp2_input": "33850",
+      "/sys/class/hwmon/hwmon7/temp1_input": "39500",
+      "/sys/class/hwmon/hwmon5/temp3_input": "37250",
+      "/sys/class/hwmon/hwmon5/temp4_input": "37250",
+      "/sys/class/hwmon/hwmon5/temp1_input": "55875",
+      "/sys/class/hwmon/hwmon3/temp1_input": "30850",
+      "/sys/class/hwmon/hwmon3/temp2_input": "30850",
+      "/sys/class/hwmon/hwmon1/temp3_input": "38850",
+      "/sys/class/hwmon/hwmon1/temp1_input": "36850",
+      "/sys/class/hwmon/hwmon1/temp2_input": "36850"
+    }
+  },
+  "host_after": {
+    "utc": "2026-12-06T20:44:28.423911+00:00",
+    "loadavg": "1.19 1.23 1.30 2/1871 96757",
+    "cpu_stat": [
+      "cpu  725711 14951 114630 40647329 53922 22179 11677 0 0 0"
+    ],
+    "cpu_mhz": [
+      "cpu MHz\t\t: 3574.603",
+      "cpu MHz\t\t: 3497.886",
+      "cpu MHz\t\t: 1731.347",
+      "cpu MHz\t\t: 3527.197",
+      "cpu MHz\t\t: 3600.827",
+      "cpu MHz\t\t: 3955.359",
+      "cpu MHz\t\t: 1731.347",
+      "cpu MHz\t\t: 1731.347",
+      "cpu MHz\t\t: 1731.347",
+      "cpu MHz\t\t: 1731.347",
+      "cpu MHz\t\t: 1731.347",
+      "cpu MHz\t\t: 1731.347",
+      "cpu MHz\t\t: 1731.347",
+      "cpu MHz\t\t: 1731.347",
+      "cpu MHz\t\t: 3590.651",
+      "cpu MHz\t\t: 1731.347",
+      "cpu MHz\t\t: 3597.368",
+      "cpu MHz\t\t: 3809.097",
+      "cpu MHz\t\t: 1731.347",
+      "cpu MHz\t\t: 1731.347",
+      "cpu MHz\t\t: 3822.980",
+      "cpu MHz\t\t: 1731.347",
+      "cpu MHz\t\t: 3575.860",
+      "cpu MHz\t\t: 1731.347"
+    ],
+    "governor": "powersave",
+    "frequency_khz": "3593027",
+    "temperatures_millidegrees_c": {
+      "/sys/class/hwmon/hwmon8/temp1_input": "49000",
+      "/sys/class/hwmon/hwmon4/temp3_input": "68000",
+      "/sys/class/hwmon/hwmon4/temp1_input": "46000",
+      "/sys/class/hwmon/hwmon4/temp2_input": "48000",
+      "/sys/class/hwmon/hwmon2/temp3_input": "44850",
+      "/sys/class/hwmon/hwmon2/temp1_input": "41850",
+      "/sys/class/hwmon/hwmon2/temp2_input": "41850",
+      "/sys/class/hwmon/hwmon0/temp6_input": "33850",
+      "/sys/class/hwmon/hwmon0/temp3_input": "33850",
+      "/sys/class/hwmon/hwmon0/temp7_input": "33850",
+      "/sys/class/hwmon/hwmon0/temp4_input": "33850",
+      "/sys/class/hwmon/hwmon0/temp8_input": "33850",
+      "/sys/class/hwmon/hwmon0/temp1_input": "33850",
+      "/sys/class/hwmon/hwmon0/temp5_input": "33850",
+      "/sys/class/hwmon/hwmon0/temp9_input": "33850",
+      "/sys/class/hwmon/hwmon0/temp2_input": "33850",
+      "/sys/class/hwmon/hwmon7/temp1_input": "39500",
+      "/sys/class/hwmon/hwmon5/temp3_input": "36250",
+      "/sys/class/hwmon/hwmon5/temp4_input": "35250",
+      "/sys/class/hwmon/hwmon5/temp1_input": "53875",
+      "/sys/class/hwmon/hwmon3/temp1_input": "30850",
+      "/sys/class/hwmon/hwmon3/temp2_input": "30850",
+      "/sys/class/hwmon/hwmon1/temp3_input": "38850",
+      "/sys/class/hwmon/hwmon1/temp1_input": "36850",
+      "/sys/class/hwmon/hwmon1/temp2_input": "36850"
+    }
+  }
+}

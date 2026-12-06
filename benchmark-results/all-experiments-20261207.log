@@ -1,0 +1,2355 @@
+[1/7] Running the complete default test suite at d139c21f4013356aeca60f6af5cdac0fa9cb57c1
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.24
+   Compiling cfg-if v1.0.4
+   Compiling libc v0.2.189
+   Compiling version_check v0.9.5
+   Compiling typenum v1.20.1
+   Compiling zerocopy v0.8.56
+   Compiling cpufeatures v0.2.17
+   Compiling subtle v2.6.1
+   Compiling serde_core v1.0.229
+   Compiling semver v1.0.28
+   Compiling serde v1.0.229
+   Compiling zmij v1.0.23
+   Compiling equivalent v1.0.2
+   Compiling opaque-debug v0.3.1
+   Compiling hashbrown v0.17.1
+   Compiling crunchy v0.2.4
+   Compiling serde_json v1.0.151
+   Compiling autocfg v1.5.1
+   Compiling memchr v2.8.3
+   Compiling tiny-keccak v2.0.2
+   Compiling signature v2.2.0
+   Compiling itoa v1.0.18
+   Compiling ciborium-io v0.2.2
+   Compiling either v1.17.0
+   Compiling keccak v0.1.6
+   Compiling anstyle v1.0.14
+   Compiling ed25519 v2.2.3
+   Compiling regex-syntax v0.8.11
+   Compiling clap_lex v1.1.0
+   Compiling same-file v1.0.6
+   Compiling cast v0.3.0
+   Compiling rustc_version v0.4.1
+   Compiling leb128 v0.2.7
+   Compiling walkdir v2.5.0
+   Compiling clap_builder v4.6.6
+   Compiling itertools v0.10.5
+   Compiling anes v0.1.6
+   Compiling oorandom v11.1.5
+   Compiling once_cell v1.21.4
+   Compiling base64 v0.21.7
+   Compiling generic-array v0.14.9
+   Compiling num-traits v0.2.19
+   Compiling curve25519-dalek v4.1.3
+   Compiling indexmap v2.14.0
+   Compiling syn v2.0.119
+   Compiling syn v3.0.3
+   Compiling hybrid-array v0.2.3
+   Compiling regex-automata v0.4.18
+   Compiling getrandom v0.2.17
+   Compiling is-terminal v0.4.17
+   Compiling criterion-plot v0.5.0
+   Compiling rand_core v0.6.4
+   Compiling block-buffer v0.10.4
+   Compiling inout v0.1.4
+   Compiling crypto-common v0.1.6
+   Compiling digest v0.10.7
+   Compiling cipher v0.4.4
+   Compiling universal-hash v0.5.1
+   Compiling aead v0.5.2
+   Compiling polyval v0.6.2
+   Compiling sha2 v0.10.9
+   Compiling sha3 v0.10.9
+   Compiling ctr v0.9.2
+   Compiling aes v0.8.4
+   Compiling ghash v0.5.1
+   Compiling clap v4.6.6
+   Compiling serde_derive v1.0.229
+   Compiling regex v1.13.1
+   Compiling zerocopy-derive v0.8.56
+   Compiling zeroize_derive v1.5.0
+   Compiling curve25519-dalek-derive v0.1.1
+   Compiling zeroize v1.9.0
+   Compiling kem v0.3.0-pre.0
+   Compiling aes-gcm v0.10.3
+   Compiling ml-kem v0.2.3
+   Compiling tinytemplate v1.2.1
+   Compiling ed25519-dalek v2.2.0
+   Compiling half v2.7.1
+   Compiling ppv-lite86 v0.2.21
+   Compiling ciborium-ll v0.2.2
+   Compiling rand_chacha v0.3.1
+   Compiling ciborium v0.2.2
+   Compiling cosmian_crypto_core v10.3.0
+   Compiling criterion v0.5.1
+   Compiling cosmian_cover_crypt v15.0.0 (/mnt/code/lp_cover_crypt/tmp/experiment-refresh.FOfDBd)
+warning: value assigned to `n` is never read
+   --> src/core/serialization/mod.rs:149:21
+    |
+149 |         let mut n = self.s.write(ser)?;
+    |                     ^^^^^^^^^^^^^^^^^^ this value is reassigned later and never used
+150 |
+151 |         n += ser.write_leb128_u64(self.tracers.len() as u64)?;
+    |         ----------------------------------------------------- `n` is overwritten here before the previous value is read
+    |
+    = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+warning: value assigned to `n` is never read
+   --> src/core/serialization/mod.rs:151:9
+    |
+151 |         n += ser.write_leb128_u64(self.tracers.len() as u64)?;
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ this value is reassigned later and never used
+...
+157 |         n = ser.write_leb128_u64(self.users.len() as u64)?;
+    |         -------------------------------------------------- `n` is overwritten here before the previous value is read
+
+warning: value assigned to `n` is never read
+   --> src/core/serialization/mod.rs:153:13
+    |
+153 |             n += ser.write(sk)?;
+    |             ^^^^^^^^^^^^^^^^^^^ this value is reassigned later and never used
+154 |             n += ser.write(pk)?;
+    |             ------------------- `n` is overwritten here before the previous value is read
+
+warning: value assigned to `n` is never read
+   --> src/core/serialization/mod.rs:154:13
+    |
+154 |             n += ser.write(pk)?;
+    |             ^^^^^^^^^^^^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+
+warning: struct `Encapsulation768` is never constructed
+   --> src/core/kem/mlkem.rs:153:5
+    |
+153 |     Encapsulation768,
+    |     ^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+    = note: this warning originates in the macro `make_mlkem` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: struct `MlKem768` is never constructed
+   --> src/core/kem/mlkem.rs:148:5
+    |
+148 |     MlKem768,
+    |     ^^^^^^^^
+    |
+    = note: this warning originates in the macro `make_mlkem` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> src/data_struct/revision_vec.rs:134:16
+    |
+134 |     pub fn bfs(&self) -> BfsQueue<T> {
+    |                ^^^^^     ^^^^^^^^^^^ the same lifetime is hidden here
+    |                |
+    |                the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+    = note: `#[warn(mismatched_lifetime_syntaxes)]` on by default
+help: use `'_` for type paths
+    |
+134 |     pub fn bfs(&self) -> BfsQueue<'_, T> {
+    |                                   +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+  --> src/api.rs:33:16
+   |
+33 |     pub fn rng(&self) -> MutexGuard<CsRng> {
+   |                ^^^^^     ^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+   |                |
+   |                the lifetime is elided here
+   |
+   = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+   |
+33 |     pub fn rng(&self) -> MutexGuard<'_, CsRng> {
+   |                                     +++
+
+warning: `cosmian_cover_crypt` (lib) generated 8 warnings (run `cargo fix --lib -p cosmian_cover_crypt` to apply 2 suggestions)
+warning: `cosmian_cover_crypt` (lib test) generated 6 warnings (6 duplicates)
+warning: unused dependency `serde_json`
+  --> Cargo.toml:56:1
+   |
+56 | serde_json = { version = "1.0", features = ["preserve_order"] }
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `cargo::unused_dependencies` is set to `warn` by default
+help: consider removing the dependency on `serde_json`
+help: to still use for development builds, move to `dev-dependencies`
+warning: `cosmian_cover_crypt` (manifest) generated 1 warning
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 11.88s
+     Running unittests src/lib.rs (target/debug/build/cosmian_cover_crypt/a68d7634f8aad34c/out/cosmian_cover_crypt-a68d7634f8aad34c)
+
+running 56 tests
+test abe_policy::access_structure::serialization::test_failed_registration_does_not_consume_identifiers ... ok
+test abe_policy::access_policy::tests::test_access_policy_parsing ... ok
+test abe_policy::access_structure::serialization::test_identifier_exhaustion_is_atomic ... ok
+test abe_policy::access_structure::serialization::test_access_structure_serialization ... ok
+test abe_policy::access_structure::serialization::test_invalid_allocation_watermark_is_rejected ... ok
+test abe_policy::access_structure::serialization::test_legacy_access_structure_version_is_rejected ... ok
+test abe_policy::access_structure::serialization::test_retired_ids_survive_serialization ... ok
+test abe_policy::access_structure::tests::test_invalid_anarchic_conjunction_is_rejected ... ok
+test abe_policy::access_structure::tests::test_combine ... ok
+test abe_policy::access_structure::tests::test_ciphertext_subsumption_removes_redundant_clauses ... ok
+test abe_policy::access_structure::tests::test_lp_missing_dimension_and_explicit_maximum ... ok
+test abe_policy::access_structure::tests::test_maximum_attribute_is_structural_and_protected ... ok
+test abe_policy::access_structure::tests::test_generate_complementary_rights ... ok
+test abe_policy::access_structure::tests::test_hierarchical_conjunction_reduces_to_stronger_attribute ... ok
+test abe_policy::access_structure::tests::test_reserved_tokens_are_rejected_in_ordinary_names ... ok
+test abe_policy::access_structure::tests::test_maximum_has_explicit_key_and_ciphertext_polarity ... ok
+test abe_policy::access_structure::tests::test_mixed_broadcast_is_compiled_per_policy_path ... ok
+test abe_policy::access_structure::tests::test_validation_regression_delimiters_rejected_on_load ... ok
+test abe_policy::dimension::serialization::test_attribute_serialization ... ok
+test abe_policy::access_structure::tests::test_validation_regression_names_share_one_rule ... ok
+test abe_policy::rights::tests::test_rights ... ok
+test abe_policy::dimension::serialization::test_dimension_serialization ... ok
+test abe_policy::tests::test_edit_anarchic_attributes ... ok
+test abe_policy::tests::test_edit_hierarchic_attributes ... ok
+test abe_policy::access_structure::tests::test_validation_regression_valid_names_round_trip ... ok
+test data_struct::dictionary::tests::test_dict ... ok
+test data_struct::dictionary::tests::test_dict_serialization ... ok
+test data_struct::revision_map::tests::test_revision_map ... ok
+test data_struct::revision_vec::tests::test_revision_vec ... ok
+test abe_policy::access_structure::tests::test_validation_regression_anarchic_conflicts_ignore_term_order ... ok
+test core::tests::test_integrity_check ... ok
+test abe_policy::access_structure::tests::test_missing_dimension_scaling_matches_cartesian_product ... ok
+test core::kem::mlkem::tests::test_mlkem512 ... ok
+test core::kem::mlkem::tests::test_mlkem768 ... ok
+test core::nike::r25519::tests::test_r25519 ... ok
+test abe_policy::access_structure::tests::test_exhaustive_small_model_semantics_144_policies ... ok
+test test_utils::tests::test_broadcast ... ok
+test core::tests::test_encapsulation ... ok
+test test_utils::tests::test_single_attribute_in_access_policy ... ok
+test core::tests::test_covercrypt_pke ... ok
+test test_utils::tests::encrypt_decrypt_sym_key ... ok
+test core::tests::test_update ... ok
+test core::serialization::tests::test_serializations ... ok
+test test_utils::tests::test_least_privilege_requires_explicit_dimension_maximum ... ok
+test core::tests::test_covercrypt_kem ... ok
+test test_utils::tests::test_delete_attribute ... ok
+test test_utils::tests::test_rename_attribute ... ok
+test test_utils::tests::test_add_attribute ... ok
+test core::tests::test_rekey ... ok
+test test_utils::tests::test_rotate_then_encrypt ... ok
+test encrypted_header::serialization::test_ser ... ok
+test test_utils::tests::test_deactivate_attribute ... ok
+test test_utils::tests::test_maximum_key_requires_regeneration_after_structure_extension ... ok
+test core::tests::test_reencrypt_with_msk ... ok
+test test_utils::tests::test_retired_dimension_ids_cannot_authorize_replacement ... ok
+test test_utils::tests::test_retired_attribute_id_cannot_authorize_replacement ... ok
+
+test result: ok. 56 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.78s
+
+   Doc-tests cosmian_cover_crypt
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+0fc2bd030f0dd1acea29e94a82bc809c60b6b2c28a2460d0c86b4f6b8ba23f90
+[2/7] Running Boolean, encoded-right, and compatibility cross-build validation
+   Compiling proc-macro2 v1.0.107
+   Compiling cfg-if v1.0.4
+   Compiling libc v0.2.189
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.24
+   Compiling version_check v0.9.5
+   Compiling typenum v1.20.1
+   Compiling zerocopy v0.8.56
+   Compiling cpufeatures v0.2.17
+   Compiling serde_core v1.0.229
+   Compiling subtle v2.6.1
+   Compiling semver v1.0.28
+   Compiling serde v1.0.229
+   Compiling zmij v1.0.23
+   Compiling hashbrown v0.17.1
+   Compiling serde_json v1.0.151
+   Compiling crunchy v0.2.4
+   Compiling equivalent v1.0.2
+   Compiling opaque-debug v0.3.1
+   Compiling autocfg v1.5.1
+   Compiling memchr v2.8.3
+   Compiling tiny-keccak v2.0.2
+   Compiling itoa v1.0.18
+   Compiling signature v2.2.0
+   Compiling ciborium-io v0.2.2
+   Compiling keccak v0.1.6
+   Compiling regex-syntax v0.8.11
+   Compiling either v1.17.0
+   Compiling anstyle v1.0.14
+   Compiling clap_lex v1.1.0
+   Compiling ed25519 v2.2.3
+   Compiling cast v0.3.0
+   Compiling same-file v1.0.6
+   Compiling leb128 v0.2.7
+   Compiling rustc_version v0.4.1
+   Compiling walkdir v2.5.0
+   Compiling anes v0.1.6
+   Compiling once_cell v1.21.4
+   Compiling generic-array v0.14.9
+   Compiling clap_builder v4.6.6
+   Compiling itertools v0.10.5
+   Compiling oorandom v11.1.5
+   Compiling base64 v0.21.7
+   Compiling num-traits v0.2.19
+   Compiling curve25519-dalek v4.1.3
+   Compiling indexmap v2.14.0
+   Compiling syn v2.0.119
+   Compiling syn v3.0.3
+   Compiling hybrid-array v0.2.3
+   Compiling getrandom v0.2.17
+   Compiling is-terminal v0.4.17
+   Compiling rand_core v0.6.4
+   Compiling regex-automata v0.4.18
+   Compiling crypto-common v0.1.6
+   Compiling block-buffer v0.10.4
+   Compiling inout v0.1.4
+   Compiling universal-hash v0.5.1
+   Compiling aead v0.5.2
+   Compiling digest v0.10.7
+   Compiling cipher v0.4.4
+   Compiling criterion-plot v0.5.0
+   Compiling polyval v0.6.2
+   Compiling sha2 v0.10.9
+   Compiling sha3 v0.10.9
+   Compiling ghash v0.5.1
+   Compiling aes v0.8.4
+   Compiling ctr v0.9.2
+   Compiling clap v4.6.6
+   Compiling serde_derive v1.0.229
+   Compiling regex v1.13.1
+   Compiling zerocopy-derive v0.8.56
+   Compiling zeroize_derive v1.5.0
+   Compiling curve25519-dalek-derive v0.1.1
+   Compiling zeroize v1.9.0
+   Compiling kem v0.3.0-pre.0
+   Compiling aes-gcm v0.10.3
+   Compiling ml-kem v0.2.3
+   Compiling tinytemplate v1.2.1
+   Compiling ed25519-dalek v2.2.0
+   Compiling ppv-lite86 v0.2.21
+   Compiling half v2.7.1
+   Compiling ciborium-ll v0.2.2
+   Compiling rand_chacha v0.3.1
+   Compiling ciborium v0.2.2
+   Compiling cosmian_crypto_core v10.3.0
+   Compiling criterion v0.5.1
+   Compiling cosmian_cover_crypt v15.0.0 (/tmp/tmp.XFbdo9DYey)
+warning: value assigned to `n` is never read
+   --> src/core/serialization/mod.rs:149:21
+    |
+149 |         let mut n = self.s.write(ser)?;
+    |                     ^^^^^^^^^^^^^^^^^^ this value is reassigned later and never used
+150 |
+151 |         n += ser.write_leb128_u64(self.tracers.len() as u64)?;
+    |         ----------------------------------------------------- `n` is overwritten here before the previous value is read
+    |
+    = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+warning: value assigned to `n` is never read
+   --> src/core/serialization/mod.rs:151:9
+    |
+151 |         n += ser.write_leb128_u64(self.tracers.len() as u64)?;
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ this value is reassigned later and never used
+...
+157 |         n = ser.write_leb128_u64(self.users.len() as u64)?;
+    |         -------------------------------------------------- `n` is overwritten here before the previous value is read
+
+warning: value assigned to `n` is never read
+   --> src/core/serialization/mod.rs:153:13
+    |
+153 |             n += ser.write(sk)?;
+    |             ^^^^^^^^^^^^^^^^^^^ this value is reassigned later and never used
+154 |             n += ser.write(pk)?;
+    |             ------------------- `n` is overwritten here before the previous value is read
+
+warning: value assigned to `n` is never read
+   --> src/core/serialization/mod.rs:154:13
+    |
+154 |             n += ser.write(pk)?;
+    |             ^^^^^^^^^^^^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+
+warning: struct `Encapsulation768` is never constructed
+   --> src/core/kem/mlkem.rs:153:5
+    |
+153 |     Encapsulation768,
+    |     ^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+    = note: this warning originates in the macro `make_mlkem` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: struct `MlKem768` is never constructed
+   --> src/core/kem/mlkem.rs:148:5
+    |
+148 |     MlKem768,
+    |     ^^^^^^^^
+    |
+    = note: this warning originates in the macro `make_mlkem` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> src/data_struct/revision_vec.rs:134:16
+    |
+134 |     pub fn bfs(&self) -> BfsQueue<T> {
+    |                ^^^^^     ^^^^^^^^^^^ the same lifetime is hidden here
+    |                |
+    |                the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+    = note: `#[warn(mismatched_lifetime_syntaxes)]` on by default
+help: use `'_` for type paths
+    |
+134 |     pub fn bfs(&self) -> BfsQueue<'_, T> {
+    |                                   +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+  --> src/api.rs:33:16
+   |
+33 |     pub fn rng(&self) -> MutexGuard<CsRng> {
+   |                ^^^^^     ^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+   |                |
+   |                the lifetime is elided here
+   |
+   = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+   |
+33 |     pub fn rng(&self) -> MutexGuard<'_, CsRng> {
+   |                                     +++
+
+warning: `cosmian_cover_crypt` (lib) generated 8 warnings (run `cargo fix --lib -p cosmian_cover_crypt` to apply 2 suggestions)
+    Finished `release` profile [optimized] target(s) in 12.63s
+   Compiling proc-macro2 v1.0.107
+   Compiling libc v0.2.189
+   Compiling unicode-ident v1.0.24
+   Compiling cfg-if v1.0.4
+   Compiling quote v1.0.47
+   Compiling version_check v0.9.5
+   Compiling typenum v1.20.1
+   Compiling zerocopy v0.8.56
+   Compiling cpufeatures v0.2.17
+   Compiling subtle v2.6.1
+   Compiling serde_core v1.0.229
+   Compiling semver v1.0.28
+   Compiling serde v1.0.229
+   Compiling zmij v1.0.23
+   Compiling serde_json v1.0.151
+   Compiling opaque-debug v0.3.1
+   Compiling equivalent v1.0.2
+   Compiling hashbrown v0.17.1
+   Compiling crunchy v0.2.4
+   Compiling itoa v1.0.18
+   Compiling autocfg v1.5.1
+   Compiling tiny-keccak v2.0.2
+   Compiling memchr v2.8.3
+   Compiling signature v2.2.0
+   Compiling ciborium-io v0.2.2
+   Compiling anstyle v1.0.14
+   Compiling keccak v0.1.6
+   Compiling clap_lex v1.1.0
+   Compiling regex-syntax v0.8.11
+   Compiling either v1.17.0
+   Compiling ed25519 v2.2.3
+   Compiling cast v0.3.0
+   Compiling leb128 v0.2.7
+   Compiling same-file v1.0.6
+   Compiling once_cell v1.21.4
+   Compiling rustc_version v0.4.1
+   Compiling clap_builder v4.6.6
+   Compiling generic-array v0.14.9
+   Compiling walkdir v2.5.0
+   Compiling oorandom v11.1.5
+   Compiling anes v0.1.6
+   Compiling base64 v0.21.7
+   Compiling itertools v0.10.5
+   Compiling num-traits v0.2.19
+   Compiling curve25519-dalek v4.1.3
+   Compiling indexmap v2.14.0
+   Compiling syn v2.0.119
+   Compiling syn v3.0.3
+   Compiling hybrid-array v0.2.3
+   Compiling getrandom v0.2.17
+   Compiling is-terminal v0.4.17
+   Compiling rand_core v0.6.4
+   Compiling regex-automata v0.4.18
+   Compiling crypto-common v0.1.6
+   Compiling block-buffer v0.10.4
+   Compiling inout v0.1.4
+   Compiling universal-hash v0.5.1
+   Compiling aead v0.5.2
+   Compiling cipher v0.4.4
+   Compiling digest v0.10.7
+   Compiling criterion-plot v0.5.0
+   Compiling polyval v0.6.2
+   Compiling ghash v0.5.1
+   Compiling sha2 v0.10.9
+   Compiling sha3 v0.10.9
+   Compiling aes v0.8.4
+   Compiling ctr v0.9.2
+   Compiling clap v4.6.6
+   Compiling serde_derive v1.0.229
+   Compiling regex v1.13.1
+   Compiling zerocopy-derive v0.8.56
+   Compiling zeroize_derive v1.5.0
+   Compiling curve25519-dalek-derive v0.1.1
+   Compiling zeroize v1.9.0
+   Compiling aes-gcm v0.10.3
+   Compiling kem v0.3.0-pre.0
+   Compiling ml-kem v0.2.3
+   Compiling tinytemplate v1.2.1
+   Compiling ed25519-dalek v2.2.0
+   Compiling ppv-lite86 v0.2.21
+   Compiling half v2.7.1
+   Compiling ciborium-ll v0.2.2
+   Compiling rand_chacha v0.3.1
+   Compiling ciborium v0.2.2
+   Compiling cosmian_crypto_core v10.3.0
+   Compiling criterion v0.5.1
+   Compiling cosmian_cover_crypt v15.0.0 (/mnt/code/lp_cover_crypt/tmp/experiment-refresh.FOfDBd)
+warning: value assigned to `n` is never read
+   --> src/core/serialization/mod.rs:149:21
+    |
+149 |         let mut n = self.s.write(ser)?;
+    |                     ^^^^^^^^^^^^^^^^^^ this value is reassigned later and never used
+150 |
+151 |         n += ser.write_leb128_u64(self.tracers.len() as u64)?;
+    |         ----------------------------------------------------- `n` is overwritten here before the previous value is read
+    |
+    = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+warning: value assigned to `n` is never read
+   --> src/core/serialization/mod.rs:151:9
+    |
+151 |         n += ser.write_leb128_u64(self.tracers.len() as u64)?;
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ this value is reassigned later and never used
+...
+157 |         n = ser.write_leb128_u64(self.users.len() as u64)?;
+    |         -------------------------------------------------- `n` is overwritten here before the previous value is read
+
+warning: value assigned to `n` is never read
+   --> src/core/serialization/mod.rs:153:13
+    |
+153 |             n += ser.write(sk)?;
+    |             ^^^^^^^^^^^^^^^^^^^ this value is reassigned later and never used
+154 |             n += ser.write(pk)?;
+    |             ------------------- `n` is overwritten here before the previous value is read
+
+warning: value assigned to `n` is never read
+   --> src/core/serialization/mod.rs:154:13
+    |
+154 |             n += ser.write(pk)?;
+    |             ^^^^^^^^^^^^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+
+warning: struct `Encapsulation768` is never constructed
+   --> src/core/kem/mlkem.rs:153:5
+    |
+153 |     Encapsulation768,
+    |     ^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+    = note: this warning originates in the macro `make_mlkem` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: struct `MlKem768` is never constructed
+   --> src/core/kem/mlkem.rs:148:5
+    |
+148 |     MlKem768,
+    |     ^^^^^^^^
+    |
+    = note: this warning originates in the macro `make_mlkem` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> src/data_struct/revision_vec.rs:134:16
+    |
+134 |     pub fn bfs(&self) -> BfsQueue<T> {
+    |                ^^^^^     ^^^^^^^^^^^ the same lifetime is hidden here
+    |                |
+    |                the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+    = note: `#[warn(mismatched_lifetime_syntaxes)]` on by default
+help: use `'_` for type paths
+    |
+134 |     pub fn bfs(&self) -> BfsQueue<'_, T> {
+    |                                   +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+  --> src/api.rs:33:16
+   |
+33 |     pub fn rng(&self) -> MutexGuard<CsRng> {
+   |                ^^^^^     ^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+   |                |
+   |                the lifetime is elided here
+   |
+   = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+   |
+33 |     pub fn rng(&self) -> MutexGuard<'_, CsRng> {
+   |                                     +++
+
+warning: `cosmian_cover_crypt` (lib) generated 8 warnings (run `cargo fix --lib -p cosmian_cover_crypt` to apply 2 suggestions)
+    Finished `release` profile [optimized] target(s) in 12.72s
+{
+  "outputs": {
+    "boolean": "/mnt/code/lp_cover_crypt/tmp/experiment-refresh.FOfDBd/benchmark-results/boolean-cross-build.json",
+    "key_rights": "/mnt/code/lp_cover_crypt/tmp/experiment-refresh.FOfDBd/benchmark-results/key-rights-cross-build.json",
+    "compatibility": "/mnt/code/lp_cover_crypt/tmp/experiment-refresh.FOfDBd/benchmark-results/compatibility-matrix.json"
+  },
+  "validated": {
+    "boolean_preservation_cases": 10,
+    "encoded_key_sets": 79,
+    "coordinate_universe_rights": 80,
+    "compatibility_rows": 8
+  }
+}
+Cross-version results written to /mnt/code/lp_cover_crypt/tmp/experiment-refresh.FOfDBd/benchmark-results
+[3/7] Running the exhaustive shared-domain authorization corpus
+Preparing original Covercrypt at 089a548
+Building original Covercrypt
+warning: value assigned to `n` is never read
+   --> src/core/serialization/mod.rs:149:21
+    |
+149 |         let mut n = self.s.write(ser)?;
+    |                     ^^^^^^^^^^^^^^^^^^ this value is reassigned later and never used
+150 |
+151 |         n += ser.write_leb128_u64(self.tracers.len() as u64)?;
+    |         ----------------------------------------------------- `n` is overwritten here before the previous value is read
+    |
+    = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+warning: value assigned to `n` is never read
+   --> src/core/serialization/mod.rs:151:9
+    |
+151 |         n += ser.write_leb128_u64(self.tracers.len() as u64)?;
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ this value is reassigned later and never used
+...
+157 |         n = ser.write_leb128_u64(self.users.len() as u64)?;
+    |         -------------------------------------------------- `n` is overwritten here before the previous value is read
+
+warning: value assigned to `n` is never read
+   --> src/core/serialization/mod.rs:153:13
+    |
+153 |             n += ser.write(sk)?;
+    |             ^^^^^^^^^^^^^^^^^^^ this value is reassigned later and never used
+154 |             n += ser.write(pk)?;
+    |             ------------------- `n` is overwritten here before the previous value is read
+
+warning: value assigned to `n` is never read
+   --> src/core/serialization/mod.rs:154:13
+    |
+154 |             n += ser.write(pk)?;
+    |             ^^^^^^^^^^^^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+
+warning: struct `Encapsulation768` is never constructed
+   --> src/core/kem/mlkem.rs:153:5
+    |
+153 |     Encapsulation768,
+    |     ^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+    = note: this warning originates in the macro `make_mlkem` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: struct `MlKem768` is never constructed
+   --> src/core/kem/mlkem.rs:148:5
+    |
+148 |     MlKem768,
+    |     ^^^^^^^^
+    |
+    = note: this warning originates in the macro `make_mlkem` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> src/data_struct/revision_vec.rs:134:16
+    |
+134 |     pub fn bfs(&self) -> BfsQueue<T> {
+    |                ^^^^^     ^^^^^^^^^^^ the same lifetime is hidden here
+    |                |
+    |                the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+    = note: `#[warn(mismatched_lifetime_syntaxes)]` on by default
+help: use `'_` for type paths
+    |
+134 |     pub fn bfs(&self) -> BfsQueue<'_, T> {
+    |                                   +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+  --> src/api.rs:33:16
+   |
+33 |     pub fn rng(&self) -> MutexGuard<CsRng> {
+   |                ^^^^^     ^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+   |                |
+   |                the lifetime is elided here
+   |
+   = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+   |
+33 |     pub fn rng(&self) -> MutexGuard<'_, CsRng> {
+   |                                     +++
+
+Checking CC+T authorization (one decryption per pair, 12 worker(s))
+classic covercrypt shard 10/12: 6 ciphertext policies x 79 user policies = 474 pairs; one decryption/pair
+classic covercrypt shard 7/12: 7 ciphertext policies x 79 user policies = 553 pairs; one decryption/pair
+classic covercrypt shard 5/12: 7 ciphertext policies x 79 user policies = 553 pairs; one decryption/pair
+classic covercrypt shard 8/12: 6 ciphertext policies x 79 user policies = 474 pairs; one decryption/pair
+classic covercrypt shard 12/12: 6 ciphertext policies x 79 user policies = 474 pairs; one decryption/pair
+classic covercrypt shard 1/12: 7 ciphertext policies x 79 user policies = 553 pairs; one decryption/pair
+classic covercrypt shard 9/12: 6 ciphertext policies x 79 user policies = 474 pairs; one decryption/pair
+classic covercrypt shard 3/12: 7 ciphertext policies x 79 user policies = 553 pairs; one decryption/pair
+classic covercrypt shard 2/12: 7 ciphertext policies x 79 user policies = 553 pairs; one decryption/pair
+classic covercrypt shard 4/12: 7 ciphertext policies x 79 user policies = 553 pairs; one decryption/pair
+classic covercrypt shard 6/12: 7 ciphertext policies x 79 user policies = 553 pairs; one decryption/pair
+classic covercrypt shard 11/12: 6 ciphertext policies x 79 user policies = 474 pairs; one decryption/pair
+covercrypt: 79/553 pairs
+covercrypt: 79/553 pairs
+covercrypt: 79/553 pairs
+covercrypt: 79/474 pairs
+covercrypt: 79/474 pairs
+covercrypt: 79/553 pairs
+covercrypt: 79/474 pairs
+covercrypt: 79/474 pairs
+covercrypt: 79/553 pairs
+covercrypt: 79/474 pairs
+covercrypt: 79/553 pairs
+covercrypt: 79/553 pairs
+covercrypt: 158/553 pairs
+covercrypt: 158/553 pairs
+covercrypt: 158/553 pairs
+covercrypt: 158/474 pairs
+covercrypt: 158/474 pairs
+covercrypt: 158/474 pairs
+covercrypt: 158/553 pairs
+covercrypt: 158/553 pairs
+covercrypt: 158/474 pairs
+covercrypt: 158/553 pairs
+covercrypt: 158/474 pairs
+covercrypt: 158/553 pairs
+covercrypt: 237/553 pairs
+covercrypt: 237/474 pairs
+covercrypt: 237/553 pairs
+covercrypt: 237/553 pairs
+covercrypt: 237/474 pairs
+covercrypt: 237/474 pairs
+covercrypt: 237/553 pairs
+covercrypt: 237/553 pairs
+covercrypt: 237/474 pairs
+covercrypt: 237/474 pairs
+covercrypt: 316/553 pairs
+covercrypt: 237/553 pairs
+covercrypt: 237/553 pairs
+covercrypt: 316/474 pairs
+covercrypt: 316/553 pairs
+covercrypt: 316/553 pairs
+covercrypt: 316/474 pairs
+covercrypt: 316/474 pairs
+covercrypt: 316/553 pairs
+covercrypt: 316/553 pairs
+covercrypt: 395/553 pairs
+covercrypt: 316/474 pairs
+covercrypt: 316/474 pairs
+covercrypt: 316/553 pairs
+covercrypt: 316/553 pairs
+covercrypt: 395/474 pairs
+covercrypt: 395/553 pairs
+covercrypt: 395/553 pairs
+covercrypt: 395/474 pairs
+covercrypt: 395/474 pairs
+covercrypt: 395/553 pairs
+covercrypt: 395/553 pairs
+covercrypt: 474/553 pairs
+covercrypt: 395/474 pairs
+covercrypt: 395/474 pairs
+covercrypt: 395/553 pairs
+covercrypt: 474/474 pairs
+covercrypt: 474/553 pairs
+covercrypt: 395/553 pairs
+covercrypt: 474/553 pairs
+covercrypt: 474/474 pairs
+covercrypt: 474/474 pairs
+covercrypt: 474/553 pairs
+covercrypt: 474/553 pairs
+covercrypt: 553/553 pairs
+covercrypt: 553/553 pairs
+covercrypt: 474/553 pairs
+covercrypt: 553/553 pairs
+covercrypt: 474/474 pairs
+covercrypt: 474/474 pairs
+covercrypt: 474/553 pairs
+covercrypt: 553/553 pairs
+covercrypt: 553/553 pairs
+covercrypt: 553/553 pairs
+covercrypt: 553/553 pairs
+hybridized covercrypt shard 5/12: 7 ciphertext policies x 79 user policies = 553 pairs; one decryption/pair
+hybridized covercrypt shard 2/12: 7 ciphertext policies x 79 user policies = 553 pairs; one decryption/pair
+hybridized covercrypt shard 1/12: 7 ciphertext policies x 79 user policies = 553 pairs; one decryption/pair
+hybridized covercrypt shard 3/12: 7 ciphertext policies x 79 user policies = 553 pairs; one decryption/pair
+hybridized covercrypt shard 4/12: 7 ciphertext policies x 79 user policies = 553 pairs; one decryption/pair
+hybridized covercrypt shard 9/12: 6 ciphertext policies x 79 user policies = 474 pairs; one decryption/pair
+hybridized covercrypt shard 8/12: 6 ciphertext policies x 79 user policies = 474 pairs; one decryption/pair
+hybridized covercrypt shard 7/12: 7 ciphertext policies x 79 user policies = 553 pairs; one decryption/pair
+hybridized covercrypt shard 6/12: 7 ciphertext policies x 79 user policies = 553 pairs; one decryption/pair
+hybridized covercrypt shard 11/12: 6 ciphertext policies x 79 user policies = 474 pairs; one decryption/pair
+hybridized covercrypt shard 12/12: 6 ciphertext policies x 79 user policies = 474 pairs; one decryption/pair
+hybridized covercrypt shard 10/12: 6 ciphertext policies x 79 user policies = 474 pairs; one decryption/pair
+covercrypt: 79/553 pairs
+covercrypt: 79/553 pairs
+covercrypt: 79/553 pairs
+covercrypt: 79/474 pairs
+covercrypt: 79/474 pairs
+covercrypt: 79/474 pairs
+covercrypt: 79/553 pairs
+covercrypt: 79/553 pairs
+covercrypt: 79/553 pairs
+covercrypt: 79/474 pairs
+covercrypt: 79/553 pairs
+covercrypt: 79/474 pairs
+covercrypt: 158/553 pairs
+covercrypt: 158/474 pairs
+covercrypt: 158/474 pairs
+covercrypt: 158/553 pairs
+covercrypt: 158/474 pairs
+covercrypt: 158/553 pairs
+covercrypt: 158/553 pairs
+covercrypt: 158/553 pairs
+covercrypt: 158/474 pairs
+covercrypt: 158/553 pairs
+covercrypt: 158/553 pairs
+covercrypt: 158/474 pairs
+covercrypt: 237/553 pairs
+covercrypt: 237/474 pairs
+covercrypt: 237/474 pairs
+covercrypt: 237/553 pairs
+covercrypt: 237/474 pairs
+covercrypt: 237/553 pairs
+covercrypt: 237/553 pairs
+covercrypt: 237/474 pairs
+covercrypt: 237/553 pairs
+covercrypt: 237/553 pairs
+covercrypt: 237/553 pairs
+covercrypt: 237/474 pairs
+covercrypt: 316/553 pairs
+covercrypt: 316/474 pairs
+covercrypt: 316/474 pairs
+covercrypt: 316/553 pairs
+covercrypt: 316/474 pairs
+covercrypt: 316/553 pairs
+covercrypt: 316/553 pairs
+covercrypt: 316/553 pairs
+covercrypt: 316/474 pairs
+covercrypt: 316/553 pairs
+covercrypt: 316/553 pairs
+covercrypt: 316/474 pairs
+covercrypt: 395/553 pairs
+covercrypt: 395/474 pairs
+covercrypt: 395/553 pairs
+covercrypt: 395/474 pairs
+covercrypt: 395/553 pairs
+covercrypt: 395/553 pairs
+covercrypt: 395/474 pairs
+covercrypt: 395/553 pairs
+covercrypt: 395/553 pairs
+covercrypt: 395/474 pairs
+covercrypt: 395/553 pairs
+covercrypt: 474/553 pairs
+covercrypt: 395/474 pairs
+covercrypt: 474/474 pairs
+covercrypt: 474/474 pairs
+covercrypt: 474/553 pairs
+covercrypt: 474/553 pairs
+covercrypt: 474/553 pairs
+covercrypt: 474/474 pairs
+covercrypt: 474/553 pairs
+covercrypt: 474/553 pairs
+covercrypt: 474/474 pairs
+covercrypt: 474/553 pairs
+covercrypt: 553/553 pairs
+covercrypt: 474/474 pairs
+covercrypt: 553/553 pairs
+covercrypt: 553/553 pairs
+covercrypt: 553/553 pairs
+covercrypt: 553/553 pairs
+covercrypt: 553/553 pairs
+covercrypt: 553/553 pairs
+Building LP-Covercrypt
+warning: value assigned to `n` is never read
+   --> src/core/serialization/mod.rs:149:21
+    |
+149 |         let mut n = self.s.write(ser)?;
+    |                     ^^^^^^^^^^^^^^^^^^ this value is reassigned later and never used
+150 |
+151 |         n += ser.write_leb128_u64(self.tracers.len() as u64)?;
+    |         ----------------------------------------------------- `n` is overwritten here before the previous value is read
+    |
+    = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+warning: value assigned to `n` is never read
+   --> src/core/serialization/mod.rs:151:9
+    |
+151 |         n += ser.write_leb128_u64(self.tracers.len() as u64)?;
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ this value is reassigned later and never used
+...
+157 |         n = ser.write_leb128_u64(self.users.len() as u64)?;
+    |         -------------------------------------------------- `n` is overwritten here before the previous value is read
+
+warning: value assigned to `n` is never read
+   --> src/core/serialization/mod.rs:153:13
+    |
+153 |             n += ser.write(sk)?;
+    |             ^^^^^^^^^^^^^^^^^^^ this value is reassigned later and never used
+154 |             n += ser.write(pk)?;
+    |             ------------------- `n` is overwritten here before the previous value is read
+
+warning: value assigned to `n` is never read
+   --> src/core/serialization/mod.rs:154:13
+    |
+154 |             n += ser.write(pk)?;
+    |             ^^^^^^^^^^^^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+
+warning: struct `Encapsulation768` is never constructed
+   --> src/core/kem/mlkem.rs:153:5
+    |
+153 |     Encapsulation768,
+    |     ^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+    = note: this warning originates in the macro `make_mlkem` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: struct `MlKem768` is never constructed
+   --> src/core/kem/mlkem.rs:148:5
+    |
+148 |     MlKem768,
+    |     ^^^^^^^^
+    |
+    = note: this warning originates in the macro `make_mlkem` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> src/data_struct/revision_vec.rs:134:16
+    |
+134 |     pub fn bfs(&self) -> BfsQueue<T> {
+    |                ^^^^^     ^^^^^^^^^^^ the same lifetime is hidden here
+    |                |
+    |                the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+    = note: `#[warn(mismatched_lifetime_syntaxes)]` on by default
+help: use `'_` for type paths
+    |
+134 |     pub fn bfs(&self) -> BfsQueue<'_, T> {
+    |                                   +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+  --> src/api.rs:33:16
+   |
+33 |     pub fn rng(&self) -> MutexGuard<CsRng> {
+   |                ^^^^^     ^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+   |                |
+   |                the lifetime is elided here
+   |
+   = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+   |
+33 |     pub fn rng(&self) -> MutexGuard<'_, CsRng> {
+   |                                     +++
+
+Checking LP-Covercrypt authorization (one decryption per pair, 12 worker(s))
+classic lp-covercrypt shard 5/12: 7 ciphertext policies x 79 user policies = 553 pairs; one decryption/pair
+classic lp-covercrypt shard 1/12: 7 ciphertext policies x 79 user policies = 553 pairs; one decryption/pair
+classic lp-covercrypt shard 2/12: 7 ciphertext policies x 79 user policies = 553 pairs; one decryption/pair
+classic lp-covercrypt shard 4/12: 7 ciphertext policies x 79 user policies = 553 pairs; one decryption/pair
+classic lp-covercrypt shard 3/12: 7 ciphertext policies x 79 user policies = 553 pairs; one decryption/pair
+classic lp-covercrypt shard 6/12: 7 ciphertext policies x 79 user policies = 553 pairs; one decryption/pair
+classic lp-covercrypt shard 7/12: 7 ciphertext policies x 79 user policies = 553 pairs; one decryption/pair
+classic lp-covercrypt shard 8/12: 6 ciphertext policies x 79 user policies = 474 pairs; one decryption/pair
+classic lp-covercrypt shard 9/12: 6 ciphertext policies x 79 user policies = 474 pairs; one decryption/pair
+classic lp-covercrypt shard 10/12: 6 ciphertext policies x 79 user policies = 474 pairs; one decryption/pair
+classic lp-covercrypt shard 12/12: 6 ciphertext policies x 79 user policies = 474 pairs; one decryption/pair
+classic lp-covercrypt shard 11/12: 6 ciphertext policies x 79 user policies = 474 pairs; one decryption/pair
+lp-covercrypt: 79/553 pairs
+lp-covercrypt: 79/553 pairs
+lp-covercrypt: 79/553 pairs
+lp-covercrypt: 79/553 pairs
+lp-covercrypt: 79/474 pairs
+lp-covercrypt: 79/474 pairs
+lp-covercrypt: 79/474 pairs
+lp-covercrypt: 79/553 pairs
+lp-covercrypt: 79/474 pairs
+lp-covercrypt: 79/553 pairs
+lp-covercrypt: 79/474 pairs
+lp-covercrypt: 79/553 pairs
+lp-covercrypt: 158/553 pairs
+lp-covercrypt: 158/474 pairs
+lp-covercrypt: 158/553 pairs
+lp-covercrypt: 158/474 pairs
+lp-covercrypt: 158/553 pairs
+lp-covercrypt: 158/474 pairs
+lp-covercrypt: 158/553 pairs
+lp-covercrypt: 158/553 pairs
+lp-covercrypt: 158/553 pairs
+lp-covercrypt: 158/474 pairs
+lp-covercrypt: 158/474 pairs
+lp-covercrypt: 158/553 pairs
+lp-covercrypt: 237/553 pairs
+lp-covercrypt: 237/474 pairs
+lp-covercrypt: 237/553 pairs
+lp-covercrypt: 237/474 pairs
+lp-covercrypt: 237/553 pairs
+lp-covercrypt: 237/474 pairs
+lp-covercrypt: 237/474 pairs
+lp-covercrypt: 237/553 pairs
+lp-covercrypt: 237/474 pairs
+lp-covercrypt: 237/553 pairs
+lp-covercrypt: 237/553 pairs
+lp-covercrypt: 237/553 pairs
+lp-covercrypt: 316/553 pairs
+lp-covercrypt: 316/474 pairs
+lp-covercrypt: 316/553 pairs
+lp-covercrypt: 316/474 pairs
+lp-covercrypt: 316/474 pairs
+lp-covercrypt: 316/474 pairs
+lp-covercrypt: 316/553 pairs
+lp-covercrypt: 316/553 pairs
+lp-covercrypt: 316/474 pairs
+lp-covercrypt: 316/553 pairs
+lp-covercrypt: 316/553 pairs
+lp-covercrypt: 316/553 pairs
+lp-covercrypt: 395/553 pairs
+lp-covercrypt: 395/474 pairs
+lp-covercrypt: 395/553 pairs
+lp-covercrypt: 395/474 pairs
+lp-covercrypt: 395/474 pairs
+lp-covercrypt: 395/474 pairs
+lp-covercrypt: 395/553 pairs
+lp-covercrypt: 395/553 pairs
+lp-covercrypt: 395/474 pairs
+lp-covercrypt: 395/553 pairs
+lp-covercrypt: 395/553 pairs
+lp-covercrypt: 474/553 pairs
+lp-covercrypt: 395/553 pairs
+lp-covercrypt: 474/474 pairs
+lp-covercrypt: 474/553 pairs
+lp-covercrypt: 474/474 pairs
+lp-covercrypt: 474/474 pairs
+lp-covercrypt: 474/553 pairs
+lp-covercrypt: 474/474 pairs
+lp-covercrypt: 474/553 pairs
+lp-covercrypt: 474/474 pairs
+lp-covercrypt: 474/553 pairs
+lp-covercrypt: 553/553 pairs
+lp-covercrypt: 474/553 pairs
+lp-covercrypt: 474/553 pairs
+lp-covercrypt: 553/553 pairs
+lp-covercrypt: 553/553 pairs
+lp-covercrypt: 553/553 pairs
+lp-covercrypt: 553/553 pairs
+lp-covercrypt: 553/553 pairs
+lp-covercrypt: 553/553 pairs
+hybridized lp-covercrypt shard 5/12: 7 ciphertext policies x 79 user policies = 553 pairs; one decryption/pair
+hybridized lp-covercrypt shard 3/12: 7 ciphertext policies x 79 user policies = 553 pairs; one decryption/pair
+hybridized lp-covercrypt shard 1/12: 7 ciphertext policies x 79 user policies = 553 pairs; one decryption/pair
+hybridized lp-covercrypt shard 2/12: 7 ciphertext policies x 79 user policies = 553 pairs; one decryption/pair
+hybridized lp-covercrypt shard 4/12: 7 ciphertext policies x 79 user policies = 553 pairs; one decryption/pair
+hybridized lp-covercrypt shard 8/12: 6 ciphertext policies x 79 user policies = 474 pairs; one decryption/pair
+hybridized lp-covercrypt shard 7/12: 7 ciphertext policies x 79 user policies = 553 pairs; one decryption/pair
+hybridized lp-covercrypt shard 6/12: 7 ciphertext policies x 79 user policies = 553 pairs; one decryption/pair
+hybridized lp-covercrypt shard 9/12: 6 ciphertext policies x 79 user policies = 474 pairs; one decryption/pair
+hybridized lp-covercrypt shard 10/12: 6 ciphertext policies x 79 user policies = 474 pairs; one decryption/pair
+hybridized lp-covercrypt shard 11/12: 6 ciphertext policies x 79 user policies = 474 pairs; one decryption/pair
+hybridized lp-covercrypt shard 12/12: 6 ciphertext policies x 79 user policies = 474 pairs; one decryption/pair
+lp-covercrypt: 79/553 pairs
+lp-covercrypt: 79/553 pairs
+lp-covercrypt: 79/474 pairs
+lp-covercrypt: 79/553 pairs
+lp-covercrypt: 79/553 pairs
+lp-covercrypt: 79/553 pairs
+lp-covercrypt: 79/474 pairs
+lp-covercrypt: 79/553 pairs
+lp-covercrypt: 79/474 pairs
+lp-covercrypt: 79/553 pairs
+lp-covercrypt: 79/474 pairs
+lp-covercrypt: 79/474 pairs
+lp-covercrypt: 158/553 pairs
+lp-covercrypt: 158/474 pairs
+lp-covercrypt: 158/553 pairs
+lp-covercrypt: 158/553 pairs
+lp-covercrypt: 158/553 pairs
+lp-covercrypt: 158/553 pairs
+lp-covercrypt: 158/474 pairs
+lp-covercrypt: 158/474 pairs
+lp-covercrypt: 158/553 pairs
+lp-covercrypt: 158/474 pairs
+lp-covercrypt: 158/553 pairs
+lp-covercrypt: 158/474 pairs
+lp-covercrypt: 237/474 pairs
+lp-covercrypt: 237/553 pairs
+lp-covercrypt: 237/474 pairs
+lp-covercrypt: 237/553 pairs
+lp-covercrypt: 237/553 pairs
+lp-covercrypt: 237/553 pairs
+lp-covercrypt: 237/553 pairs
+lp-covercrypt: 237/474 pairs
+lp-covercrypt: 237/474 pairs
+lp-covercrypt: 237/553 pairs
+lp-covercrypt: 237/474 pairs
+lp-covercrypt: 237/553 pairs
+lp-covercrypt: 316/553 pairs
+lp-covercrypt: 316/474 pairs
+lp-covercrypt: 316/474 pairs
+lp-covercrypt: 316/553 pairs
+lp-covercrypt: 316/553 pairs
+lp-covercrypt: 316/553 pairs
+lp-covercrypt: 316/553 pairs
+lp-covercrypt: 316/474 pairs
+lp-covercrypt: 316/474 pairs
+lp-covercrypt: 316/553 pairs
+lp-covercrypt: 316/553 pairs
+lp-covercrypt: 316/474 pairs
+lp-covercrypt: 395/553 pairs
+lp-covercrypt: 395/474 pairs
+lp-covercrypt: 395/474 pairs
+lp-covercrypt: 395/553 pairs
+lp-covercrypt: 395/553 pairs
+lp-covercrypt: 395/553 pairs
+lp-covercrypt: 395/553 pairs
+lp-covercrypt: 395/474 pairs
+lp-covercrypt: 395/474 pairs
+lp-covercrypt: 395/553 pairs
+lp-covercrypt: 395/553 pairs
+lp-covercrypt: 395/474 pairs
+lp-covercrypt: 474/553 pairs
+lp-covercrypt: 474/474 pairs
+lp-covercrypt: 474/474 pairs
+lp-covercrypt: 474/553 pairs
+lp-covercrypt: 474/553 pairs
+lp-covercrypt: 474/553 pairs
+lp-covercrypt: 474/474 pairs
+lp-covercrypt: 474/553 pairs
+lp-covercrypt: 474/553 pairs
+lp-covercrypt: 474/474 pairs
+lp-covercrypt: 474/553 pairs
+lp-covercrypt: 474/474 pairs
+lp-covercrypt: 553/553 pairs
+lp-covercrypt: 553/553 pairs
+lp-covercrypt: 553/553 pairs
+lp-covercrypt: 553/553 pairs
+lp-covercrypt: 553/553 pairs
+lp-covercrypt: 553/553 pairs
+lp-covercrypt: 553/553 pairs
+{
+  "scenario": "classic",
+  "baseline_ref": "089a548",
+  "measurement_kind": "authorization-only",
+  "policy_corpus": {
+    "ciphertext_policies": 79,
+    "user_policies": 79,
+    "pairs": 6241,
+    "oracle_positive_pairs": 1135,
+    "oracle_negative_pairs": 5106,
+    "same_y_pairs": 2844,
+    "different_y_pairs": 3397
+  },
+  "raw_schema_evidence": {
+    "implementation_policy_recorded": true
+  },
+  "ciphertext_compiler_observation": {
+    "recorded": true,
+    "scope": "79 normalized single-conjunction policies",
+    "policies_checked": 79,
+    "canonical_right_sets_equal_on_corpus": true
+  },
+  "oracle_relative_enforcement": {
+    "covercrypt": {
+      "true_positive": 1135,
+      "false_positive": 1442,
+      "true_negative": 3664,
+      "false_negative": 0,
+      "precision_percent": 44.04
+    },
+    "lp": {
+      "true_positive": 1135,
+      "false_positive": 0,
+      "true_negative": 5106,
+      "false_negative": 0,
+      "precision_percent": 100.0
+    }
+  },
+  "same_y": {
+    "success": {
+      "pairs": 860
+    },
+    "failure": {
+      "pairs": 1984
+    }
+  },
+  "different_y": {
+    "TP_TP": {
+      "pairs": 275
+    },
+    "TN_TN": {
+      "pairs": 1680
+    },
+    "TN_FP": {
+      "pairs": 1442
+    }
+  },
+  "v15_native_sensitivity": {
+    "criterion": "both source policies contain no dimension-local maximum '$'",
+    "ciphertext_policies": 35,
+    "user_policies": 35,
+    "pairs": 1225,
+    "oracle_positive_pairs": 214,
+    "oracle_negative_pairs": 1011,
+    "covercrypt_false_positive_pairs": 352,
+    "lp_false_positive_pairs": 0,
+    "covercrypt_oracle_relative_precision_percent": 37.81,
+    "lp_oracle_relative_precision_percent": 100.0
+  },
+  "environment": {
+    "workers": 12,
+    "workers_cpu_pinned": true,
+    "lp_git_head": "d139c21f4013356aeca60f6af5cdac0fa9cb57c1",
+    "lp_worktree_dirty": false,
+    "os": "Linux-7.3.5-arch1-1-x86_64-with-glibc2.44",
+    "cpu": "AMD Ryzen 9 5900 12-Core Processor",
+    "memory_gib": 62.7,
+    "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09) (Arch Linux rust 1:1.100.0-1)",
+    "cargo": "cargo 1.100.0 (3acc79c0c 2026-11-05) (Arch Linux rust 1:1.100.0-1)"
+  }
+}
+{
+  "scenario": "hybridized",
+  "baseline_ref": "089a548",
+  "measurement_kind": "authorization-only",
+  "policy_corpus": {
+    "ciphertext_policies": 79,
+    "user_policies": 79,
+    "pairs": 6241,
+    "oracle_positive_pairs": 1135,
+    "oracle_negative_pairs": 5106,
+    "same_y_pairs": 2844,
+    "different_y_pairs": 3397
+  },
+  "raw_schema_evidence": {
+    "implementation_policy_recorded": true
+  },
+  "ciphertext_compiler_observation": {
+    "recorded": true,
+    "scope": "79 normalized single-conjunction policies",
+    "policies_checked": 79,
+    "canonical_right_sets_equal_on_corpus": true
+  },
+  "oracle_relative_enforcement": {
+    "covercrypt": {
+      "true_positive": 1135,
+      "false_positive": 1442,
+      "true_negative": 3664,
+      "false_negative": 0,
+      "precision_percent": 44.04
+    },
+    "lp": {
+      "true_positive": 1135,
+      "false_positive": 0,
+      "true_negative": 5106,
+      "false_negative": 0,
+      "precision_percent": 100.0
+    }
+  },
+  "same_y": {
+    "success": {
+      "pairs": 860
+    },
+    "failure": {
+      "pairs": 1984
+    }
+  },
+  "different_y": {
+    "TP_TP": {
+      "pairs": 275
+    },
+    "TN_TN": {
+      "pairs": 1680
+    },
+    "TN_FP": {
+      "pairs": 1442
+    }
+  },
+  "v15_native_sensitivity": {
+    "criterion": "both source policies contain no dimension-local maximum '$'",
+    "ciphertext_policies": 35,
+    "user_policies": 35,
+    "pairs": 1225,
+    "oracle_positive_pairs": 214,
+    "oracle_negative_pairs": 1011,
+    "covercrypt_false_positive_pairs": 352,
+    "lp_false_positive_pairs": 0,
+    "covercrypt_oracle_relative_precision_percent": 37.81,
+    "lp_oracle_relative_precision_percent": 100.0
+  },
+  "environment": {
+    "workers": 12,
+    "workers_cpu_pinned": true,
+    "lp_git_head": "d139c21f4013356aeca60f6af5cdac0fa9cb57c1",
+    "lp_worktree_dirty": false,
+    "os": "Linux-7.3.5-arch1-1-x86_64-with-glibc2.44",
+    "cpu": "AMD Ryzen 9 5900 12-Core Processor",
+    "memory_gib": 62.7,
+    "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09) (Arch Linux rust 1:1.100.0-1)",
+    "cargo": "cargo 1.100.0 (3acc79c0c 2026-11-05) (Arch Linux rust 1:1.100.0-1)"
+  }
+}
+Results written to /mnt/code/lp_cover_crypt/tmp/experiment-refresh.FOfDBd/benchmark-results
+02fb9fd5b26bed7d46a35a63df40e2b4c68e2810127b5a07bec1cc8ca788db7e
+verified 15 files
+[4/7] Running native / CC+T / LP full costs and scaling
+Building immutable stock and LP snapshots
+[1/180] batch 1: reference classic stock
+[2/180] batch 1: reference classic cc-t
+[3/180] batch 1: reference classic lp
+[4/180] batch 1: reference hybridized stock
+[5/180] batch 1: reference hybridized cc-t
+[6/180] batch 1: reference hybridized lp
+[7/180] batch 1: anarchy-2 classic stock
+[8/180] batch 1: anarchy-2 classic cc-t
+[9/180] batch 1: anarchy-2 classic lp
+[10/180] batch 1: anarchy-2 hybridized stock
+[11/180] batch 1: anarchy-2 hybridized cc-t
+[12/180] batch 1: anarchy-2 hybridized lp
+[13/180] batch 1: anarchy-3 classic stock
+[14/180] batch 1: anarchy-3 classic cc-t
+[15/180] batch 1: anarchy-3 classic lp
+[16/180] batch 1: anarchy-3 hybridized stock
+[17/180] batch 1: anarchy-3 hybridized cc-t
+[18/180] batch 1: anarchy-3 hybridized lp
+[19/180] batch 1: anarchy-4 classic stock
+[20/180] batch 1: anarchy-4 classic cc-t
+[21/180] batch 1: anarchy-4 classic lp
+[22/180] batch 1: anarchy-4 hybridized stock
+[23/180] batch 1: anarchy-4 hybridized cc-t
+[24/180] batch 1: anarchy-4 hybridized lp
+[25/180] batch 1: anarchy-5 classic stock
+[26/180] batch 1: anarchy-5 classic cc-t
+[27/180] batch 1: anarchy-5 classic lp
+[28/180] batch 1: anarchy-5 hybridized stock
+[29/180] batch 1: anarchy-5 hybridized cc-t
+[30/180] batch 1: anarchy-5 hybridized lp
+[31/180] batch 2: anarchy-5 hybridized stock
+[32/180] batch 2: anarchy-5 hybridized lp
+[33/180] batch 2: anarchy-5 hybridized cc-t
+[34/180] batch 2: anarchy-5 classic stock
+[35/180] batch 2: anarchy-5 classic lp
+[36/180] batch 2: anarchy-5 classic cc-t
+[37/180] batch 2: anarchy-4 hybridized stock
+[38/180] batch 2: anarchy-4 hybridized lp
+[39/180] batch 2: anarchy-4 hybridized cc-t
+[40/180] batch 2: anarchy-4 classic stock
+[41/180] batch 2: anarchy-4 classic lp
+[42/180] batch 2: anarchy-4 classic cc-t
+[43/180] batch 2: anarchy-3 hybridized stock
+[44/180] batch 2: anarchy-3 hybridized lp
+[45/180] batch 2: anarchy-3 hybridized cc-t
+[46/180] batch 2: anarchy-3 classic stock
+[47/180] batch 2: anarchy-3 classic lp
+[48/180] batch 2: anarchy-3 classic cc-t
+[49/180] batch 2: anarchy-2 hybridized stock
+[50/180] batch 2: anarchy-2 hybridized lp
+[51/180] batch 2: anarchy-2 hybridized cc-t
+[52/180] batch 2: anarchy-2 classic stock
+[53/180] batch 2: anarchy-2 classic lp
+[54/180] batch 2: anarchy-2 classic cc-t
+[55/180] batch 2: reference hybridized stock
+[56/180] batch 2: reference hybridized lp
+[57/180] batch 2: reference hybridized cc-t
+[58/180] batch 2: reference classic stock
+[59/180] batch 2: reference classic lp
+[60/180] batch 2: reference classic cc-t
+[61/180] batch 3: reference classic cc-t
+[62/180] batch 3: reference classic stock
+[63/180] batch 3: reference classic lp
+[64/180] batch 3: reference hybridized cc-t
+[65/180] batch 3: reference hybridized stock
+[66/180] batch 3: reference hybridized lp
+[67/180] batch 3: anarchy-2 classic cc-t
+[68/180] batch 3: anarchy-2 classic stock
+[69/180] batch 3: anarchy-2 classic lp
+[70/180] batch 3: anarchy-2 hybridized cc-t
+[71/180] batch 3: anarchy-2 hybridized stock
+[72/180] batch 3: anarchy-2 hybridized lp
+[73/180] batch 3: anarchy-3 classic cc-t
+[74/180] batch 3: anarchy-3 classic stock
+[75/180] batch 3: anarchy-3 classic lp
+[76/180] batch 3: anarchy-3 hybridized cc-t
+[77/180] batch 3: anarchy-3 hybridized stock
+[78/180] batch 3: anarchy-3 hybridized lp
+[79/180] batch 3: anarchy-4 classic cc-t
+[80/180] batch 3: anarchy-4 classic stock
+[81/180] batch 3: anarchy-4 classic lp
+[82/180] batch 3: anarchy-4 hybridized cc-t
+[83/180] batch 3: anarchy-4 hybridized stock
+[84/180] batch 3: anarchy-4 hybridized lp
+[85/180] batch 3: anarchy-5 classic cc-t
+[86/180] batch 3: anarchy-5 classic stock
+[87/180] batch 3: anarchy-5 classic lp
+[88/180] batch 3: anarchy-5 hybridized cc-t
+[89/180] batch 3: anarchy-5 hybridized stock
+[90/180] batch 3: anarchy-5 hybridized lp
+[91/180] batch 4: anarchy-5 hybridized cc-t
+[92/180] batch 4: anarchy-5 hybridized lp
+[93/180] batch 4: anarchy-5 hybridized stock
+[94/180] batch 4: anarchy-5 classic cc-t
+[95/180] batch 4: anarchy-5 classic lp
+[96/180] batch 4: anarchy-5 classic stock
+[97/180] batch 4: anarchy-4 hybridized cc-t
+[98/180] batch 4: anarchy-4 hybridized lp
+[99/180] batch 4: anarchy-4 hybridized stock
+[100/180] batch 4: anarchy-4 classic cc-t
+[101/180] batch 4: anarchy-4 classic lp
+[102/180] batch 4: anarchy-4 classic stock
+[103/180] batch 4: anarchy-3 hybridized cc-t
+[104/180] batch 4: anarchy-3 hybridized lp
+[105/180] batch 4: anarchy-3 hybridized stock
+[106/180] batch 4: anarchy-3 classic cc-t
+[107/180] batch 4: anarchy-3 classic lp
+[108/180] batch 4: anarchy-3 classic stock
+[109/180] batch 4: anarchy-2 hybridized cc-t
+[110/180] batch 4: anarchy-2 hybridized lp
+[111/180] batch 4: anarchy-2 hybridized stock
+[112/180] batch 4: anarchy-2 classic cc-t
+[113/180] batch 4: anarchy-2 classic lp
+[114/180] batch 4: anarchy-2 classic stock
+[115/180] batch 4: reference hybridized cc-t
+[116/180] batch 4: reference hybridized lp
+[117/180] batch 4: reference hybridized stock
+[118/180] batch 4: reference classic cc-t
+[119/180] batch 4: reference classic lp
+[120/180] batch 4: reference classic stock
+[121/180] batch 5: reference classic lp
+[122/180] batch 5: reference classic stock
+[123/180] batch 5: reference classic cc-t
+[124/180] batch 5: reference hybridized lp
+[125/180] batch 5: reference hybridized stock
+[126/180] batch 5: reference hybridized cc-t
+[127/180] batch 5: anarchy-2 classic lp
+[128/180] batch 5: anarchy-2 classic stock
+[129/180] batch 5: anarchy-2 classic cc-t
+[130/180] batch 5: anarchy-2 hybridized lp
+[131/180] batch 5: anarchy-2 hybridized stock
+[132/180] batch 5: anarchy-2 hybridized cc-t
+[133/180] batch 5: anarchy-3 classic lp
+[134/180] batch 5: anarchy-3 classic stock
+[135/180] batch 5: anarchy-3 classic cc-t
+[136/180] batch 5: anarchy-3 hybridized lp
+[137/180] batch 5: anarchy-3 hybridized stock
+[138/180] batch 5: anarchy-3 hybridized cc-t
+[139/180] batch 5: anarchy-4 classic lp
+[140/180] batch 5: anarchy-4 classic stock
+[141/180] batch 5: anarchy-4 classic cc-t
+[142/180] batch 5: anarchy-4 hybridized lp
+[143/180] batch 5: anarchy-4 hybridized stock
+[144/180] batch 5: anarchy-4 hybridized cc-t
+[145/180] batch 5: anarchy-5 classic lp
+[146/180] batch 5: anarchy-5 classic stock
+[147/180] batch 5: anarchy-5 classic cc-t
+[148/180] batch 5: anarchy-5 hybridized lp
+[149/180] batch 5: anarchy-5 hybridized stock
+[150/180] batch 5: anarchy-5 hybridized cc-t
+[151/180] batch 6: anarchy-5 hybridized lp
+[152/180] batch 6: anarchy-5 hybridized cc-t
+[153/180] batch 6: anarchy-5 hybridized stock
+[154/180] batch 6: anarchy-5 classic lp
+[155/180] batch 6: anarchy-5 classic cc-t
+[156/180] batch 6: anarchy-5 classic stock
+[157/180] batch 6: anarchy-4 hybridized lp
+[158/180] batch 6: anarchy-4 hybridized cc-t
+[159/180] batch 6: anarchy-4 hybridized stock
+[160/180] batch 6: anarchy-4 classic lp
+[161/180] batch 6: anarchy-4 classic cc-t
+[162/180] batch 6: anarchy-4 classic stock
+[163/180] batch 6: anarchy-3 hybridized lp
+[164/180] batch 6: anarchy-3 hybridized cc-t
+[165/180] batch 6: anarchy-3 hybridized stock
+[166/180] batch 6: anarchy-3 classic lp
+[167/180] batch 6: anarchy-3 classic cc-t
+[168/180] batch 6: anarchy-3 classic stock
+[169/180] batch 6: anarchy-2 hybridized lp
+[170/180] batch 6: anarchy-2 hybridized cc-t
+[171/180] batch 6: anarchy-2 hybridized stock
+[172/180] batch 6: anarchy-2 classic lp
+[173/180] batch 6: anarchy-2 classic cc-t
+[174/180] batch 6: anarchy-2 classic stock
+[175/180] batch 6: reference hybridized lp
+[176/180] batch 6: reference hybridized cc-t
+[177/180] batch 6: reference hybridized stock
+[178/180] batch 6: reference classic lp
+[179/180] batch 6: reference classic cc-t
+[180/180] batch 6: reference classic stock
+Additional native-baseline and full-cost evaluation
+
+each observation is one fresh-process batch mean, equal weight per native policy; mean/SD/range describe this host, not deployments
+No timing comparison with the earlier paper run is made.
+
+CLASSIC
+variant | universe | MSK bytes | MPK bytes | mean USK bytes | mean rights
+stock | 36 | 1617 | 1432 | 795.26 | 17.17
+cc-t | 80 | 3325 | 3052 | 1024.03 | 23.31
+lp | 80 | 3326 | 3053 | 422.00 | 7.11
+
+Reference costs, microseconds: mean [min, max] of batch means
+structure/issue_35_and_serialize_msk: 1023.93 [997.24, 1139.93] | 1145.26 [1143.12, 1150.53] | 844.03 [828.34, 878.12]
+structure/serialize_mpk: 145.96 [145.23, 147.36] | 309.96 [291.74, 318.68] | 324.61 [320.64, 338.87]
+structure/serialize_msk: 8.89 [8.71, 9.34] | 9.57 [9.08, 9.75] | 9.89 [9.83, 9.95]
+structure/setup_35_source_roundtrips_and_state_bytes: 18808.57 [17840.94, 20306.56] | 23759.29 [21941.45, 25053.38] | 14436.68 [13865.62, 14926.59]
+structure/setup_full: 1085.35 [1040.95, 1180.08] | 2348.11 [2183.74, 2606.54] | 2387.08 [2187.71, 2782.85]
+structure/update_unchanged_structure: 1073.19 [991.91, 1224.69] | 2184.05 [2067.51, 2238.90] | 2312.06 [2135.75, 2539.12]
+native_policy_mean/ciphertext_compile_source: 0.83 [0.79, 0.87] | 0.83 [0.79, 0.91] | 1.38 [1.30, 1.44]
+native_policy_mean/decrypt_from_bytes: 398.95 [383.38, 410.23] | 475.27 [437.49, 512.60] | 250.12 [232.73, 262.23]
+native_policy_mean/decrypt_prebuilt: 387.53 [360.48, 428.56] | 450.36 [414.42, 488.74] | 228.89 [222.54, 237.86]
+native_policy_mean/encaps_api: 91.38 [86.45, 100.32] | 86.92 [82.64, 90.19] | 90.42 [85.98, 93.01]
+native_policy_mean/encrypt_source_to_bytes: 98.93 [94.62, 103.18] | 95.40 [89.35, 101.75] | 100.35 [95.74, 102.20]
+native_policy_mean/issue_source_to_bytes: 31.89 [31.09, 33.05] | 34.93 [33.21, 37.08] | 26.51 [25.24, 27.03]
+native_policy_mean/key_compile_ast: 5.08 [4.84, 5.33] | 6.22 [5.92, 6.54] | 2.64 [2.47, 2.73]
+native_policy_mean/key_compile_source: 5.46 [5.22, 5.70] | 7.42 [6.97, 8.22] | 3.14 [2.94, 3.25]
+native_policy_mean/keygen_api: 23.13 [22.44, 23.93] | 25.34 [23.96, 27.37] | 17.74 [16.84, 18.30]
+native_policy_mean/parse_key: 0.26 [0.24, 0.27] | 0.25 [0.24, 0.27] | 0.34 [0.33, 0.35]
+native_policy_mean/source_roundtrip: 563.91 [526.01, 610.03] | 610.39 [573.54, 675.70] | 398.60 [376.92, 425.16]
+lifecycle/add_attribute_and_update: 1291.45 [1161.46, 1456.94] | 2562.26 [2407.75, 2980.03] | 2529.24 [2319.74, 2918.64]
+lifecycle/delete_attribute_and_update: 652.28 [591.70, 731.54] | 1557.71 [1458.63, 1815.45] | 1532.99 [1405.40, 1767.99]
+lifecycle/disable_attribute_and_update: 649.83 [584.67, 726.02] | 1568.88 [1470.09, 1826.43] | 1540.81 [1420.47, 1771.93]
+lifecycle/prune_complete_policy_after_rotate: 961.33 [875.64, 1209.27] | 1943.29 [1881.90, 2012.44] | 2044.36 [1856.79, 2301.01]
+lifecycle/refresh_after_delete_drop_history_error: 2.86 [2.60, 3.11] | 2.94 [2.59, 4.28] | 2.74 [2.58, 3.12]
+lifecycle/refresh_after_delete_keep_history: 4.67 [4.29, 5.19] | 4.93 [4.29, 7.74] | 4.55 [4.30, 5.51]
+lifecycle/refresh_after_rotate_drop_history: 6.25 [5.70, 7.86] | 6.08 [5.67, 7.84] | 5.97 [5.68, 7.15]
+lifecycle/refresh_after_rotate_keep_history: 7.25 [7.05, 8.10] | 7.27 [6.97, 8.60] | 7.21 [6.99, 7.99]
+lifecycle/reissue_omitted_policy_after_add: 31.86 [29.68, 35.74] | 46.14 [41.40, 67.77] | 13.35 [13.26, 13.44]
+lifecycle/rotate_complete_policy: 959.54 [876.81, 1237.94] | 1958.04 [1891.63, 2097.38] | 2000.85 [1835.03, 2325.64]
+explicit_maxima/ciphertext_compile_source: unsupported | 1.07 [0.97, 1.46] | 1.65 [1.58, 1.75]
+explicit_maxima/decrypt_from_bytes: unsupported | 1277.20 [1181.56, 1402.26] | 1253.96 [1077.72, 1433.25]
+explicit_maxima/decrypt_prebuilt: unsupported | 1064.07 [757.36, 1473.23] | 1153.13 [1057.82, 1448.30]
+explicit_maxima/encaps_api: unsupported | 83.22 [80.59, 88.83] | 83.36 [81.38, 86.28]
+explicit_maxima/encrypt_source_to_bytes: unsupported | 91.13 [88.33, 96.61] | 91.73 [89.81, 94.28]
+explicit_maxima/issue_source_to_bytes: unsupported | 99.48 [95.72, 111.34] | 61.96 [59.74, 64.78]
+explicit_maxima/key_compile_ast: unsupported | 49.38 [48.77, 50.00] | 18.05 [17.34, 18.90]
+explicit_maxima/key_compile_source: unsupported | 52.24 [51.88, 52.53] | 18.26 [17.79, 19.15]
+explicit_maxima/keygen_api: unsupported | 84.45 [82.52, 92.12] | 51.46 [49.18, 54.56]
+explicit_maxima/parse_key: unsupported | 0.79 [0.77, 0.80] | 0.35 [0.34, 0.37]
+explicit_maxima/source_roundtrip: unsupported | 1318.18 [1099.36, 1570.14] | 1522.08 [1254.53, 1754.94]
+LP vs stock: native mean USK reduction 46.94%; authority extra 3330 bytes; storage break-even 9 users under the stated model.
+LP vs cc-t: native mean USK reduction 58.79%; authority extra 2 bytes; storage break-even 1 users under the stated model.
+
+HYBRIDIZED
+variant | universe | MSK bytes | MPK bytes | mean USK bytes | mean rights
+stock | 36 | 58737 | 29432 | 27187.03 | 17.17
+cc-t | 80 | 132253 | 66252 | 37440.94 | 23.31
+lp | 80 | 132254 | 66253 | 10400.51 | 7.11
+
+Reference costs, microseconds: mean [min, max] of batch means
+structure/issue_35_and_serialize_msk: 7379.37 [7348.45, 7444.71] | 10065.77 [10019.59, 10144.33] | 3540.84 [3466.14, 3788.51]
+structure/serialize_mpk: 169.24 [162.62, 172.43] | 361.28 [331.17, 374.36] | 365.04 [332.35, 380.61]
+structure/serialize_msk: 131.32 [124.73, 135.83] | 284.87 [263.78, 303.02] | 282.94 [258.89, 297.89]
+structure/setup_35_source_roundtrips_and_state_bytes: 35198.15 [34056.58, 35850.90] | 47715.32 [46134.09, 51072.52] | 23567.08 [22317.27, 24947.00]
+structure/setup_full: 1947.71 [1880.19, 2100.24] | 4225.81 [3886.64, 4373.98] | 4118.19 [3672.78, 4238.42]
+structure/update_unchanged_structure: 999.13 [934.55, 1038.49] | 2174.24 [1886.60, 2287.46] | 2164.74 [1918.56, 2596.17]
+native_policy_mean/ciphertext_compile_source: 0.78 [0.74, 0.84] | 0.81 [0.79, 0.84] | 1.35 [1.26, 1.43]
+native_policy_mean/decrypt_from_bytes: 665.89 [640.31, 726.07] | 864.95 [797.50, 954.64] | 345.47 [316.25, 378.75]
+native_policy_mean/decrypt_prebuilt: 617.04 [580.24, 652.28] | 807.80 [790.17, 828.88] | 321.13 [295.67, 358.02]
+native_policy_mean/encaps_api: 112.72 [106.85, 120.29] | 111.63 [103.99, 116.93] | 112.55 [104.44, 119.55]
+native_policy_mean/encrypt_source_to_bytes: 118.80 [112.61, 129.95] | 121.24 [114.16, 126.82] | 123.09 [113.10, 134.24]
+native_policy_mean/issue_source_to_bytes: 205.70 [197.74, 218.52] | 274.93 [266.33, 284.14] | 93.63 [88.09, 101.07]
+native_policy_mean/key_compile_ast: 4.85 [4.62, 5.24] | 6.15 [5.92, 6.38] | 2.57 [2.42, 2.78]
+native_policy_mean/key_compile_source: 5.16 [4.92, 5.46] | 7.23 [6.97, 7.51] | 3.05 [2.88, 3.28]
+native_policy_mean/keygen_api: 141.28 [135.78, 149.59] | 187.94 [181.74, 194.71] | 63.18 [59.68, 68.14]
+native_policy_mean/parse_key: 0.25 [0.23, 0.27] | 0.25 [0.24, 0.26] | 0.33 [0.31, 0.35]
+native_policy_mean/source_roundtrip: 989.41 [918.14, 1094.90] | 1243.92 [1181.59, 1324.37] | 580.72 [526.75, 622.81]
+lifecycle/add_attribute_and_update: 1451.07 [1428.89, 1507.74] | 2917.59 [2829.11, 3195.52] | 2985.79 [2762.96, 3331.57]
+lifecycle/delete_attribute_and_update: 610.53 [595.76, 647.23] | 1506.43 [1465.14, 1670.88] | 1550.27 [1440.89, 1742.59]
+lifecycle/disable_attribute_and_update: 605.76 [595.69, 645.04] | 1500.57 [1456.03, 1663.55] | 1538.69 [1407.21, 1745.38]
+lifecycle/prune_complete_policy_after_rotate: 881.35 [851.87, 891.19] | 1946.43 [1886.43, 1998.84] | 1936.88 [1836.23, 2323.29]
+lifecycle/refresh_after_delete_drop_history_error: 80.06 [78.90, 80.91] | 79.66 [79.18, 80.27] | 79.71 [79.02, 80.64]
+lifecycle/refresh_after_delete_keep_history: 116.94 [116.65, 117.45] | 117.74 [116.65, 118.66] | 116.87 [116.12, 118.62]
+lifecycle/refresh_after_rotate_drop_history: 161.10 [159.29, 164.50] | 160.95 [159.86, 161.80] | 159.75 [158.73, 163.56]
+lifecycle/refresh_after_rotate_keep_history: 239.42 [239.06, 239.85] | 239.74 [238.05, 241.10] | 239.50 [237.54, 240.98]
+lifecycle/reissue_omitted_policy_after_add: 297.93 [295.78, 300.84] | 494.57 [487.43, 497.73] | 28.54 [28.08, 29.45]
+lifecycle/rotate_complete_policy: 1120.71 [1105.26, 1127.84] | 2212.29 [2140.91, 2363.81] | 2180.87 [2080.35, 2491.71]
+explicit_maxima/ciphertext_compile_source: unsupported | 1.01 [0.98, 1.06] | 1.75 [1.65, 1.94]
+explicit_maxima/decrypt_from_bytes: unsupported | 2481.46 [1739.26, 2929.31] | 2453.25 [1921.74, 3055.24]
+explicit_maxima/decrypt_prebuilt: unsupported | 2276.26 [1635.14, 2977.62] | 2380.65 [1883.97, 2766.49]
+explicit_maxima/encaps_api: unsupported | 108.79 [103.95, 112.83] | 108.64 [104.78, 121.05]
+explicit_maxima/encrypt_source_to_bytes: unsupported | 118.49 [112.67, 123.11] | 119.73 [114.05, 131.49]
+explicit_maxima/issue_source_to_bytes: unsupported | 960.68 [946.57, 1006.96] | 930.39 [895.25, 1042.16]
+explicit_maxima/key_compile_ast: unsupported | 49.59 [48.93, 50.02] | 18.33 [17.17, 20.69]
+explicit_maxima/key_compile_source: unsupported | 52.75 [51.55, 54.81] | 19.14 [18.35, 21.27]
+explicit_maxima/keygen_api: unsupported | 639.55 [634.39, 648.18] | 620.34 [600.46, 691.15]
+explicit_maxima/parse_key: unsupported | 0.78 [0.77, 0.78] | 0.36 [0.35, 0.40]
+explicit_maxima/source_roundtrip: unsupported | 3850.42 [3446.78, 4397.11] | 3519.40 [2817.41, 4047.47]
+LP vs stock: native mean USK reduction 61.74%; authority extra 110338 bytes; storage break-even 7 users under the stated model.
+LP vs cc-t: native mean USK reduction 72.22%; authority extra 2 bytes; storage break-even 1 users under the stated model.
+
+SYNTHETIC SCALING (three concrete values per anarchic dimension)
+shape | mode | variant | universe | MSK bytes | MPK bytes | setup mean us | sparse USK bytes | peak RSS mean KiB
+anarchy-2 | classic | cc-t | 25 | 1177 | 1014 | 809.52 | 526 | 3480
+anarchy-2 | classic | lp | 25 | 1178 | 1015 | 785.79 | 234 | 3495
+anarchy-2 | classic | stock | 16 | 827 | 682 | 539.86 | 453 | 3453
+anarchy-2 | hybridized | cc-t | 25 | 40345 | 20214 | 1392.02 | 15214 | 3797
+anarchy-2 | hybridized | lp | 25 | 40346 | 20215 | 1409.38 | 1866 | 3811
+anarchy-2 | hybridized | stock | 16 | 25307 | 12682 | 925.65 | 11877 | 3661
+anarchy-3 | classic | cc-t | 125 | 5065 | 4702 | 3520.97 | 2018 | 3598
+anarchy-3 | classic | lp | 125 | 5066 | 4703 | 3636.93 | 234 | 3623
+anarchy-3 | classic | stock | 64 | 2698 | 2457 | 1851.40 | 1347 | 3529
+anarchy-3 | hybridized | cc-t | 125 | 207433 | 103902 | 6652.33 | 81986 | 5279
+anarchy-3 | hybridized | lp | 125 | 207434 | 103903 | 6669.33 | 1866 | 5027
+anarchy-3 | hybridized | stock | 64 | 105514 | 52857 | 3669.86 | 51939 | 4399
+anarchy-4 | classic | cc-t | 625 | 24794 | 23431 | 16864.80 | 9639 | 4129
+anarchy-4 | classic | lp | 625 | 24795 | 23432 | 16829.00 | 234 | 4104
+anarchy-4 | classic | stock | 256 | 10258 | 9633 | 7120.02 | 4996 | 3752
+anarchy-4 | hybridized | cc-t | 625 | 1043162 | 522631 | 33305.86 | 416007 | 12620
+anarchy-4 | hybridized | lp | 625 | 1043163 | 522632 | 32536.92 | 1866 | 10873
+anarchy-4 | hybridized | stock | 256 | 426418 | 213633 | 13250.96 | 212260 | 7401
+anarchy-5 | classic | cc-t | 3125 | 125322 | 118959 | 82882.84 | 48539 | 7298
+anarchy-5 | classic | lp | 3125 | 125323 | 118960 | 80490.87 | 234 | 7311
+anarchy-5 | classic | stock | 1024 | 41001 | 38840 | 27317.13 | 19876 | 4964
+anarchy-5 | hybridized | cc-t | 3125 | 5223690 | 2618159 | 163493.60 | 2086907 | 49143
+anarchy-5 | hybridized | lp | 3125 | 5223691 | 2618160 | 157931.77 | 1866 | 39632
+anarchy-5 | hybridized | stock | 1024 | 1710537 | 857240 | 52931.05 | 853828 | 19407
+
+Scope: stock uses its original universe; CC+T and LP use the extended universe.
+MSK table values are before issuance; registry growth is 65N + LEB128_length(N) - 1 bytes at tracing level 1 (verified at N=1,35,128).
+Storage break-even is an expected equal-policy-mix estimate, not a universal deployment threshold.
+Native policies contain no $, so T is identity. Explicit-maxima costs are separate.
+Rotation uses the same complete policy (12 rights); deletion/drop-history is an expected failing refresh, not a successful one.
+Initialization, issuance and roundtrip are inclusive measurements: do not sum overlapping phase timings.
+No real deployment, network/disk throughput, cross-domain migration, or arbitrary mixed-hint guarantee is inferred.
+
+verified 186 files
+[5/7] Running fresh-domain migration validation
+Building stock and LP migration drivers; running preflight tests
+Validating classic-reference-preserve: relation, migration, coexistence reads, failure gates, rollback
+Validating classic-reference-reduce: relation, migration, coexistence reads, failure gates, rollback
+Validating classic-boolean-preserve: relation, migration, coexistence reads, failure gates, rollback
+Validating classic-boolean-reduce: relation, migration, coexistence reads, failure gates, rollback
+Validating hybridized-reference-preserve: relation, migration, coexistence reads, failure gates, rollback
+Validating hybridized-reference-reduce: relation, migration, coexistence reads, failure gates, rollback
+Validating hybridized-boolean-preserve: relation, migration, coexistence reads, failure gates, rollback
+Validating hybridized-boolean-reduce: relation, migration, coexistence reads, failure gates, rollback
+Extended offline migration and isolated-domain read validation
+
+Modes: classic, hybridized; profiles: reference, boolean; targets: preserve, reduce.
+Completed 8 scenarios; reference has 4 users/5 documents, Boolean has 8/9.
+272 expected failure gates rejected; all plaintext and reviewed authorization checks passed.
+Old-domain keys cannot decrypt the tested new-domain ciphertexts, including broadcast.
+Retained old key/ciphertext pairs remain usable; rollback restores old authority.
+Interrupted/tampered stages never changed the local active pointer.
+Successful local cutover and exact offline pointer rollback were checked.
+Published bundles contain only MPK, ciphertexts and a public manifest, never MSK/USK files.
+Source files were unchanged; synthetic secrets were removed with private temporary workspaces.
+Both observed preserve equality and reduce subset relations are checked before staging.
+The frozen local check-read adapter binds a domain/key package and never falls back after denial.
+Scope: serialized PkeAc pairs, frozen single-writer snapshots, uniform modes, local cooperating readers.
+No in-place V1 upgrader, production service cutover, remote key delivery, secure erase, or live-write migration is implemented.
+classic/reference/preserve: 17 -> 17 allows; 20 target decisions; 40 domain reads; 34 expected failure gates.
+classic/reference/reduce: 17 -> 11 allows; 20 target decisions; 35 domain reads; 34 expected failure gates.
+classic/boolean/preserve: 60 -> 60 allows; 72 target decisions; 144 domain reads; 34 expected failure gates.
+classic/boolean/reduce: 60 -> 34 allows; 72 target decisions; 135 domain reads; 34 expected failure gates.
+hybridized/reference/preserve: 17 -> 17 allows; 20 target decisions; 40 domain reads; 34 expected failure gates.
+hybridized/reference/reduce: 17 -> 11 allows; 20 target decisions; 35 domain reads; 34 expected failure gates.
+hybridized/boolean/preserve: 60 -> 60 allows; 72 target decisions; 144 domain reads; 34 expected failure gates.
+hybridized/boolean/reduce: 60 -> 34 allows; 72 target decisions; 135 domain reads; 34 expected failure gates.
+verified 4 files
+[6/7] Running application-inspired policies and controlled migration costs
+Checking new workloads and reports, then building stock and LP snapshots
+Application decisions: collaboration/classic/stock
+Application decisions: collaboration/classic/cc-t
+Application decisions: collaboration/classic/lp
+Application decisions: collaboration/hybridized/stock
+Application decisions: collaboration/hybridized/cc-t
+Application decisions: collaboration/hybridized/lp
+Application decisions: tenant-sharing/classic/stock
+Application decisions: tenant-sharing/classic/cc-t
+Application decisions: tenant-sharing/classic/lp
+Application decisions: tenant-sharing/hybridized/stock
+Application decisions: tenant-sharing/hybridized/cc-t
+Application decisions: tenant-sharing/hybridized/lp
+Migration warm-up: b00-u32-o36-m1-hybridized-reduce
+Migration warm-up: b00-u32-o36-m1-hybridized-preserve
+Migration warm-up: b00-u32-o36-m1-classic-reduce
+Migration warm-up: b00-u32-o36-m1-classic-preserve
+Migration warm-up: b00-u8-o9-m1-hybridized-reduce
+Migration warm-up: b00-u8-o9-m1-hybridized-preserve
+Migration warm-up: b00-u8-o9-m1-classic-reduce
+Migration warm-up: b00-u8-o9-m1-classic-preserve
+Migration warm-up: b00-u32-o36-k1-hybridized-reduce
+Migration warm-up: b00-u32-o36-k1-hybridized-preserve
+Migration warm-up: b00-u32-o36-k1-classic-reduce
+Migration warm-up: b00-u32-o36-k1-classic-preserve
+Migration warm-up: b00-u8-o36-k1-hybridized-reduce
+Migration warm-up: b00-u8-o36-k1-hybridized-preserve
+Migration warm-up: b00-u8-o36-k1-classic-reduce
+Migration warm-up: b00-u8-o36-k1-classic-preserve
+Migration warm-up: b00-u32-o9-k1-hybridized-reduce
+Migration warm-up: b00-u32-o9-k1-hybridized-preserve
+Migration warm-up: b00-u32-o9-k1-classic-reduce
+Migration warm-up: b00-u32-o9-k1-classic-preserve
+Migration warm-up: b00-u8-o9-k1-hybridized-reduce
+Migration warm-up: b00-u8-o9-k1-hybridized-preserve
+Migration warm-up: b00-u8-o9-k1-classic-reduce
+Migration warm-up: b00-u8-o9-k1-classic-preserve
+Migration measurement: b01-u8-o9-k1-classic-preserve
+Migration measurement: b01-u8-o9-k1-classic-reduce
+Migration measurement: b01-u8-o9-k1-hybridized-preserve
+Migration measurement: b01-u8-o9-k1-hybridized-reduce
+Migration measurement: b01-u32-o9-k1-classic-preserve
+Migration measurement: b01-u32-o9-k1-classic-reduce
+Migration measurement: b01-u32-o9-k1-hybridized-preserve
+Migration measurement: b01-u32-o9-k1-hybridized-reduce
+Migration measurement: b01-u8-o36-k1-classic-preserve
+Migration measurement: b01-u8-o36-k1-classic-reduce
+Migration measurement: b01-u8-o36-k1-hybridized-preserve
+Migration measurement: b01-u8-o36-k1-hybridized-reduce
+Migration measurement: b01-u32-o36-k1-classic-preserve
+Migration measurement: b01-u32-o36-k1-classic-reduce
+Migration measurement: b01-u32-o36-k1-hybridized-preserve
+Migration measurement: b01-u32-o36-k1-hybridized-reduce
+Migration measurement: b01-u8-o9-m1-classic-preserve
+Migration measurement: b01-u8-o9-m1-classic-reduce
+Migration measurement: b01-u8-o9-m1-hybridized-preserve
+Migration measurement: b01-u8-o9-m1-hybridized-reduce
+Migration measurement: b01-u32-o36-m1-classic-preserve
+Migration measurement: b01-u32-o36-m1-classic-reduce
+Migration measurement: b01-u32-o36-m1-hybridized-preserve
+Migration measurement: b01-u32-o36-m1-hybridized-reduce
+Migration measurement: b02-u32-o36-m1-hybridized-reduce
+Migration measurement: b02-u32-o36-m1-hybridized-preserve
+Migration measurement: b02-u32-o36-m1-classic-reduce
+Migration measurement: b02-u32-o36-m1-classic-preserve
+Migration measurement: b02-u8-o9-m1-hybridized-reduce
+Migration measurement: b02-u8-o9-m1-hybridized-preserve
+Migration measurement: b02-u8-o9-m1-classic-reduce
+Migration measurement: b02-u8-o9-m1-classic-preserve
+Migration measurement: b02-u32-o36-k1-hybridized-reduce
+Migration measurement: b02-u32-o36-k1-hybridized-preserve
+Migration measurement: b02-u32-o36-k1-classic-reduce
+Migration measurement: b02-u32-o36-k1-classic-preserve
+Migration measurement: b02-u8-o36-k1-hybridized-reduce
+Migration measurement: b02-u8-o36-k1-hybridized-preserve
+Migration measurement: b02-u8-o36-k1-classic-reduce
+Migration measurement: b02-u8-o36-k1-classic-preserve
+Migration measurement: b02-u32-o9-k1-hybridized-reduce
+Migration measurement: b02-u32-o9-k1-hybridized-preserve
+Migration measurement: b02-u32-o9-k1-classic-reduce
+Migration measurement: b02-u32-o9-k1-classic-preserve
+Migration measurement: b02-u8-o9-k1-hybridized-reduce
+Migration measurement: b02-u8-o9-k1-hybridized-preserve
+Migration measurement: b02-u8-o9-k1-classic-reduce
+Migration measurement: b02-u8-o9-k1-classic-preserve
+Migration measurement: b03-u8-o9-k1-classic-preserve
+Migration measurement: b03-u8-o9-k1-classic-reduce
+Migration measurement: b03-u8-o9-k1-hybridized-preserve
+Migration measurement: b03-u8-o9-k1-hybridized-reduce
+Migration measurement: b03-u32-o9-k1-classic-preserve
+Migration measurement: b03-u32-o9-k1-classic-reduce
+Migration measurement: b03-u32-o9-k1-hybridized-preserve
+Migration measurement: b03-u32-o9-k1-hybridized-reduce
+Migration measurement: b03-u8-o36-k1-classic-preserve
+Migration measurement: b03-u8-o36-k1-classic-reduce
+Migration measurement: b03-u8-o36-k1-hybridized-preserve
+Migration measurement: b03-u8-o36-k1-hybridized-reduce
+Migration measurement: b03-u32-o36-k1-classic-preserve
+Migration measurement: b03-u32-o36-k1-classic-reduce
+Migration measurement: b03-u32-o36-k1-hybridized-preserve
+Migration measurement: b03-u32-o36-k1-hybridized-reduce
+Migration measurement: b03-u8-o9-m1-classic-preserve
+Migration measurement: b03-u8-o9-m1-classic-reduce
+Migration measurement: b03-u8-o9-m1-hybridized-preserve
+Migration measurement: b03-u8-o9-m1-hybridized-reduce
+Migration measurement: b03-u32-o36-m1-classic-preserve
+Migration measurement: b03-u32-o36-m1-classic-reduce
+Migration measurement: b03-u32-o36-m1-hybridized-preserve
+Migration measurement: b03-u32-o36-m1-hybridized-reduce
+Migration measurement: b04-u32-o36-m1-hybridized-reduce
+Migration measurement: b04-u32-o36-m1-hybridized-preserve
+Migration measurement: b04-u32-o36-m1-classic-reduce
+Migration measurement: b04-u32-o36-m1-classic-preserve
+Migration measurement: b04-u8-o9-m1-hybridized-reduce
+Migration measurement: b04-u8-o9-m1-hybridized-preserve
+Migration measurement: b04-u8-o9-m1-classic-reduce
+Migration measurement: b04-u8-o9-m1-classic-preserve
+Migration measurement: b04-u32-o36-k1-hybridized-reduce
+Migration measurement: b04-u32-o36-k1-hybridized-preserve
+Migration measurement: b04-u32-o36-k1-classic-reduce
+Migration measurement: b04-u32-o36-k1-classic-preserve
+Migration measurement: b04-u8-o36-k1-hybridized-reduce
+Migration measurement: b04-u8-o36-k1-hybridized-preserve
+Migration measurement: b04-u8-o36-k1-classic-reduce
+Migration measurement: b04-u8-o36-k1-classic-preserve
+Migration measurement: b04-u32-o9-k1-hybridized-reduce
+Migration measurement: b04-u32-o9-k1-hybridized-preserve
+Migration measurement: b04-u32-o9-k1-classic-reduce
+Migration measurement: b04-u32-o9-k1-classic-preserve
+Migration measurement: b04-u8-o9-k1-hybridized-reduce
+Migration measurement: b04-u8-o9-k1-hybridized-preserve
+Migration measurement: b04-u8-o9-k1-classic-reduce
+Migration measurement: b04-u8-o9-k1-classic-preserve
+Migration measurement: b05-u8-o9-k1-classic-preserve
+Migration measurement: b05-u8-o9-k1-classic-reduce
+Migration measurement: b05-u8-o9-k1-hybridized-preserve
+Migration measurement: b05-u8-o9-k1-hybridized-reduce
+Migration measurement: b05-u32-o9-k1-classic-preserve
+Migration measurement: b05-u32-o9-k1-classic-reduce
+Migration measurement: b05-u32-o9-k1-hybridized-preserve
+Migration measurement: b05-u32-o9-k1-hybridized-reduce
+Migration measurement: b05-u8-o36-k1-classic-preserve
+Migration measurement: b05-u8-o36-k1-classic-reduce
+Migration measurement: b05-u8-o36-k1-hybridized-preserve
+Migration measurement: b05-u8-o36-k1-hybridized-reduce
+Migration measurement: b05-u32-o36-k1-classic-preserve
+Migration measurement: b05-u32-o36-k1-classic-reduce
+Migration measurement: b05-u32-o36-k1-hybridized-preserve
+Migration measurement: b05-u32-o36-k1-hybridized-reduce
+Migration measurement: b05-u8-o9-m1-classic-preserve
+Migration measurement: b05-u8-o9-m1-classic-reduce
+Migration measurement: b05-u8-o9-m1-hybridized-preserve
+Migration measurement: b05-u8-o9-m1-hybridized-reduce
+Migration measurement: b05-u32-o36-m1-classic-preserve
+Migration measurement: b05-u32-o36-m1-classic-reduce
+Migration measurement: b05-u32-o36-m1-hybridized-preserve
+Migration measurement: b05-u32-o36-m1-hybridized-reduce
+Migration measurement: b06-u32-o36-m1-hybridized-reduce
+Migration measurement: b06-u32-o36-m1-hybridized-preserve
+Migration measurement: b06-u32-o36-m1-classic-reduce
+Migration measurement: b06-u32-o36-m1-classic-preserve
+Migration measurement: b06-u8-o9-m1-hybridized-reduce
+Migration measurement: b06-u8-o9-m1-hybridized-preserve
+Migration measurement: b06-u8-o9-m1-classic-reduce
+Migration measurement: b06-u8-o9-m1-classic-preserve
+Migration measurement: b06-u32-o36-k1-hybridized-reduce
+Migration measurement: b06-u32-o36-k1-hybridized-preserve
+Migration measurement: b06-u32-o36-k1-classic-reduce
+Migration measurement: b06-u32-o36-k1-classic-preserve
+Migration measurement: b06-u8-o36-k1-hybridized-reduce
+Migration measurement: b06-u8-o36-k1-hybridized-preserve
+Migration measurement: b06-u8-o36-k1-classic-reduce
+Migration measurement: b06-u8-o36-k1-classic-preserve
+Migration measurement: b06-u32-o9-k1-hybridized-reduce
+Migration measurement: b06-u32-o9-k1-hybridized-preserve
+Migration measurement: b06-u32-o9-k1-classic-reduce
+Migration measurement: b06-u32-o9-k1-classic-preserve
+Migration measurement: b06-u8-o9-k1-hybridized-reduce
+Migration measurement: b06-u8-o9-k1-hybridized-preserve
+Migration measurement: b06-u8-o9-k1-classic-reduce
+Migration measurement: b06-u8-o9-k1-classic-preserve
+Completed; reports in benchmark-results/review-20261207-summary.*
+verified 187 files
+[7/7] Running paired compatibility / strict migration-mode comparison
+Building native and LP snapshots; running preflight tests
+Paired warm-up b00-u32-o36-m1-hybridized-reduce
+  strict: u32-o36-m1/hybridized/reduce/b00
+  compatibility: u32-o36-m1/hybridized/reduce/b00
+Paired warm-up b00-u32-o36-m1-hybridized-preserve
+  strict: u32-o36-m1/hybridized/preserve/b00
+  compatibility: u32-o36-m1/hybridized/preserve/b00
+Paired warm-up b00-u32-o36-m1-classic-reduce
+  strict: u32-o36-m1/classic/reduce/b00
+  compatibility: u32-o36-m1/classic/reduce/b00
+Paired warm-up b00-u32-o36-m1-classic-preserve
+  strict: u32-o36-m1/classic/preserve/b00
+  compatibility: u32-o36-m1/classic/preserve/b00
+Paired warm-up b00-u8-o9-m1-hybridized-reduce
+  strict: u8-o9-m1/hybridized/reduce/b00
+  compatibility: u8-o9-m1/hybridized/reduce/b00
+Paired warm-up b00-u8-o9-m1-hybridized-preserve
+  strict: u8-o9-m1/hybridized/preserve/b00
+  compatibility: u8-o9-m1/hybridized/preserve/b00
+Paired warm-up b00-u8-o9-m1-classic-reduce
+  strict: u8-o9-m1/classic/reduce/b00
+  compatibility: u8-o9-m1/classic/reduce/b00
+Paired warm-up b00-u8-o9-m1-classic-preserve
+  strict: u8-o9-m1/classic/preserve/b00
+  compatibility: u8-o9-m1/classic/preserve/b00
+Paired warm-up b00-u32-o36-k1-hybridized-reduce
+  strict: u32-o36-k1/hybridized/reduce/b00
+  compatibility: u32-o36-k1/hybridized/reduce/b00
+Paired warm-up b00-u32-o36-k1-hybridized-preserve
+  strict: u32-o36-k1/hybridized/preserve/b00
+  compatibility: u32-o36-k1/hybridized/preserve/b00
+Paired warm-up b00-u32-o36-k1-classic-reduce
+  strict: u32-o36-k1/classic/reduce/b00
+  compatibility: u32-o36-k1/classic/reduce/b00
+Paired warm-up b00-u32-o36-k1-classic-preserve
+  strict: u32-o36-k1/classic/preserve/b00
+  compatibility: u32-o36-k1/classic/preserve/b00
+Paired warm-up b00-u8-o36-k1-hybridized-reduce
+  strict: u8-o36-k1/hybridized/reduce/b00
+  compatibility: u8-o36-k1/hybridized/reduce/b00
+Paired warm-up b00-u8-o36-k1-hybridized-preserve
+  strict: u8-o36-k1/hybridized/preserve/b00
+  compatibility: u8-o36-k1/hybridized/preserve/b00
+Paired warm-up b00-u8-o36-k1-classic-reduce
+  strict: u8-o36-k1/classic/reduce/b00
+  compatibility: u8-o36-k1/classic/reduce/b00
+Paired warm-up b00-u8-o36-k1-classic-preserve
+  strict: u8-o36-k1/classic/preserve/b00
+  compatibility: u8-o36-k1/classic/preserve/b00
+Paired warm-up b00-u32-o9-k1-hybridized-reduce
+  strict: u32-o9-k1/hybridized/reduce/b00
+  compatibility: u32-o9-k1/hybridized/reduce/b00
+Paired warm-up b00-u32-o9-k1-hybridized-preserve
+  strict: u32-o9-k1/hybridized/preserve/b00
+  compatibility: u32-o9-k1/hybridized/preserve/b00
+Paired warm-up b00-u32-o9-k1-classic-reduce
+  strict: u32-o9-k1/classic/reduce/b00
+  compatibility: u32-o9-k1/classic/reduce/b00
+Paired warm-up b00-u32-o9-k1-classic-preserve
+  strict: u32-o9-k1/classic/preserve/b00
+  compatibility: u32-o9-k1/classic/preserve/b00
+Paired warm-up b00-u8-o9-k1-hybridized-reduce
+  strict: u8-o9-k1/hybridized/reduce/b00
+  compatibility: u8-o9-k1/hybridized/reduce/b00
+Paired warm-up b00-u8-o9-k1-hybridized-preserve
+  strict: u8-o9-k1/hybridized/preserve/b00
+  compatibility: u8-o9-k1/hybridized/preserve/b00
+Paired warm-up b00-u8-o9-k1-classic-reduce
+  strict: u8-o9-k1/classic/reduce/b00
+  compatibility: u8-o9-k1/classic/reduce/b00
+Paired warm-up b00-u8-o9-k1-classic-preserve
+  strict: u8-o9-k1/classic/preserve/b00
+  compatibility: u8-o9-k1/classic/preserve/b00
+Paired measurement b01-u8-o9-k1-classic-preserve
+  compatibility: u8-o9-k1/classic/preserve/b01
+  strict: u8-o9-k1/classic/preserve/b01
+Paired measurement b01-u8-o9-k1-classic-reduce
+  compatibility: u8-o9-k1/classic/reduce/b01
+  strict: u8-o9-k1/classic/reduce/b01
+Paired measurement b01-u8-o9-k1-hybridized-preserve
+  compatibility: u8-o9-k1/hybridized/preserve/b01
+  strict: u8-o9-k1/hybridized/preserve/b01
+Paired measurement b01-u8-o9-k1-hybridized-reduce
+  compatibility: u8-o9-k1/hybridized/reduce/b01
+  strict: u8-o9-k1/hybridized/reduce/b01
+Paired measurement b01-u32-o9-k1-classic-preserve
+  compatibility: u32-o9-k1/classic/preserve/b01
+  strict: u32-o9-k1/classic/preserve/b01
+Paired measurement b01-u32-o9-k1-classic-reduce
+  compatibility: u32-o9-k1/classic/reduce/b01
+  strict: u32-o9-k1/classic/reduce/b01
+Paired measurement b01-u32-o9-k1-hybridized-preserve
+  compatibility: u32-o9-k1/hybridized/preserve/b01
+  strict: u32-o9-k1/hybridized/preserve/b01
+Paired measurement b01-u32-o9-k1-hybridized-reduce
+  compatibility: u32-o9-k1/hybridized/reduce/b01
+  strict: u32-o9-k1/hybridized/reduce/b01
+Paired measurement b01-u8-o36-k1-classic-preserve
+  compatibility: u8-o36-k1/classic/preserve/b01
+  strict: u8-o36-k1/classic/preserve/b01
+Paired measurement b01-u8-o36-k1-classic-reduce
+  compatibility: u8-o36-k1/classic/reduce/b01
+  strict: u8-o36-k1/classic/reduce/b01
+Paired measurement b01-u8-o36-k1-hybridized-preserve
+  compatibility: u8-o36-k1/hybridized/preserve/b01
+  strict: u8-o36-k1/hybridized/preserve/b01
+Paired measurement b01-u8-o36-k1-hybridized-reduce
+  compatibility: u8-o36-k1/hybridized/reduce/b01
+  strict: u8-o36-k1/hybridized/reduce/b01
+Paired measurement b01-u32-o36-k1-classic-preserve
+  compatibility: u32-o36-k1/classic/preserve/b01
+  strict: u32-o36-k1/classic/preserve/b01
+Paired measurement b01-u32-o36-k1-classic-reduce
+  compatibility: u32-o36-k1/classic/reduce/b01
+  strict: u32-o36-k1/classic/reduce/b01
+Paired measurement b01-u32-o36-k1-hybridized-preserve
+  compatibility: u32-o36-k1/hybridized/preserve/b01
+  strict: u32-o36-k1/hybridized/preserve/b01
+Paired measurement b01-u32-o36-k1-hybridized-reduce
+  compatibility: u32-o36-k1/hybridized/reduce/b01
+  strict: u32-o36-k1/hybridized/reduce/b01
+Paired measurement b01-u8-o9-m1-classic-preserve
+  compatibility: u8-o9-m1/classic/preserve/b01
+  strict: u8-o9-m1/classic/preserve/b01
+Paired measurement b01-u8-o9-m1-classic-reduce
+  compatibility: u8-o9-m1/classic/reduce/b01
+  strict: u8-o9-m1/classic/reduce/b01
+Paired measurement b01-u8-o9-m1-hybridized-preserve
+  compatibility: u8-o9-m1/hybridized/preserve/b01
+  strict: u8-o9-m1/hybridized/preserve/b01
+Paired measurement b01-u8-o9-m1-hybridized-reduce
+  compatibility: u8-o9-m1/hybridized/reduce/b01
+  strict: u8-o9-m1/hybridized/reduce/b01
+Paired measurement b01-u32-o36-m1-classic-preserve
+  compatibility: u32-o36-m1/classic/preserve/b01
+  strict: u32-o36-m1/classic/preserve/b01
+Paired measurement b01-u32-o36-m1-classic-reduce
+  compatibility: u32-o36-m1/classic/reduce/b01
+  strict: u32-o36-m1/classic/reduce/b01
+Paired measurement b01-u32-o36-m1-hybridized-preserve
+  compatibility: u32-o36-m1/hybridized/preserve/b01
+  strict: u32-o36-m1/hybridized/preserve/b01
+Paired measurement b01-u32-o36-m1-hybridized-reduce
+  compatibility: u32-o36-m1/hybridized/reduce/b01
+  strict: u32-o36-m1/hybridized/reduce/b01
+Paired measurement b02-u32-o36-m1-hybridized-reduce
+  strict: u32-o36-m1/hybridized/reduce/b02
+  compatibility: u32-o36-m1/hybridized/reduce/b02
+Paired measurement b02-u32-o36-m1-hybridized-preserve
+  strict: u32-o36-m1/hybridized/preserve/b02
+  compatibility: u32-o36-m1/hybridized/preserve/b02
+Paired measurement b02-u32-o36-m1-classic-reduce
+  strict: u32-o36-m1/classic/reduce/b02
+  compatibility: u32-o36-m1/classic/reduce/b02
+Paired measurement b02-u32-o36-m1-classic-preserve
+  strict: u32-o36-m1/classic/preserve/b02
+  compatibility: u32-o36-m1/classic/preserve/b02
+Paired measurement b02-u8-o9-m1-hybridized-reduce
+  strict: u8-o9-m1/hybridized/reduce/b02
+  compatibility: u8-o9-m1/hybridized/reduce/b02
+Paired measurement b02-u8-o9-m1-hybridized-preserve
+  strict: u8-o9-m1/hybridized/preserve/b02
+  compatibility: u8-o9-m1/hybridized/preserve/b02
+Paired measurement b02-u8-o9-m1-classic-reduce
+  strict: u8-o9-m1/classic/reduce/b02
+  compatibility: u8-o9-m1/classic/reduce/b02
+Paired measurement b02-u8-o9-m1-classic-preserve
+  strict: u8-o9-m1/classic/preserve/b02
+  compatibility: u8-o9-m1/classic/preserve/b02
+Paired measurement b02-u32-o36-k1-hybridized-reduce
+  strict: u32-o36-k1/hybridized/reduce/b02
+  compatibility: u32-o36-k1/hybridized/reduce/b02
+Paired measurement b02-u32-o36-k1-hybridized-preserve
+  strict: u32-o36-k1/hybridized/preserve/b02
+  compatibility: u32-o36-k1/hybridized/preserve/b02
+Paired measurement b02-u32-o36-k1-classic-reduce
+  strict: u32-o36-k1/classic/reduce/b02
+  compatibility: u32-o36-k1/classic/reduce/b02
+Paired measurement b02-u32-o36-k1-classic-preserve
+  strict: u32-o36-k1/classic/preserve/b02
+  compatibility: u32-o36-k1/classic/preserve/b02
+Paired measurement b02-u8-o36-k1-hybridized-reduce
+  strict: u8-o36-k1/hybridized/reduce/b02
+  compatibility: u8-o36-k1/hybridized/reduce/b02
+Paired measurement b02-u8-o36-k1-hybridized-preserve
+  strict: u8-o36-k1/hybridized/preserve/b02
+  compatibility: u8-o36-k1/hybridized/preserve/b02
+Paired measurement b02-u8-o36-k1-classic-reduce
+  strict: u8-o36-k1/classic/reduce/b02
+  compatibility: u8-o36-k1/classic/reduce/b02
+Paired measurement b02-u8-o36-k1-classic-preserve
+  strict: u8-o36-k1/classic/preserve/b02
+  compatibility: u8-o36-k1/classic/preserve/b02
+Paired measurement b02-u32-o9-k1-hybridized-reduce
+  strict: u32-o9-k1/hybridized/reduce/b02
+  compatibility: u32-o9-k1/hybridized/reduce/b02
+Paired measurement b02-u32-o9-k1-hybridized-preserve
+  strict: u32-o9-k1/hybridized/preserve/b02
+  compatibility: u32-o9-k1/hybridized/preserve/b02
+Paired measurement b02-u32-o9-k1-classic-reduce
+  strict: u32-o9-k1/classic/reduce/b02
+  compatibility: u32-o9-k1/classic/reduce/b02
+Paired measurement b02-u32-o9-k1-classic-preserve
+  strict: u32-o9-k1/classic/preserve/b02
+  compatibility: u32-o9-k1/classic/preserve/b02
+Paired measurement b02-u8-o9-k1-hybridized-reduce
+  strict: u8-o9-k1/hybridized/reduce/b02
+  compatibility: u8-o9-k1/hybridized/reduce/b02
+Paired measurement b02-u8-o9-k1-hybridized-preserve
+  strict: u8-o9-k1/hybridized/preserve/b02
+  compatibility: u8-o9-k1/hybridized/preserve/b02
+Paired measurement b02-u8-o9-k1-classic-reduce
+  strict: u8-o9-k1/classic/reduce/b02
+  compatibility: u8-o9-k1/classic/reduce/b02
+Paired measurement b02-u8-o9-k1-classic-preserve
+  strict: u8-o9-k1/classic/preserve/b02
+  compatibility: u8-o9-k1/classic/preserve/b02
+Paired measurement b03-u8-o9-k1-classic-preserve
+  compatibility: u8-o9-k1/classic/preserve/b03
+  strict: u8-o9-k1/classic/preserve/b03
+Paired measurement b03-u8-o9-k1-classic-reduce
+  compatibility: u8-o9-k1/classic/reduce/b03
+  strict: u8-o9-k1/classic/reduce/b03
+Paired measurement b03-u8-o9-k1-hybridized-preserve
+  compatibility: u8-o9-k1/hybridized/preserve/b03
+  strict: u8-o9-k1/hybridized/preserve/b03
+Paired measurement b03-u8-o9-k1-hybridized-reduce
+  compatibility: u8-o9-k1/hybridized/reduce/b03
+  strict: u8-o9-k1/hybridized/reduce/b03
+Paired measurement b03-u32-o9-k1-classic-preserve
+  compatibility: u32-o9-k1/classic/preserve/b03
+  strict: u32-o9-k1/classic/preserve/b03
+Paired measurement b03-u32-o9-k1-classic-reduce
+  compatibility: u32-o9-k1/classic/reduce/b03
+  strict: u32-o9-k1/classic/reduce/b03
+Paired measurement b03-u32-o9-k1-hybridized-preserve
+  compatibility: u32-o9-k1/hybridized/preserve/b03
+  strict: u32-o9-k1/hybridized/preserve/b03
+Paired measurement b03-u32-o9-k1-hybridized-reduce
+  compatibility: u32-o9-k1/hybridized/reduce/b03
+  strict: u32-o9-k1/hybridized/reduce/b03
+Paired measurement b03-u8-o36-k1-classic-preserve
+  compatibility: u8-o36-k1/classic/preserve/b03
+  strict: u8-o36-k1/classic/preserve/b03
+Paired measurement b03-u8-o36-k1-classic-reduce
+  compatibility: u8-o36-k1/classic/reduce/b03
+  strict: u8-o36-k1/classic/reduce/b03
+Paired measurement b03-u8-o36-k1-hybridized-preserve
+  compatibility: u8-o36-k1/hybridized/preserve/b03
+  strict: u8-o36-k1/hybridized/preserve/b03
+Paired measurement b03-u8-o36-k1-hybridized-reduce
+  compatibility: u8-o36-k1/hybridized/reduce/b03
+  strict: u8-o36-k1/hybridized/reduce/b03
+Paired measurement b03-u32-o36-k1-classic-preserve
+  compatibility: u32-o36-k1/classic/preserve/b03
+  strict: u32-o36-k1/classic/preserve/b03
+Paired measurement b03-u32-o36-k1-classic-reduce
+  compatibility: u32-o36-k1/classic/reduce/b03
+  strict: u32-o36-k1/classic/reduce/b03
+Paired measurement b03-u32-o36-k1-hybridized-preserve
+  compatibility: u32-o36-k1/hybridized/preserve/b03
+  strict: u32-o36-k1/hybridized/preserve/b03
+Paired measurement b03-u32-o36-k1-hybridized-reduce
+  compatibility: u32-o36-k1/hybridized/reduce/b03
+  strict: u32-o36-k1/hybridized/reduce/b03
+Paired measurement b03-u8-o9-m1-classic-preserve
+  compatibility: u8-o9-m1/classic/preserve/b03
+  strict: u8-o9-m1/classic/preserve/b03
+Paired measurement b03-u8-o9-m1-classic-reduce
+  compatibility: u8-o9-m1/classic/reduce/b03
+  strict: u8-o9-m1/classic/reduce/b03
+Paired measurement b03-u8-o9-m1-hybridized-preserve
+  compatibility: u8-o9-m1/hybridized/preserve/b03
+  strict: u8-o9-m1/hybridized/preserve/b03
+Paired measurement b03-u8-o9-m1-hybridized-reduce
+  compatibility: u8-o9-m1/hybridized/reduce/b03
+  strict: u8-o9-m1/hybridized/reduce/b03
+Paired measurement b03-u32-o36-m1-classic-preserve
+  compatibility: u32-o36-m1/classic/preserve/b03
+  strict: u32-o36-m1/classic/preserve/b03
+Paired measurement b03-u32-o36-m1-classic-reduce
+  compatibility: u32-o36-m1/classic/reduce/b03
+  strict: u32-o36-m1/classic/reduce/b03
+Paired measurement b03-u32-o36-m1-hybridized-preserve
+  compatibility: u32-o36-m1/hybridized/preserve/b03
+  strict: u32-o36-m1/hybridized/preserve/b03
+Paired measurement b03-u32-o36-m1-hybridized-reduce
+  compatibility: u32-o36-m1/hybridized/reduce/b03
+  strict: u32-o36-m1/hybridized/reduce/b03
+Paired measurement b04-u32-o36-m1-hybridized-reduce
+  strict: u32-o36-m1/hybridized/reduce/b04
+  compatibility: u32-o36-m1/hybridized/reduce/b04
+Paired measurement b04-u32-o36-m1-hybridized-preserve
+  strict: u32-o36-m1/hybridized/preserve/b04
+  compatibility: u32-o36-m1/hybridized/preserve/b04
+Paired measurement b04-u32-o36-m1-classic-reduce
+  strict: u32-o36-m1/classic/reduce/b04
+  compatibility: u32-o36-m1/classic/reduce/b04
+Paired measurement b04-u32-o36-m1-classic-preserve
+  strict: u32-o36-m1/classic/preserve/b04
+  compatibility: u32-o36-m1/classic/preserve/b04
+Paired measurement b04-u8-o9-m1-hybridized-reduce
+  strict: u8-o9-m1/hybridized/reduce/b04
+  compatibility: u8-o9-m1/hybridized/reduce/b04
+Paired measurement b04-u8-o9-m1-hybridized-preserve
+  strict: u8-o9-m1/hybridized/preserve/b04
+  compatibility: u8-o9-m1/hybridized/preserve/b04
+Paired measurement b04-u8-o9-m1-classic-reduce
+  strict: u8-o9-m1/classic/reduce/b04
+  compatibility: u8-o9-m1/classic/reduce/b04
+Paired measurement b04-u8-o9-m1-classic-preserve
+  strict: u8-o9-m1/classic/preserve/b04
+  compatibility: u8-o9-m1/classic/preserve/b04
+Paired measurement b04-u32-o36-k1-hybridized-reduce
+  strict: u32-o36-k1/hybridized/reduce/b04
+  compatibility: u32-o36-k1/hybridized/reduce/b04
+Paired measurement b04-u32-o36-k1-hybridized-preserve
+  strict: u32-o36-k1/hybridized/preserve/b04
+  compatibility: u32-o36-k1/hybridized/preserve/b04
+Paired measurement b04-u32-o36-k1-classic-reduce
+  strict: u32-o36-k1/classic/reduce/b04
+  compatibility: u32-o36-k1/classic/reduce/b04
+Paired measurement b04-u32-o36-k1-classic-preserve
+  strict: u32-o36-k1/classic/preserve/b04
+  compatibility: u32-o36-k1/classic/preserve/b04
+Paired measurement b04-u8-o36-k1-hybridized-reduce
+  strict: u8-o36-k1/hybridized/reduce/b04
+  compatibility: u8-o36-k1/hybridized/reduce/b04
+Paired measurement b04-u8-o36-k1-hybridized-preserve
+  strict: u8-o36-k1/hybridized/preserve/b04
+  compatibility: u8-o36-k1/hybridized/preserve/b04
+Paired measurement b04-u8-o36-k1-classic-reduce
+  strict: u8-o36-k1/classic/reduce/b04
+  compatibility: u8-o36-k1/classic/reduce/b04
+Paired measurement b04-u8-o36-k1-classic-preserve
+  strict: u8-o36-k1/classic/preserve/b04
+  compatibility: u8-o36-k1/classic/preserve/b04
+Paired measurement b04-u32-o9-k1-hybridized-reduce
+  strict: u32-o9-k1/hybridized/reduce/b04
+  compatibility: u32-o9-k1/hybridized/reduce/b04
+Paired measurement b04-u32-o9-k1-hybridized-preserve
+  strict: u32-o9-k1/hybridized/preserve/b04
+  compatibility: u32-o9-k1/hybridized/preserve/b04
+Paired measurement b04-u32-o9-k1-classic-reduce
+  strict: u32-o9-k1/classic/reduce/b04
+  compatibility: u32-o9-k1/classic/reduce/b04
+Paired measurement b04-u32-o9-k1-classic-preserve
+  strict: u32-o9-k1/classic/preserve/b04
+  compatibility: u32-o9-k1/classic/preserve/b04
+Paired measurement b04-u8-o9-k1-hybridized-reduce
+  strict: u8-o9-k1/hybridized/reduce/b04
+  compatibility: u8-o9-k1/hybridized/reduce/b04
+Paired measurement b04-u8-o9-k1-hybridized-preserve
+  strict: u8-o9-k1/hybridized/preserve/b04
+  compatibility: u8-o9-k1/hybridized/preserve/b04
+Paired measurement b04-u8-o9-k1-classic-reduce
+  strict: u8-o9-k1/classic/reduce/b04
+  compatibility: u8-o9-k1/classic/reduce/b04
+Paired measurement b04-u8-o9-k1-classic-preserve
+  strict: u8-o9-k1/classic/preserve/b04
+  compatibility: u8-o9-k1/classic/preserve/b04
+Paired measurement b05-u8-o9-k1-classic-preserve
+  compatibility: u8-o9-k1/classic/preserve/b05
+  strict: u8-o9-k1/classic/preserve/b05
+Paired measurement b05-u8-o9-k1-classic-reduce
+  compatibility: u8-o9-k1/classic/reduce/b05
+  strict: u8-o9-k1/classic/reduce/b05
+Paired measurement b05-u8-o9-k1-hybridized-preserve
+  compatibility: u8-o9-k1/hybridized/preserve/b05
+  strict: u8-o9-k1/hybridized/preserve/b05
+Paired measurement b05-u8-o9-k1-hybridized-reduce
+  compatibility: u8-o9-k1/hybridized/reduce/b05
+  strict: u8-o9-k1/hybridized/reduce/b05
+Paired measurement b05-u32-o9-k1-classic-preserve
+  compatibility: u32-o9-k1/classic/preserve/b05
+  strict: u32-o9-k1/classic/preserve/b05
+Paired measurement b05-u32-o9-k1-classic-reduce
+  compatibility: u32-o9-k1/classic/reduce/b05
+  strict: u32-o9-k1/classic/reduce/b05
+Paired measurement b05-u32-o9-k1-hybridized-preserve
+  compatibility: u32-o9-k1/hybridized/preserve/b05
+  strict: u32-o9-k1/hybridized/preserve/b05
+Paired measurement b05-u32-o9-k1-hybridized-reduce
+  compatibility: u32-o9-k1/hybridized/reduce/b05
+  strict: u32-o9-k1/hybridized/reduce/b05
+Paired measurement b05-u8-o36-k1-classic-preserve
+  compatibility: u8-o36-k1/classic/preserve/b05
+  strict: u8-o36-k1/classic/preserve/b05
+Paired measurement b05-u8-o36-k1-classic-reduce
+  compatibility: u8-o36-k1/classic/reduce/b05
+  strict: u8-o36-k1/classic/reduce/b05
+Paired measurement b05-u8-o36-k1-hybridized-preserve
+  compatibility: u8-o36-k1/hybridized/preserve/b05
+  strict: u8-o36-k1/hybridized/preserve/b05
+Paired measurement b05-u8-o36-k1-hybridized-reduce
+  compatibility: u8-o36-k1/hybridized/reduce/b05
+  strict: u8-o36-k1/hybridized/reduce/b05
+Paired measurement b05-u32-o36-k1-classic-preserve
+  compatibility: u32-o36-k1/classic/preserve/b05
+  strict: u32-o36-k1/classic/preserve/b05
+Paired measurement b05-u32-o36-k1-classic-reduce
+  compatibility: u32-o36-k1/classic/reduce/b05
+  strict: u32-o36-k1/classic/reduce/b05
+Paired measurement b05-u32-o36-k1-hybridized-preserve
+  compatibility: u32-o36-k1/hybridized/preserve/b05
+  strict: u32-o36-k1/hybridized/preserve/b05
+Paired measurement b05-u32-o36-k1-hybridized-reduce
+  compatibility: u32-o36-k1/hybridized/reduce/b05
+  strict: u32-o36-k1/hybridized/reduce/b05
+Paired measurement b05-u8-o9-m1-classic-preserve
+  compatibility: u8-o9-m1/classic/preserve/b05
+  strict: u8-o9-m1/classic/preserve/b05
+Paired measurement b05-u8-o9-m1-classic-reduce
+  compatibility: u8-o9-m1/classic/reduce/b05
+  strict: u8-o9-m1/classic/reduce/b05
+Paired measurement b05-u8-o9-m1-hybridized-preserve
+  compatibility: u8-o9-m1/hybridized/preserve/b05
+  strict: u8-o9-m1/hybridized/preserve/b05
+Paired measurement b05-u8-o9-m1-hybridized-reduce
+  compatibility: u8-o9-m1/hybridized/reduce/b05
+  strict: u8-o9-m1/hybridized/reduce/b05
+Paired measurement b05-u32-o36-m1-classic-preserve
+  compatibility: u32-o36-m1/classic/preserve/b05
+  strict: u32-o36-m1/classic/preserve/b05
+Paired measurement b05-u32-o36-m1-classic-reduce
+  compatibility: u32-o36-m1/classic/reduce/b05
+  strict: u32-o36-m1/classic/reduce/b05
+Paired measurement b05-u32-o36-m1-hybridized-preserve
+  compatibility: u32-o36-m1/hybridized/preserve/b05
+  strict: u32-o36-m1/hybridized/preserve/b05
+Paired measurement b05-u32-o36-m1-hybridized-reduce
+  compatibility: u32-o36-m1/hybridized/reduce/b05
+  strict: u32-o36-m1/hybridized/reduce/b05
+Paired measurement b06-u32-o36-m1-hybridized-reduce
+  strict: u32-o36-m1/hybridized/reduce/b06
+  compatibility: u32-o36-m1/hybridized/reduce/b06
+Paired measurement b06-u32-o36-m1-hybridized-preserve
+  strict: u32-o36-m1/hybridized/preserve/b06
+  compatibility: u32-o36-m1/hybridized/preserve/b06
+Paired measurement b06-u32-o36-m1-classic-reduce
+  strict: u32-o36-m1/classic/reduce/b06
+  compatibility: u32-o36-m1/classic/reduce/b06
+Paired measurement b06-u32-o36-m1-classic-preserve
+  strict: u32-o36-m1/classic/preserve/b06
+  compatibility: u32-o36-m1/classic/preserve/b06
+Paired measurement b06-u8-o9-m1-hybridized-reduce
+  strict: u8-o9-m1/hybridized/reduce/b06
+  compatibility: u8-o9-m1/hybridized/reduce/b06
+Paired measurement b06-u8-o9-m1-hybridized-preserve
+  strict: u8-o9-m1/hybridized/preserve/b06
+  compatibility: u8-o9-m1/hybridized/preserve/b06
+Paired measurement b06-u8-o9-m1-classic-reduce
+  strict: u8-o9-m1/classic/reduce/b06
+  compatibility: u8-o9-m1/classic/reduce/b06
+Paired measurement b06-u8-o9-m1-classic-preserve
+  strict: u8-o9-m1/classic/preserve/b06
+  compatibility: u8-o9-m1/classic/preserve/b06
+Paired measurement b06-u32-o36-k1-hybridized-reduce
+  strict: u32-o36-k1/hybridized/reduce/b06
+  compatibility: u32-o36-k1/hybridized/reduce/b06
+Paired measurement b06-u32-o36-k1-hybridized-preserve
+  strict: u32-o36-k1/hybridized/preserve/b06
+  compatibility: u32-o36-k1/hybridized/preserve/b06
+Paired measurement b06-u32-o36-k1-classic-reduce
+  strict: u32-o36-k1/classic/reduce/b06
+  compatibility: u32-o36-k1/classic/reduce/b06
+Paired measurement b06-u32-o36-k1-classic-preserve
+  strict: u32-o36-k1/classic/preserve/b06
+  compatibility: u32-o36-k1/classic/preserve/b06
+Paired measurement b06-u8-o36-k1-hybridized-reduce
+  strict: u8-o36-k1/hybridized/reduce/b06
+  compatibility: u8-o36-k1/hybridized/reduce/b06
+Paired measurement b06-u8-o36-k1-hybridized-preserve
+  strict: u8-o36-k1/hybridized/preserve/b06
+  compatibility: u8-o36-k1/hybridized/preserve/b06
+Paired measurement b06-u8-o36-k1-classic-reduce
+  strict: u8-o36-k1/classic/reduce/b06
+  compatibility: u8-o36-k1/classic/reduce/b06
+Paired measurement b06-u8-o36-k1-classic-preserve
+  strict: u8-o36-k1/classic/preserve/b06
+  compatibility: u8-o36-k1/classic/preserve/b06
+Paired measurement b06-u32-o9-k1-hybridized-reduce
+  strict: u32-o9-k1/hybridized/reduce/b06
+  compatibility: u32-o9-k1/hybridized/reduce/b06
+Paired measurement b06-u32-o9-k1-hybridized-preserve
+  strict: u32-o9-k1/hybridized/preserve/b06
+  compatibility: u32-o9-k1/hybridized/preserve/b06
+Paired measurement b06-u32-o9-k1-classic-reduce
+  strict: u32-o9-k1/classic/reduce/b06
+  compatibility: u32-o9-k1/classic/reduce/b06
+Paired measurement b06-u32-o9-k1-classic-preserve
+  strict: u32-o9-k1/classic/preserve/b06
+  compatibility: u32-o9-k1/classic/preserve/b06
+Paired measurement b06-u8-o9-k1-hybridized-reduce
+  strict: u8-o9-k1/hybridized/reduce/b06
+  compatibility: u8-o9-k1/hybridized/reduce/b06
+Paired measurement b06-u8-o9-k1-hybridized-preserve
+  strict: u8-o9-k1/hybridized/preserve/b06
+  compatibility: u8-o9-k1/hybridized/preserve/b06
+Paired measurement b06-u8-o9-k1-classic-reduce
+  strict: u8-o9-k1/classic/reduce/b06
+  compatibility: u8-o9-k1/classic/reduce/b06
+Paired measurement b06-u8-o9-k1-classic-preserve
+  strict: u8-o9-k1/classic/preserve/b06
+  compatibility: u8-o9-k1/classic/preserve/b06
+Completed benchmark-results/migration-modes-20261207-summary.*
+verified 173 files
+Main-text experiments completed at clean LP commit: d139c21f4013356aeca60f6af5cdac0fa9cb57c1
+Shared-domain, full-cost, migration, review-addition, and mode-comparison results retain separate manifests.

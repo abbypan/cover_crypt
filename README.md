@@ -9,12 +9,12 @@ migration suites use distinct filename prefixes.
 
 | Main-text question | Data | Reproduction entry point |
 | --- | --- | --- |
-| RQ1: native authorization expansion | `full-cost-b01-reference-*.json`; shared `classic-*.csv` / `hybridized-*.csv` | `run_full_cost_evaluation.py`, `run_evaluation.sh` |
+| RQ1: native authorization expansion | `full-cost-20261207-b01-reference-*.json`; shared `classic-*.csv` / `hybridized-*.csv` | `run_full_cost_evaluation.py`, `run_evaluation.sh` |
 | RQ2: Boolean semantics, encoded rights, compatibility | `unit-validation.*`, `boolean-cross-build.json`, `key-rights-cross-build.json`, `compatibility-matrix.json` | default Rust tests, `run_cross_version_validation.sh` |
-| RQ3: complete local costs and authority-side growth | 180 `full-cost-b*.json` files and `full-cost-*` reports/provenance | `run_full_cost_evaluation.py` |
-| RQ4: migration and lifecycle limits | `migration-breadth.*`, its source/manifest, and default Rust tests | `run_migration_validation.py` |
-| RQ2/RQ4: application-inspired Boolean policies and controlled migration costs | `review-bc-main-*` | `run_review_evaluation.py` |
-| RQ4: paired compatibility / strict migration comparison | `migration-modes-main-*` | `run_migration_modes.py` |
+| RQ3: complete local costs and authority-side growth | 180 `full-cost-20261207-b*.json` files and `full-cost-20261207-*` reports/provenance | `run_full_cost_evaluation.py` |
+| RQ4: migration and lifecycle limits | `migration-20261207.*`, its source/manifest, and default Rust tests | `run_migration_validation.py` |
+| RQ2/RQ4: application-inspired Boolean policies and controlled migration costs | `review-20261207-*` | `run_review_evaluation.py` |
+| RQ4: paired compatibility / strict migration comparison | `migration-modes-20261207-*` | `run_migration_modes.py` |
 
 Static and migration proofs are separately checked by the dependency-free
 [Lean project](formal/lean/README.md); its verification record is
@@ -25,18 +25,16 @@ scaling experiment are not retained or run. Earlier partial migration runs,
 development smoke archives, and unrelated Criterion reports/drivers have also
 been removed. Scaling reported in RQ3 remains part of the full-cost suite.
 
-The four original shared-corpus raw CSVs are unchanged: they still support
-RQ1/RQ2 and retain their historical schema, including incidental cost columns.
-The current semantic reporter ignores those columns, and fresh corpus runs
-record authorization/right-set evidence only. Shared-corpus derived reports no
-longer contain the retired cost summaries.
+The shared-corpus CSVs and derived reports have been regenerated for the current
+run. They record authorization/right-set evidence only; performance measurements
+come from the separate full-cost and controlled migration suites.
 
 ## Baselines and workloads
 
 The fixed baseline is public Covercrypt v15 at commit
 `089a548d4373dd099a57bb1c5219ad0a4cf25fe4`.
 
-- **Native stock:** unchanged library sources and original attributes, with a
+- **Native Covercrypt:** unchanged library sources and original attributes, with a
   36-right SEC/DPT/CTR universe.
 - **CC+T:** v15 with a registered maximum in every dimension and key-only
   adapter `T`, sharing LP's 80-right universe.
@@ -54,7 +52,7 @@ leaving 35 policies and 1,225 pairs. The **Native** run uses those 35 source
 policies with all three variants, including stock's original universe.
 
 Classic and Hybridized are separate uniform-mode experiments; the latter adds
-ML-KEM-512 to each non-bottom right. The original corpus/full-cost payloads have
+ML-KEM-512 to each non-bottom right. The shared corpus/full-cost payloads have
 34 bytes without associated data; the additional review workloads below use
 1 KiB or 1 MiB. Mixed per-attribute modes are not systematically evaluated.
 
@@ -63,7 +61,7 @@ default-minimal specification:
 
 | Corpus / scheme | TP | FP | TN | FN |
 | --- | ---: | ---: | ---: | ---: |
-| Native stock / CC+T | 214 | 352 | 659 | 0 |
+| Native Covercrypt / CC+T | 214 | 352 | 659 | 0 |
 | Native LP | 214 | 0 | 1,011 | 0 |
 | Full CC+T | 1,135 | 1,442 | 3,664 | 0 |
 | Full LP | 1,135 | 0 | 5,106 | 0 |
@@ -86,18 +84,21 @@ Temporary checkouts are removed after use. The Criterion development dependency
 remains in that shared lockfile for compatibility with unmodified v15, but its
 standalone benchmark is not an artifact experiment.
 
-The retained shared-domain corpus, cross-build checks, and default tests record
-clean LP revision `9dadc7d62b7fc2b8992482c36ea1a60493e3ef8e`, Rust/Cargo 1.98.1,
-and Arch Linux kernel 7.2.4-arch1-2 on Ryzen 9 5900 / 62.7 GiB RAM.
-The native/full-cost campaign used Rust/Cargo 1.100.0 and kernel 7.3.5-arch1-1
-on the same CPU/RAM. Its exact source snapshot and migration's snapshot are
-recorded separately; do not describe all historical results as one source run.
+The current shared-domain corpus, cross-build checks, default tests, and all four
+dated campaigns use clean LP revision
+`d139c21f4013356aeca60f6af5cdac0fa9cb57c1`, Rust/Cargo 1.100.0, and Arch Linux
+kernel 7.3.5-arch1-1 on Ryzen 9 5900 / 62.7 GiB RAM. Filename suffix `20261207`
+identifies the run by its local start date (Asia/Shanghai). The shared corpus uses
+12 pinned workers; full-cost and controlled migration timings use one pinned CPU.
+The unified log is `benchmark-results/all-experiments-20261207.log`; independent
+report/control tests are recorded in `benchmark-results/report-tests-20261207.log`.
 
-`full-cost-source.tar.gz`, `migration-breadth-source.tar.gz`, and
-`review-bc-main-source.tar.gz`, together with `migration-modes-main-source.tar.gz`, remain immutable
-measured-source snapshots, including their original build context. These are
-provenance for retained main-text experiments, not active retired experiment
-entry points. Rewriting them would break the recorded checksum chain.
+Each dated campaign retains its own measured-source archive and checksum manifest.
+Earlier `full-cost-source.tar.gz`, `migration-breadth-source.tar.gz`,
+`review-bc-main-source.tar.gz`, and `migration-modes-main-source.tar.gz` remain
+immutable historical snapshots with their original build context. The current
+paper uses the dated rerun, not pooled historical measurements. Rewriting any
+measured-source archive would break its recorded checksum chain.
 
 The artifact uses the `BUSL-1.1` license declared in `Cargo.toml`.
 
@@ -171,14 +172,12 @@ python3 -B benches/artifact_manifest.py verify --repo-root "$PWD" \
   --manifest benchmark-results/review-reproduction-manifest.json
 ```
 
-The retained run is `review-bc-main`. Source archives, two workload specifications,
+The current run is `review-20261207`. Source archives, two workload specifications,
 12 raw policy results, 168 raw migration records (24 warm-ups and 144 measured
 runs), provenance, and summaries are files directly under `benchmark-results/`.
 Temporary build snapshots and private migration material are removed automatically.
-The source archive binds the exact measured code, including uncommitted changes;
+The source archive binds the exact measured code at the clean revision above;
 reports reject incomplete matrices, missing repetitions, and changed file hashes.
-The archived measured snapshot predates a report-only relative-path fix; the
-numerical calculations and recorded measurements are unchanged.
 
 ### Independent Boolean application specifications
 
@@ -248,12 +247,12 @@ The retained whole-workflow means (sample SD), in seconds, are:
 
 | Users | Objects | Payload/object | Classic preserve | Classic reduce | Hybridized preserve | Hybridized reduce |
 | ---: | ---: | --- | ---: | ---: | ---: | ---: |
-| 8 | 9 | 1 KiB | 0.898 (0.024) | 0.655 (0.016) | 1.402 (0.040) | 0.967 (0.050) |
-| 32 | 9 | 1 KiB | 2.624 (0.118) | 1.823 (0.051) | 4.459 (0.107) | 2.957 (0.064) |
-| 8 | 36 | 1 KiB | 2.851 (0.059) | 2.145 (0.038) | 4.831 (0.058) | 3.322 (0.047) |
-| 32 | 36 | 1 KiB | 9.128 (0.224) | 6.310 (0.173) | 16.432 (0.352) | 10.767 (0.317) |
-| 8 | 9 | 1 MiB | 1.583 (0.043) | 1.310 (0.049) | 2.086 (0.049) | 1.666 (0.028) |
-| 32 | 36 | 1 MiB | 15.603 (0.233) | 11.773 (0.197) | 22.949 (0.265) | 16.202 (0.174) |
+| 8 | 9 | 1 KiB | 0.872 (0.030) | 0.668 (0.011) | 1.426 (0.033) | 1.019 (0.023) |
+| 32 | 9 | 1 KiB | 2.557 (0.048) | 1.821 (0.033) | 4.484 (0.086) | 2.967 (0.046) |
+| 8 | 36 | 1 KiB | 2.890 (0.069) | 2.143 (0.057) | 4.824 (0.070) | 3.384 (0.060) |
+| 32 | 36 | 1 KiB | 9.211 (0.191) | 6.338 (0.201) | 16.153 (0.183) | 10.552 (0.083) |
+| 8 | 9 | 1 MiB | 1.566 (0.025) | 1.317 (0.009) | 2.076 (0.014) | 1.609 (0.051) |
+| 32 | 36 | 1 MiB | 15.484 (0.312) | 11.624 (0.093) | 22.570 (0.259) | 15.979 (0.031) |
 
 All 144 measured workflows passed their authorization, plaintext, and domain-isolation
 checks. The large preserving case retains 108.398/111.977 MiB of logical files
@@ -262,7 +261,7 @@ for separate inspect/stage/activate times, storage components, and every observa
 
 ### Paired compatibility / strict migration comparison
 
-The `migration-modes-main` campaign adds the missing **migration-mode axis**;
+The `migration-modes-20261207` campaign measures the **migration-mode axis**;
 it does not rename `preserve`/`reduce` or Classic/Hybridized as migration modes.
 Run it independently with an unused prefix:
 
@@ -324,7 +323,7 @@ This is not an erasure, peak-memory, live-migration, or production-service test.
 Human approval, delivery, fixture creation, read checks and rollback are outside
 the migration timing. CPU pinning, warm caches, observed but uncontrolled host
 load/governor, and local NVMe/ext4 boundaries match the recorded provenance;
-these observations are not pooled with `review-bc-main` timings.
+these observations are not pooled with `review-20261207` timings.
 
 All 144 measured pairs (288 activations), 1,152 base-fixture route requests and
 24 activation rejection gates passed. For the largest workload (32 users,
@@ -333,10 +332,10 @@ paired observations per row:
 
 | Encryption | Target | Compatibility activation | Strict activation | Paired strict minus compatibility |
 | --- | --- | ---: | ---: | ---: |
-| Classic | Preserve | 6.684 (0.098) | 6.628 (0.048) | -0.055 (0.137) |
-| Classic | Reduce | 4.836 (0.078) | 4.853 (0.107) | 0.017 (0.089) |
-| Hybridized | Preserve | 10.110 (0.142) | 10.060 (0.118) | -0.050 (0.112) |
-| Hybridized | Reduce | 6.967 (0.150) | 6.830 (0.113) | -0.137 (0.214) |
+| Classic | Preserve | 6.704 (0.171) | 6.624 (0.084) | -0.079 (0.154) |
+| Classic | Reduce | 4.927 (0.078) | 4.841 (0.057) | -0.086 (0.075) |
+| Hybridized | Preserve | 10.049 (0.094) | 10.014 (0.106) | -0.034 (0.156) |
+| Hybridized | Reduce | 6.799 (0.174) | 6.864 (0.135) | 0.065 (0.225) |
 
 These activation values include re-verification/export, not just the pointer
 operation, and exclude the common preparation timed separately. Across all 24
@@ -345,9 +344,9 @@ general mode-dependent speed advantage or statistical equivalence. In the large
 preserving case, both modes retain exactly 108.498/115.252 MiB
 (Classic/Hybridized). The referenced public cryptographic material changes from
 72.015/72.154 MiB in compatibility to 36.008/36.095 MiB in strict mode, without
-deleting the old files. Local successful LP-read commands average about 60 ms
-in both modes here, including Python startup and hashing, not network service
-latency. Full observations and per-phase/per-mode statistics are in the JSON
+deleting the old files. Successful LP-read command means range from 57.1 to
+59.3 ms across these large preserving cases and both modes, including Python
+startup and hashing, not network service latency. Full observations and per-phase/per-mode statistics are in the JSON
 summary; the text summary covers every cell's activation comparison.
 
 ## Access-structure format and lifecycle validation
@@ -399,7 +398,7 @@ documents, adding disjunctive keys, overlapping clauses, repeated hierarchical
 values, and broadcast-only reissuance. Expected matrices are explicit constants
 in `benches/migration_cases.py`, not outputs of the compiler under test.
 
-The retained `migration-breadth` run covers 8 scenarios, 368 target decisions,
+The current `migration-20261207` run covers 8 scenarios, 368 target decisions,
 708 explicitly selected old/LP-domain reads, and 272 expected failure gates
 (34 cases per scenario). Per uniform encryption mode, reference authorization
 is preserved at 17→17 or reduced to 17→11; the Boolean fixture gives 60→60 or
@@ -412,9 +411,8 @@ Public reports, logs, source archives, and manifests remain flat in
 `benchmark-results/`; temporary test keys/ciphertexts are removed. The runner
 also checks three staging interruption points, safe restart, local cutover and
 rollback, invalid target relations, domain-label/key/ciphertext tampering, and
-absence of fallback after LP denial. The retained run's preflight includes 56 core
-tests, 5 driver tests, and 23 controller/read-check tests; the additional controlled
-suite has 6 driver tests after adding the bounded-payload fixture test. Controller tests inject failures just
+absence of fallback after LP denial. The current run's preflight includes 56 core
+tests, 6 driver tests, and 30 controller/read-check tests. Controller tests inject failures just
 before/after pointer replacement and race two cooperating local publishers.
 
 For a selected subset, use `--profiles reference` or `--profiles boolean` and
@@ -636,7 +634,7 @@ The prototype caps the universe at 4,096 rights, with 1–5 dimensions, up to
 eight concrete values each, 64 users/documents, 64 DNF clauses per policy,
 16 MiB per input file, and 64 MiB total consumed input. Bounded end-to-end
 tests provide neither new cross-snapshot security theorems nor production-scale
-or online migration performance evidence. The `migration-breadth` per-stage wall
+or online migration performance evidence. The `migration-20261207` per-stage wall
 times are diagnostic; the separate controlled suite above measures local workflow
 costs with explicit repetitions and boundaries.
 
@@ -648,7 +646,7 @@ Run the complete native/full-cost suite with:
 python3 -B benches/run_full_cost_evaluation.py --prefix full-cost-reproduction
 ```
 
-The retained run uses prefix `full-cost`. Existing runs are never overwritten;
+The current run uses prefix `full-cost-20261207`. Existing runs are never overwritten;
 choose a different prefix to repeat it. The runner executes the default Rust
 tests, driver unit tests, and reporting tests before timing. It builds immutable
 temporary snapshots with one locked dependency set and the same
@@ -746,7 +744,7 @@ policies and excludes replication/history/network; it is not universal.
 Reduced authority can reduce cryptographic work, so a workflow speed
 difference is not attributed solely to faster compiler code.
 
-### Retained full-cost results (2026-12-02)
+### Retained full-cost results (2026-12-07)
 
 These are native-35-policy means from the six-batch native/full-cost run, not the
 79-policy authorization corpus. Setup entries are mean ± batch SD in milliseconds;
@@ -754,20 +752,21 @@ authority bytes are before user issuance.
 
 | Mode | Variant | MSK + MPK bytes | Mean USK bytes | Full setup ms |
 | --- | --- | ---: | ---: | ---: |
-| Classic | Stock | 3,049 | 795.26 | 1.066 ± 0.053 |
-| Classic | CC+T | 6,377 | 1,024.03 | 2.194 ± 0.144 |
-| Classic | LP | 6,379 | 422.00 | 2.328 ± 0.172 |
-| Hybridized | Stock | 88,169 | 27,187.03 | 1.975 ± 0.086 |
-| Hybridized | CC+T | 198,505 | 37,440.94 | 4.356 ± 0.324 |
-| Hybridized | LP | 198,507 | 10,400.51 | 4.129 ± 0.263 |
+| Classic | Native Covercrypt | 3,049 | 795.26 | 1.085 ± 0.050 |
+| Classic | CC+T | 6,377 | 1,024.03 | 2.348 ± 0.159 |
+| Classic | LP | 6,379 | 422.00 | 2.387 ± 0.219 |
+| Hybridized | Native Covercrypt | 88,169 | 27,187.03 | 1.948 ± 0.080 |
+| Hybridized | CC+T | 198,505 | 37,440.94 | 4.226 ± 0.181 |
+| Hybridized | LP | 198,507 | 10,400.51 | 4.118 ± 0.221 |
 
 LP reduces mean native USK bytes relative to stock by 46.94%/61.74%
 (Classic/Hybridized), but roughly doubles reference initialization cost and
 increases authority storage. In the stated equal-mix storage model, the added
 authority bytes are offset at an expected 9/7 users, respectively. This is a
 storage calculation, not a latency break-even claim. The measured setup plus
-35 source-roundtrip workflow takes 18.83/35.24 ms for stock, 23.27/46.38 ms for
-CC+T, and 14.93/23.28 ms for LP; detailed batch variability is in the reports.
+35 source-roundtrip workflow takes 18.81/35.20 ms for Native Covercrypt,
+23.76/47.72 ms for CC+T, and 14.44/23.57 ms for LP; detailed batch variability is
+in the reports.
 At five anarchic dimensions, the universe expansion is 1,024 to 3,125 rights,
 showing that the cost multiplier is not fixed at the reference value 80/36.
 
@@ -775,21 +774,21 @@ showing that the cost multiplier is not fixed at the reference value 80/36.
 
 All files are flat in `benchmark-results/`:
 
-- `full-cost-bNN-<shape>-<mode>-<variant>.json`: raw samples, exact sizes,
+- `full-cost-20261207-bNN-<shape>-<mode>-<variant>.json`: raw samples, exact sizes,
   source policies, semantic decisions, and lifecycle checks;
-- `full-cost-run.json` / `full-cost-run.log`: provenance, order, host traces,
+- `full-cost-20261207-run.json` / `full-cost-20261207-run.log`: provenance, order, host traces,
   tests, and build output;
-- `full-cost-source.tar.gz`: exact measured LP/driver/report source snapshot;
-- `full-cost-summary.json` / `full-cost-summary.txt`: validated costs,
+- `full-cost-20261207-source.tar.gz`: exact measured LP/driver/report source snapshot;
+- `full-cost-20261207-summary.json` / `full-cost-20261207-summary.txt`: validated costs,
   scaling results, and storage comparisons;
-- `full-cost-tables.tex`: generated table fragments with batch SDs;
-- `full-cost-manifest.json`: artifact hashes, including raw measurements and
+- `full-cost-20261207-tables.tex`: generated table fragments with batch SDs;
+- `full-cost-20261207-manifest.json`: artifact hashes, including raw measurements and
   the source archive.
 
 Rebuild reports without rerunning cryptography:
 
 ```bash
-python3 -B benches/full_cost_report.py --run "$PWD/benchmark-results/full-cost-run.json"
+python3 -B benches/full_cost_report.py --run "$PWD/benchmark-results/full-cost-20261207-run.json"
 ```
 
 The reporter verifies raw/source checksums, completeness across variants,
@@ -799,20 +798,20 @@ source/toolchain provenance.
 
 ## Verify or regenerate retained reports
 
-Verify every retained experimental checksum manifest:
+Verify all five current experimental checksum manifests:
 
 ```bash
-for manifest in evaluation-artifact-manifest full-cost-manifest migration-breadth-manifest; do
+for manifest in evaluation-artifact-manifest full-cost-20261207-manifest \
+  migration-20261207-manifest review-20261207-manifest migration-modes-20261207-manifest; do
   python3 -B benches/artifact_manifest.py verify \
     --repo-root "$PWD" --manifest "benchmark-results/$manifest.json"
 done
 ```
 
-The shared `evaluation-artifact-manifest.json` is curated to the retained
-semantic/default-test results. Its curation metadata identifies the original
-manifest digest and the regenerated semantic reports; it does not claim a new
-benchmark run or a new measurement revision. Original raw CSVs, cross-build
-results, and unit-test evidence remain unchanged.
+The regenerated `evaluation-artifact-manifest.json` binds the current shared
+corpus, cross-build results, and default-test evidence to the same clean revision.
+The four dated manifests separately bind the complete cost and migration
+campaigns, including their exact measured-source archives.
 
 To regenerate only shared semantic reports while preserving their recorded host
 and revision metadata:
@@ -833,7 +832,7 @@ done
 
 The reporter verifies complete pair coverage, source/adapted policy strings,
 canonical ciphertext encodings, Same-Y/Diff-Y groups, and every LP decision
-against an independent coordinate oracle. It accepts both the unchanged
+against an independent coordinate oracle. It accepts both the earlier
 historical raw schema and the current authorization-only schema; it never
 aggregates historical size or latency columns.
 

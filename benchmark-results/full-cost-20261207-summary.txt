@@ -1,0 +1,135 @@
+Additional native-baseline and full-cost evaluation
+
+each observation is one fresh-process batch mean, equal weight per native policy; mean/SD/range describe this host, not deployments
+No timing comparison with the earlier paper run is made.
+
+CLASSIC
+variant | universe | MSK bytes | MPK bytes | mean USK bytes | mean rights
+stock | 36 | 1617 | 1432 | 795.26 | 17.17
+cc-t | 80 | 3325 | 3052 | 1024.03 | 23.31
+lp | 80 | 3326 | 3053 | 422.00 | 7.11
+
+Reference costs, microseconds: mean [min, max] of batch means
+structure/issue_35_and_serialize_msk: 1023.93 [997.24, 1139.93] | 1145.26 [1143.12, 1150.53] | 844.03 [828.34, 878.12]
+structure/serialize_mpk: 145.96 [145.23, 147.36] | 309.96 [291.74, 318.68] | 324.61 [320.64, 338.87]
+structure/serialize_msk: 8.89 [8.71, 9.34] | 9.57 [9.08, 9.75] | 9.89 [9.83, 9.95]
+structure/setup_35_source_roundtrips_and_state_bytes: 18808.57 [17840.94, 20306.56] | 23759.29 [21941.45, 25053.38] | 14436.68 [13865.62, 14926.59]
+structure/setup_full: 1085.35 [1040.95, 1180.08] | 2348.11 [2183.74, 2606.54] | 2387.08 [2187.71, 2782.85]
+structure/update_unchanged_structure: 1073.19 [991.91, 1224.69] | 2184.05 [2067.51, 2238.90] | 2312.06 [2135.75, 2539.12]
+native_policy_mean/ciphertext_compile_source: 0.83 [0.79, 0.87] | 0.83 [0.79, 0.91] | 1.38 [1.30, 1.44]
+native_policy_mean/decrypt_from_bytes: 398.95 [383.38, 410.23] | 475.27 [437.49, 512.60] | 250.12 [232.73, 262.23]
+native_policy_mean/decrypt_prebuilt: 387.53 [360.48, 428.56] | 450.36 [414.42, 488.74] | 228.89 [222.54, 237.86]
+native_policy_mean/encaps_api: 91.38 [86.45, 100.32] | 86.92 [82.64, 90.19] | 90.42 [85.98, 93.01]
+native_policy_mean/encrypt_source_to_bytes: 98.93 [94.62, 103.18] | 95.40 [89.35, 101.75] | 100.35 [95.74, 102.20]
+native_policy_mean/issue_source_to_bytes: 31.89 [31.09, 33.05] | 34.93 [33.21, 37.08] | 26.51 [25.24, 27.03]
+native_policy_mean/key_compile_ast: 5.08 [4.84, 5.33] | 6.22 [5.92, 6.54] | 2.64 [2.47, 2.73]
+native_policy_mean/key_compile_source: 5.46 [5.22, 5.70] | 7.42 [6.97, 8.22] | 3.14 [2.94, 3.25]
+native_policy_mean/keygen_api: 23.13 [22.44, 23.93] | 25.34 [23.96, 27.37] | 17.74 [16.84, 18.30]
+native_policy_mean/parse_key: 0.26 [0.24, 0.27] | 0.25 [0.24, 0.27] | 0.34 [0.33, 0.35]
+native_policy_mean/source_roundtrip: 563.91 [526.01, 610.03] | 610.39 [573.54, 675.70] | 398.60 [376.92, 425.16]
+lifecycle/add_attribute_and_update: 1291.45 [1161.46, 1456.94] | 2562.26 [2407.75, 2980.03] | 2529.24 [2319.74, 2918.64]
+lifecycle/delete_attribute_and_update: 652.28 [591.70, 731.54] | 1557.71 [1458.63, 1815.45] | 1532.99 [1405.40, 1767.99]
+lifecycle/disable_attribute_and_update: 649.83 [584.67, 726.02] | 1568.88 [1470.09, 1826.43] | 1540.81 [1420.47, 1771.93]
+lifecycle/prune_complete_policy_after_rotate: 961.33 [875.64, 1209.27] | 1943.29 [1881.90, 2012.44] | 2044.36 [1856.79, 2301.01]
+lifecycle/refresh_after_delete_drop_history_error: 2.86 [2.60, 3.11] | 2.94 [2.59, 4.28] | 2.74 [2.58, 3.12]
+lifecycle/refresh_after_delete_keep_history: 4.67 [4.29, 5.19] | 4.93 [4.29, 7.74] | 4.55 [4.30, 5.51]
+lifecycle/refresh_after_rotate_drop_history: 6.25 [5.70, 7.86] | 6.08 [5.67, 7.84] | 5.97 [5.68, 7.15]
+lifecycle/refresh_after_rotate_keep_history: 7.25 [7.05, 8.10] | 7.27 [6.97, 8.60] | 7.21 [6.99, 7.99]
+lifecycle/reissue_omitted_policy_after_add: 31.86 [29.68, 35.74] | 46.14 [41.40, 67.77] | 13.35 [13.26, 13.44]
+lifecycle/rotate_complete_policy: 959.54 [876.81, 1237.94] | 1958.04 [1891.63, 2097.38] | 2000.85 [1835.03, 2325.64]
+explicit_maxima/ciphertext_compile_source: unsupported | 1.07 [0.97, 1.46] | 1.65 [1.58, 1.75]
+explicit_maxima/decrypt_from_bytes: unsupported | 1277.20 [1181.56, 1402.26] | 1253.96 [1077.72, 1433.25]
+explicit_maxima/decrypt_prebuilt: unsupported | 1064.07 [757.36, 1473.23] | 1153.13 [1057.82, 1448.30]
+explicit_maxima/encaps_api: unsupported | 83.22 [80.59, 88.83] | 83.36 [81.38, 86.28]
+explicit_maxima/encrypt_source_to_bytes: unsupported | 91.13 [88.33, 96.61] | 91.73 [89.81, 94.28]
+explicit_maxima/issue_source_to_bytes: unsupported | 99.48 [95.72, 111.34] | 61.96 [59.74, 64.78]
+explicit_maxima/key_compile_ast: unsupported | 49.38 [48.77, 50.00] | 18.05 [17.34, 18.90]
+explicit_maxima/key_compile_source: unsupported | 52.24 [51.88, 52.53] | 18.26 [17.79, 19.15]
+explicit_maxima/keygen_api: unsupported | 84.45 [82.52, 92.12] | 51.46 [49.18, 54.56]
+explicit_maxima/parse_key: unsupported | 0.79 [0.77, 0.80] | 0.35 [0.34, 0.37]
+explicit_maxima/source_roundtrip: unsupported | 1318.18 [1099.36, 1570.14] | 1522.08 [1254.53, 1754.94]
+LP vs stock: native mean USK reduction 46.94%; authority extra 3330 bytes; storage break-even 9 users under the stated model.
+LP vs cc-t: native mean USK reduction 58.79%; authority extra 2 bytes; storage break-even 1 users under the stated model.
+
+HYBRIDIZED
+variant | universe | MSK bytes | MPK bytes | mean USK bytes | mean rights
+stock | 36 | 58737 | 29432 | 27187.03 | 17.17
+cc-t | 80 | 132253 | 66252 | 37440.94 | 23.31
+lp | 80 | 132254 | 66253 | 10400.51 | 7.11
+
+Reference costs, microseconds: mean [min, max] of batch means
+structure/issue_35_and_serialize_msk: 7379.37 [7348.45, 7444.71] | 10065.77 [10019.59, 10144.33] | 3540.84 [3466.14, 3788.51]
+structure/serialize_mpk: 169.24 [162.62, 172.43] | 361.28 [331.17, 374.36] | 365.04 [332.35, 380.61]
+structure/serialize_msk: 131.32 [124.73, 135.83] | 284.87 [263.78, 303.02] | 282.94 [258.89, 297.89]
+structure/setup_35_source_roundtrips_and_state_bytes: 35198.15 [34056.58, 35850.90] | 47715.32 [46134.09, 51072.52] | 23567.08 [22317.27, 24947.00]
+structure/setup_full: 1947.71 [1880.19, 2100.24] | 4225.81 [3886.64, 4373.98] | 4118.19 [3672.78, 4238.42]
+structure/update_unchanged_structure: 999.13 [934.55, 1038.49] | 2174.24 [1886.60, 2287.46] | 2164.74 [1918.56, 2596.17]
+native_policy_mean/ciphertext_compile_source: 0.78 [0.74, 0.84] | 0.81 [0.79, 0.84] | 1.35 [1.26, 1.43]
+native_policy_mean/decrypt_from_bytes: 665.89 [640.31, 726.07] | 864.95 [797.50, 954.64] | 345.47 [316.25, 378.75]
+native_policy_mean/decrypt_prebuilt: 617.04 [580.24, 652.28] | 807.80 [790.17, 828.88] | 321.13 [295.67, 358.02]
+native_policy_mean/encaps_api: 112.72 [106.85, 120.29] | 111.63 [103.99, 116.93] | 112.55 [104.44, 119.55]
+native_policy_mean/encrypt_source_to_bytes: 118.80 [112.61, 129.95] | 121.24 [114.16, 126.82] | 123.09 [113.10, 134.24]
+native_policy_mean/issue_source_to_bytes: 205.70 [197.74, 218.52] | 274.93 [266.33, 284.14] | 93.63 [88.09, 101.07]
+native_policy_mean/key_compile_ast: 4.85 [4.62, 5.24] | 6.15 [5.92, 6.38] | 2.57 [2.42, 2.78]
+native_policy_mean/key_compile_source: 5.16 [4.92, 5.46] | 7.23 [6.97, 7.51] | 3.05 [2.88, 3.28]
+native_policy_mean/keygen_api: 141.28 [135.78, 149.59] | 187.94 [181.74, 194.71] | 63.18 [59.68, 68.14]
+native_policy_mean/parse_key: 0.25 [0.23, 0.27] | 0.25 [0.24, 0.26] | 0.33 [0.31, 0.35]
+native_policy_mean/source_roundtrip: 989.41 [918.14, 1094.90] | 1243.92 [1181.59, 1324.37] | 580.72 [526.75, 622.81]
+lifecycle/add_attribute_and_update: 1451.07 [1428.89, 1507.74] | 2917.59 [2829.11, 3195.52] | 2985.79 [2762.96, 3331.57]
+lifecycle/delete_attribute_and_update: 610.53 [595.76, 647.23] | 1506.43 [1465.14, 1670.88] | 1550.27 [1440.89, 1742.59]
+lifecycle/disable_attribute_and_update: 605.76 [595.69, 645.04] | 1500.57 [1456.03, 1663.55] | 1538.69 [1407.21, 1745.38]
+lifecycle/prune_complete_policy_after_rotate: 881.35 [851.87, 891.19] | 1946.43 [1886.43, 1998.84] | 1936.88 [1836.23, 2323.29]
+lifecycle/refresh_after_delete_drop_history_error: 80.06 [78.90, 80.91] | 79.66 [79.18, 80.27] | 79.71 [79.02, 80.64]
+lifecycle/refresh_after_delete_keep_history: 116.94 [116.65, 117.45] | 117.74 [116.65, 118.66] | 116.87 [116.12, 118.62]
+lifecycle/refresh_after_rotate_drop_history: 161.10 [159.29, 164.50] | 160.95 [159.86, 161.80] | 159.75 [158.73, 163.56]
+lifecycle/refresh_after_rotate_keep_history: 239.42 [239.06, 239.85] | 239.74 [238.05, 241.10] | 239.50 [237.54, 240.98]
+lifecycle/reissue_omitted_policy_after_add: 297.93 [295.78, 300.84] | 494.57 [487.43, 497.73] | 28.54 [28.08, 29.45]
+lifecycle/rotate_complete_policy: 1120.71 [1105.26, 1127.84] | 2212.29 [2140.91, 2363.81] | 2180.87 [2080.35, 2491.71]
+explicit_maxima/ciphertext_compile_source: unsupported | 1.01 [0.98, 1.06] | 1.75 [1.65, 1.94]
+explicit_maxima/decrypt_from_bytes: unsupported | 2481.46 [1739.26, 2929.31] | 2453.25 [1921.74, 3055.24]
+explicit_maxima/decrypt_prebuilt: unsupported | 2276.26 [1635.14, 2977.62] | 2380.65 [1883.97, 2766.49]
+explicit_maxima/encaps_api: unsupported | 108.79 [103.95, 112.83] | 108.64 [104.78, 121.05]
+explicit_maxima/encrypt_source_to_bytes: unsupported | 118.49 [112.67, 123.11] | 119.73 [114.05, 131.49]
+explicit_maxima/issue_source_to_bytes: unsupported | 960.68 [946.57, 1006.96] | 930.39 [895.25, 1042.16]
+explicit_maxima/key_compile_ast: unsupported | 49.59 [48.93, 50.02] | 18.33 [17.17, 20.69]
+explicit_maxima/key_compile_source: unsupported | 52.75 [51.55, 54.81] | 19.14 [18.35, 21.27]
+explicit_maxima/keygen_api: unsupported | 639.55 [634.39, 648.18] | 620.34 [600.46, 691.15]
+explicit_maxima/parse_key: unsupported | 0.78 [0.77, 0.78] | 0.36 [0.35, 0.40]
+explicit_maxima/source_roundtrip: unsupported | 3850.42 [3446.78, 4397.11] | 3519.40 [2817.41, 4047.47]
+LP vs stock: native mean USK reduction 61.74%; authority extra 110338 bytes; storage break-even 7 users under the stated model.
+LP vs cc-t: native mean USK reduction 72.22%; authority extra 2 bytes; storage break-even 1 users under the stated model.
+
+SYNTHETIC SCALING (three concrete values per anarchic dimension)
+shape | mode | variant | universe | MSK bytes | MPK bytes | setup mean us | sparse USK bytes | peak RSS mean KiB
+anarchy-2 | classic | cc-t | 25 | 1177 | 1014 | 809.52 | 526 | 3480
+anarchy-2 | classic | lp | 25 | 1178 | 1015 | 785.79 | 234 | 3495
+anarchy-2 | classic | stock | 16 | 827 | 682 | 539.86 | 453 | 3453
+anarchy-2 | hybridized | cc-t | 25 | 40345 | 20214 | 1392.02 | 15214 | 3797
+anarchy-2 | hybridized | lp | 25 | 40346 | 20215 | 1409.38 | 1866 | 3811
+anarchy-2 | hybridized | stock | 16 | 25307 | 12682 | 925.65 | 11877 | 3661
+anarchy-3 | classic | cc-t | 125 | 5065 | 4702 | 3520.97 | 2018 | 3598
+anarchy-3 | classic | lp | 125 | 5066 | 4703 | 3636.93 | 234 | 3623
+anarchy-3 | classic | stock | 64 | 2698 | 2457 | 1851.40 | 1347 | 3529
+anarchy-3 | hybridized | cc-t | 125 | 207433 | 103902 | 6652.33 | 81986 | 5279
+anarchy-3 | hybridized | lp | 125 | 207434 | 103903 | 6669.33 | 1866 | 5027
+anarchy-3 | hybridized | stock | 64 | 105514 | 52857 | 3669.86 | 51939 | 4399
+anarchy-4 | classic | cc-t | 625 | 24794 | 23431 | 16864.80 | 9639 | 4129
+anarchy-4 | classic | lp | 625 | 24795 | 23432 | 16829.00 | 234 | 4104
+anarchy-4 | classic | stock | 256 | 10258 | 9633 | 7120.02 | 4996 | 3752
+anarchy-4 | hybridized | cc-t | 625 | 1043162 | 522631 | 33305.86 | 416007 | 12620
+anarchy-4 | hybridized | lp | 625 | 1043163 | 522632 | 32536.92 | 1866 | 10873
+anarchy-4 | hybridized | stock | 256 | 426418 | 213633 | 13250.96 | 212260 | 7401
+anarchy-5 | classic | cc-t | 3125 | 125322 | 118959 | 82882.84 | 48539 | 7298
+anarchy-5 | classic | lp | 3125 | 125323 | 118960 | 80490.87 | 234 | 7311
+anarchy-5 | classic | stock | 1024 | 41001 | 38840 | 27317.13 | 19876 | 4964
+anarchy-5 | hybridized | cc-t | 3125 | 5223690 | 2618159 | 163493.60 | 2086907 | 49143
+anarchy-5 | hybridized | lp | 3125 | 5223691 | 2618160 | 157931.77 | 1866 | 39632
+anarchy-5 | hybridized | stock | 1024 | 1710537 | 857240 | 52931.05 | 853828 | 19407
+
+Scope: stock uses its original universe; CC+T and LP use the extended universe.
+MSK table values are before issuance; registry growth is 65N + LEB128_length(N) - 1 bytes at tracing level 1 (verified at N=1,35,128).
+Storage break-even is an expected equal-policy-mix estimate, not a universal deployment threshold.
+Native policies contain no $, so T is identity. Explicit-maxima costs are separate.
+Rotation uses the same complete policy (12 rights); deletion/drop-history is an expected failing refresh, not a successful one.
+Initialization, issuance and roundtrip are inclusive measurements: do not sum overlapping phase timings.
+No real deployment, network/disk throughput, cross-domain migration, or arbitrary mixed-hint guarantee is inferred.
