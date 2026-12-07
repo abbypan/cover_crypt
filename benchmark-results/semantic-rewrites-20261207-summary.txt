@@ -1,0 +1,142 @@
+{
+  "expressions": 2849,
+  "valid": 2695,
+  "invalid": 154,
+  "valid_decisions": 86240,
+  "rewrites": {
+    "absorption": {
+      "cases": 2849,
+      "different_cases": 124,
+      "minimal_witness": {
+        "source": "((* && DPT::$) || *)",
+        "rewritten": "*",
+        "rewrite": "absorption",
+        "fault": true,
+        "different": true,
+        "roles": {
+          "key": {
+            "rejection_mismatch": false,
+            "extra": 0,
+            "missed": 3,
+            "different": true
+          }
+        }
+      }
+    },
+    "broadcast-fold": {
+      "cases": 2849,
+      "different_cases": 484,
+      "minimal_witness": {
+        "source": "(* || DPT::$)",
+        "rewritten": "*",
+        "rewrite": "broadcast-fold",
+        "fault": true,
+        "different": true,
+        "roles": {
+          "key": {
+            "rejection_mismatch": false,
+            "extra": 0,
+            "missed": 3,
+            "different": true
+          }
+        }
+      }
+    },
+    "commutation": {
+      "cases": 2849,
+      "different_cases": 0,
+      "minimal_witness": null
+    },
+    "maximal-key-pruning": {
+      "cases": 2695,
+      "different_cases": 0,
+      "minimal_witness": null
+    },
+    "minimal-ciphertext-pruning": {
+      "cases": 2695,
+      "different_cases": 0,
+      "minimal_witness": null
+    },
+    "or-idempotence": {
+      "cases": 2849,
+      "different_cases": 0,
+      "minimal_witness": null
+    },
+    "pooling": {
+      "cases": 2849,
+      "different_cases": 876,
+      "minimal_witness": {
+        "source": "(DPT::$ || SEC::$)",
+        "rewritten": "(DPT::$ && SEC::$)",
+        "rewrite": "pooling",
+        "fault": true,
+        "different": true,
+        "roles": {
+          "key": {
+            "rejection_mismatch": false,
+            "extra": 9,
+            "missed": 0,
+            "different": true
+          }
+        }
+      }
+    },
+    "unchecked-normalization": {
+      "cases": 2849,
+      "different_cases": 154,
+      "minimal_witness": {
+        "source": "(DPT::DEV && DPT::MKG)",
+        "rewritten": "DPT::MKG",
+        "rewrite": "unchecked-normalization",
+        "fault": true,
+        "different": true,
+        "roles": {
+          "key": {
+            "rejection_mismatch": true,
+            "extra": 0,
+            "missed": 0,
+            "different": true
+          },
+          "ciphertext": {
+            "rejection_mismatch": true,
+            "extra": 0,
+            "missed": 0,
+            "different": true
+          }
+        }
+      }
+    }
+  },
+  "paired": {
+    "positive-control": {
+      "False": {
+        "attempts": 12,
+        "activations": 12
+      },
+      "True": {
+        "attempts": 12,
+        "activations": 12
+      }
+    },
+    "accurate-matrix": {
+      "False": {
+        "attempts": 12,
+        "activations": 0
+      },
+      "True": {
+        "attempts": 12,
+        "activations": 0
+      }
+    },
+    "correlated-matrix": {
+      "False": {
+        "attempts": 12,
+        "activations": 12
+      },
+      "True": {
+        "attempts": 12,
+        "activations": 0
+      }
+    }
+  }
+}

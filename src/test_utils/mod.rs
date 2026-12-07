@@ -2,6 +2,12 @@ use crate::{abe_policy::gen_structure, api::Covercrypt, Error, MasterPublicKey, 
 
 //pub mod non_regression;
 
+/// Exercise the production right encoder on public boundary identifiers.
+/// Available only with the existing test-utils feature (or library tests).
+pub fn encode_test_right(ids: Vec<usize>) -> Result<Vec<u8>, Error> {
+    crate::abe_policy::Right::from_point(ids).map(|right| right.to_vec())
+}
+
 /// Creates the test access structure.
 pub fn cc_keygen(
     cc: &Covercrypt,

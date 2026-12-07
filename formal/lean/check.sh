@@ -21,7 +21,7 @@ fi
 printf 'Checked at %s\n%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$task_version"
 # A proof placeholder must never be accepted as a checked result. Also exclude
 # project axioms and alternate native evaluation/trust shortcuts.
-if rg -n '\b(sorry|admit|axiom|unsafe|native_decide)\b' LPCovercrypt LPCovercrypt.lean Examples.lean Checks.lean; then
+if rg -n '\b(sorry|admit|axiom|unsafe|native_decide)\b' LPCovercrypt LPCovercrypt.lean Examples.lean Checks.lean Checker.lean PolicyProbe.lean OutputChecker.lean WireProbe.lean; then
   printf 'Disallowed proof declaration or placeholder.\n' >&2
   exit 1
 fi
@@ -33,5 +33,5 @@ printf 'Verification completed successfully.\n'
 (cd ../.. && sha256sum formal/lean/lean-toolchain formal/lean/lakefile.toml \
   formal/lean/lake-manifest.json formal/lean/LPCovercrypt.lean \
   formal/lean/LPCovercrypt/*.lean formal/lean/Examples.lean \
-  formal/lean/Checks.lean formal/lean/Audit.lean formal/lean/check.sh \
+  formal/lean/Checks.lean formal/lean/Checker.lean formal/lean/PolicyProbe.lean formal/lean/OutputChecker.lean formal/lean/WireProbe.lean formal/lean/Audit.lean formal/lean/check.sh \
   formal/lean/README.md)

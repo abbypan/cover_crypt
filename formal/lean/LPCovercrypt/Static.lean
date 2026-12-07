@@ -84,7 +84,12 @@ def SourceX (p : A.Expr) : A.Rights := fun r =>
   A.SourceX0 p r ∧ ∀ q, A.SourceX0 p q → A.Below q r → A.Below r q
 
 noncomputable def Auth (p e : A.Expr) : Prop := ∃ r, r ∈ A.X p ∧ A.Key e r
-def SpecAuth (p e : A.Expr) : Prop := ∃ r, A.SourceX p r ∧ A.SourceKey e r
+
+/- The contract compares one raw requirement branch with one raw grant branch.
+It neither enumerates compiled rights nor minimizes ciphertext requirements. -/
+def SpecAuth (p e : A.Expr) : Prop :=
+  ∃ cp ce r, A.Branch p cp ∧ A.Branch e ce ∧
+    A.RawRequirement cp r ∧ A.RawKey ce r
 
 theorem key_adequacy (e : A.Expr) (he : A.Valid e) (r : A.Right) :
     A.Key e r ↔ A.SourceKey e r := by
@@ -113,11 +118,6 @@ theorem ciphertext_adequacy (p : A.Expr) (hp : A.Valid p) (r : A.Right) :
   simp only [A.raw_ciphertext_adequacy p hp]
   rfl
 
-theorem authorization_correct (p e : A.Expr) (hp : A.Valid p) (he : A.Valid e) :
-    A.Auth p e ↔ A.SpecAuth p e := by
-  unfold Auth SpecAuth
-  simp only [A.ciphertext_adequacy p hp, A.key_adequacy e he]
-
 theorem key_downward (e : A.Expr) {r s : A.Right}
     (hr : A.Key e r) (hs : A.Below s r) : A.Key e s := by
   rcases hr with ⟨c, hc, hk⟩
@@ -136,6 +136,26 @@ theorem ciphertext_subsumption (p e : A.Expr) :
   exact minimization_preserves A.Below (fun r d => A.refl d (r d))
     (fun h₁ h₂ d => A.trans d (h₁ d) (h₂ d)) (A.rawX p) (A.Key e)
     (A.key_downward e)
+
+theorem authorization_correct (p e : A.Expr) (hp : A.Valid p) (he : A.Valid e) :
+    A.Auth p e ↔ A.SpecAuth p e := by
+  rw [A.ciphertext_subsumption]
+  constructor
+  · rintro ⟨r, hr, hk⟩
+    rcases (A.raw_ciphertext_adequacy p hp r).mp hr with ⟨cp, hcp, hreq⟩
+    rcases (A.key_adequacy e he r).mp hk with ⟨ce, hce, hgrant⟩
+    exact ⟨cp, ce, r, hcp, hce, hreq, hgrant⟩
+  · rintro ⟨cp, ce, r, hcp, hce, hreq, hgrant⟩
+    exact ⟨r, (A.raw_ciphertext_adequacy p hp r).mpr ⟨cp, hcp, hreq⟩,
+      (A.key_adequacy e he r).mpr ⟨ce, hce, hgrant⟩⟩
+
+/- Equivalence to the former minimal-requirement presentation: changing the
+specification interface does not change the decisions in existing experiments. -/
+theorem specification_minimization (p e : A.Expr) (hp : A.Valid p) (he : A.Valid e) :
+    A.SpecAuth p e ↔ ∃ r, A.SourceX p r ∧ A.SourceKey e r := by
+  rw [← A.authorization_correct p e hp he]
+  unfold Auth
+  simp only [A.ciphertext_adequacy p hp, A.key_adequacy e he]
 
 def UniversalClause (c : A.Clause) (r : A.Right) : Prop := ∀ d,
   match c d with | none => True | some v => A.le d (r d) v

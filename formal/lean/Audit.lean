@@ -1,4 +1,5 @@
 import LPCovercrypt
+import LPCovercrypt.Runtime
 
 -- Print transitive axiom dependencies of the public proof interfaces.
 #print axioms LPCovercrypt.Domain.dnf_correct
@@ -10,6 +11,7 @@ import LPCovercrypt
 #print axioms LPCovercrypt.Domain.key_adequacy
 #print axioms LPCovercrypt.Domain.ciphertext_adequacy
 #print axioms LPCovercrypt.Domain.authorization_correct
+#print axioms LPCovercrypt.Domain.specification_minimization
 #print axioms LPCovercrypt.Domain.key_downward
 #print axioms LPCovercrypt.Domain.ciphertext_subsumption
 #print axioms LPCovercrypt.Domain.default_minimal_subset
@@ -56,3 +58,31 @@ import LPCovercrypt
 #print axioms LPCovercrypt.Migration.checked_verify
 #print axioms LPCovercrypt.Migration.checked_compiled_target
 #print axioms LPCovercrypt.Migration.checked_activation
+#print axioms LPCovercrypt.Runtime.domain
+#print axioms LPCovercrypt.Runtime.finite
+#print axioms LPCovercrypt.Domain.key_rewrite_criterion
+#print axioms LPCovercrypt.Domain.ciphertext_rewrite_criterion
+#print axioms LPCovercrypt.Domain.key_policy_rewrite
+#print axioms LPCovercrypt.Domain.source_key_rewrite
+#print axioms LPCovercrypt.Domain.ciphertext_policy_rewrite
+#print axioms LPCovercrypt.Domain.maximal_above
+#print axioms LPCovercrypt.Domain.key_maximal_pruning
+#print axioms LPCovercrypt.Domain.ciphertext_minimal_pruning
+#print axioms LPCovercrypt.Domain.pruned_key_adequacy
+#print axioms LPCovercrypt.Domain.enumerate_complete
+#print axioms LPCovercrypt.FiniteDomain.keyMember_correct
+#print axioms LPCovercrypt.FiniteDomain.ciphertextMember_correct
+#print axioms LPCovercrypt.FiniteDomain.checkOutput_correct
+#print axioms LPCovercrypt.FiniteDomain.checkRegisteredOutput_correct
+#print axioms LPCovercrypt.Wire.readPrefix_encode
+#print axioms LPCovercrypt.Wire.readIds_encode
+#print axioms LPCovercrypt.Wire.encodeIds_injective
+#print axioms LPCovercrypt.Wire.check_correct
+#print axioms LPCovercrypt.Wire.check_roundtrip
+#print axioms LPCovercrypt.Wire.encode_injective
+#print axioms LPCovercrypt.Wire.accepted_unique
+#print axioms LPCovercrypt.Wire.broadcast_iff
+#print axioms LPCovercrypt.Wire.checked_intersection
+#print axioms LPCovercrypt.Domain.branch_registered
+#print axioms LPCovercrypt.Domain.source_requirement_registered
+#print axioms LPCovercrypt.BoundOutput.checked_authorization

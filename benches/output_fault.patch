@@ -1,0 +1,27 @@
+--- a/src/api.rs
++++ b/src/api.rs
+@@ -148,2 +148,8 @@
+-        let rights = msk.access_structure.ap_to_usk_rights(ap)?;
+-        check(&msk.access_structure.compilation_evidence(ap, &rights, true)?)?;
++        let mut rights = msk.access_structure.ap_to_usk_rights(ap)?;
++        match std::env::var("LP_OUTPUT_FAULT").as_deref() {
++            Ok("extra-key") => rights.extend(msk.access_structure.ap_to_enc_rights(
++                &AccessPolicy::parse("SEC::MED")?)?),
++            Ok("missing-key") => rights.retain(|r| !r.is_empty()),
++            _ => (),
++        }
++        check(&msk.access_structure.compilation_evidence(ap, &rights, true)?)?;
+@@ -165,2 +165,11 @@
+-        let rights = mpk.access_structure.ap_to_enc_rights(ap)?;
+-        check(&mpk.access_structure.compilation_evidence(ap, &rights, false)?)?;
++        let mut rights = mpk.access_structure.ap_to_enc_rights(ap)?;
++        match std::env::var("LP_OUTPUT_FAULT").as_deref() {
++            Ok("extra-ciphertext") => rights.extend(mpk.access_structure.ap_to_enc_rights(
++                &AccessPolicy::parse("DPT::MKG")?)?),
++            Ok("missing-ciphertext") => {
++                let dropped = mpk.access_structure.ap_to_enc_rights(&AccessPolicy::parse("SEC::LOW")?)?;
++                rights.retain(|r| !dropped.contains(r));
++            },
++            _ => (),
++        }
++        check(&mpk.access_structure.compilation_evidence(ap, &rights, false)?)?;

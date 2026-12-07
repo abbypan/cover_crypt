@@ -15,10 +15,19 @@ migration suites use distinct filename prefixes.
 | RQ4: migration and lifecycle limits | `migration-20261207.*`, its source/manifest, and default Rust tests | `run_migration_validation.py` |
 | RQ2/RQ4: application-inspired Boolean policies and controlled migration costs | `review-20261207-*` | `run_review_evaluation.py` |
 | RQ4: paired compatibility / strict migration comparison | `migration-modes-20261207-*` | `run_migration_modes.py` |
+| RQ2/RQ4: targeted ablations and checked activation | `semantic-assurance-20261207*` | `run_semantic_assurance.py` |
+| RQ2/RQ4: bounded rewrites and paired shared-fault activation | `semantic-rewrites-20261207-final*` | `run_rewrite_validation.py` |
+| RQ2/RQ3/RQ4: proof-guided pruning and original/reference/Lean comparison | `proof-guided-20261207*` | `run_pruning_comparison.py` |
+| RQ2/RQ3: complete output validation and current byte-bound workflow cost | `output-composed-20261207*` | `run_output_validation.py` |
+| RQ2: semantic compiler faults rejected before cryptographic use | `output-semantic-faults-20261207*` | `run_output_semantic_faults.py` |
+| RQ2/RQ3: verified byte binding and near-limit output checking | `output-boundary-20261207*` | `run_output_boundary.py` |
 
 Static and migration proofs are separately checked by the dependency-free
-[Lean project](formal/lean/README.md); its verification record is
-`benchmark-results/lean-verification.log`.
+[Lean project](formal/lean/README.md); the current composed byte-to-source proof audit is in
+`benchmark-results/output-composed-20261207.log`. The preceding byte-binding audit is
+in `benchmark-results/output-boundary-20261207.log`, and the earlier output-checker
+audit remains in `benchmark-results/lean-verification-output-20261207.log`. The earlier
+`lean-verification.log` remains part of the original measurement provenance.
 
 The retired appendix's standalone stratified decrypt timings and compiler-only
 scaling experiment are not retained or run. Earlier partial migration runs,
@@ -349,7 +358,534 @@ deleting the old files. Successful LP-read command means range from 57.1 to
 startup and hashing, not network service latency. Full observations and per-phase/per-mode statistics are in the JSON
 summary; the text summary covers every cell's activation comparison.
 
-## Access-structure format and lifecycle validation
+## Design ablations and checked authorization
+
+The paper's RQ2/RQ4 additions are recorded in flat
+`benchmark-results/semantic-assurance-20261207*` files. They are a separately hashed
+working-tree snapshot, not a clean-commit rerun of the original performance suite.
+The source archive and manifest record exactly which code was used.
+
+```sh
+python3 -B -m unittest discover -s benches -p 'test_semantic_assurance.py'
+python3 -B benches/run_semantic_assurance.py --prefix semantic-assurance-reproduction
+```
+
+The runner builds isolated native/LP migration drivers, checks the normal Rust and
+controller regressions, and builds the Lean executable using the host toolchain.
+It refuses to overwrite an existing result prefix. Only reports/logs/source
+archives are retained; private fixture keys and ciphertexts are removed when the
+temporary test workspace closes.
+
+The ten authored semantic pairs contain six witnesses and four controls. Four
+variants (LP and three deliberate pre-issuance AST mutations), in both encryption
+modes, give 80 actual decryptions. LP has zero mismatches; legacy broadcast folding,
+key absorption and cross-branch pooling each have four. Folding/absorption lose
+approved grants; pooling adds grants. The independent Lean checker rejects all
+twelve mismatches. This is targeted fault detection, not statistical sampling or
+a comparison against all possible validators/rewriters.
+
+Four fresh 8-user/9-object stages span preservation/reduction and both encryption
+modes: the checker matches 288 source/observed decisions, and both admission modes
+complete eight activations. Twenty-four altered checker inputs are rejected.
+Eight checker-process failures leave both public export and publication untouched.
+Eight replay witnesses compare the real approval/stage-binding guard with a
+deliberately weakened cached-success-only predicate; this is not a full-controller
+exploit demonstration.
+
+To enable the authorization gate in an existing reviewed migration workflow:
+
+```sh
+cd formal/lean
+lake build
+```
+
+Add `--lean-checker /absolute/path/to/formal/lean/.lake/build/bin/lp_policy_check`
+to the `migration_control.py activate` invocation below. The controller requests
+resolved source trees and actual decryption decisions from the Rust verifier,
+runs the independent checker, and binds its result to the approval and stage
+before public export or activation. The receipt retains this attestation.
+No plaintext or secret key is passed to the Lean process. Actual payload equality
+and cross-domain rejection remain Rust checks, not runtime Lean guarantees.
+The original full-cost and migration-mode tables measure the path without this optional gate.
+
+### General rewrite criteria and paired fault coverage
+
+The follow-up campaign is `benchmark-results/semantic-rewrites-20261207-final*`.
+Reproduce it with the default local Lean toolchain:
+
+```sh
+python3 -B -m unittest discover -s benches -p 'test_rewrite_validation.py'
+python3 -B benches/run_rewrite_validation.py --prefix semantic-rewrites-reproduction
+```
+
+The bounded suite enumerates all 2,849 ordered ASTs with at most two binary
+operators over seven leaves: broadcast, LOW/MED/maximum in hierarchical SEC,
+and DEV/MKG/maximum in anarchic DPT. All trees are fully parenthesized before
+Rust parsing. Of these, 2,695 are valid and 154 are rejected. A separate
+occurrence-based Python oracle, the verified Lean decision functions, and Rust
+compilation agree on 86,240 valid decisions: both policy roles against all 16
+canonical tuple probes. This is compiler-only enumeration, not 86,240 decryptions
+or independent statistical samples. Generated rewrite outputs can exceed the
+original two-operator bound.
+
+Four correct controls have no mismatches in 11,088 expression/rewrite cases:
+commutation and OR-idempotence each cover all 2,849 inputs; maximal key-generator
+and minimal ciphertext-generator pruning each cover the 2,695 valid inputs.
+Pruning refuses invalid original expressions before transformation. Deliberate
+key-side broadcast folding, absorption, and cross-branch pooling change semantic
+or rejection outcomes for 484, 124, and 876 original expressions, respectively.
+Unchecked normalization accepts all 154 invalid expressions. Counts are per
+original expression and mutant, not disjoint vulnerability populations. The
+report retains original/rewritten sources, Rust/Lean observations, and witnesses
+selected by shortest rendered source (then lexicographic order) within this bound;
+it does not claim globally minimal counterexamples.
+
+The paired-controller experiment applies `shared_compiler_fault.patch` only to a
+disposable LP source copy. It introduces the same three faults into the routine
+used by both planning and actual key issuance; it does not alter the source AST,
+Lean specification, cryptographic core, or workspace library. Each fault is tested
+in Classic/Hybridized and compatibility/strict modes, with two users/two objects:
+
+| Compiler / target condition | Original path: activations/attempts | Lean-gated path |
+| --- | ---: | ---: |
+| Correct implementation and consistent target | 12/12 | 12/12 |
+| Faulty compiler, independently accurate target | 0/12 | 0/12 |
+| Faulty compiler and correlated erroneous target, both disagreeing with source contract | 12/12 | 0/12 |
+
+The third row deliberately supplies a matrix agreeing with the faulty compiler
+and actual decryptions, but not the unchanged source contract. It demonstrates
+independent consistency checking, not inference of operator intent or protection
+against malicious approvers. The second row distinguishes errors the original
+matrix check already catches. Rejected trials leave the pointer unchanged and
+create neither a public export nor an activation receipt. Correct trials check
+real persisted keys/ciphertexts; private fixtures and mutant builds are deleted
+with the temporary workspace. The patch and exact source snapshot are archived.
+
+The `-final` campaign includes strengthened result-length/rejection-cause checks.
+The earlier same-day campaign and interrupted first-attempt log are retained as
+development provenance, not pooled with final counts. That campaign does not
+measure checker cost; the newer comparison below does.
+
+### Complete compiler-output validation
+
+This opt-in path checks the actual complete encoded right set immediately before
+key generation or encapsulation. It is separate from migration's finite-inventory
+authorization gate. The ordinary APIs and the earlier measured paths are unchanged.
+
+```sh
+bash formal/lean/check.sh
+cargo build --locked --release --example checked_compilation
+python3 -B -m unittest discover -s benches -p 'test_output_validation.py'
+python3 -B benches/run_output_validation.py --prefix output-validation-reproduction
+```
+
+The Rust hook compiles once, sends the original resolved tree, registered ID map,
+and complete encoded output to the callback, and passes that same set to the core
+only on success. The example uses `lp_output_check`, validates its response binding,
+and refuses a key-check failure before MSK mutation. A ciphertext-check failure
+does not roll back an independently completed key issuance. No secrets are sent
+to the checker or retained in its report. Public policy/structure information is
+sent to a trusted local checker, not an untrusted remote service.
+
+Lean proves the checker's Cartesian enumeration complete and its membership test
+sound and complete against the independent source contract. It checks exact key
+rights and exact **minimal** ciphertext requirements, including both extra and
+missing rights. A redundant ciphertext right can preserve authorization but still
+fails this stricter canonical-output contract. The current adapter also re-encodes
+each proposed decoded right through the verified byte-binding gate described below.
+JSON, registered-ID/source resolution, external snapshot authenticity, the Rust
+handoff, and cryptographic calls remain trusted. The Rust encoder is not verified.
+The adapter caps the domain at 4,096 rights, 1--5 dimensions with 1--8 concrete
+values each, source depth 128 and 64 branches. Larger inputs fail closed on this
+path; the mathematical theorem has no such fixed bounds. The ordinary compiler's
+domain is not narrowed by introducing this optional hook.
+
+The current `output-composed-20261207` campaign retains the 2,849 ordered two-operator expressions used by the
+rewrite suite. Rust and the independent occurrence oracle agree on 5,390 complete
+outputs for 2,695 valid policies in both roles. All 154 invalid policies are rejected
+by both compiler paths; 308 forged-output submissions are also refused by Lean.
+For each valid output, the suite toggles each of the 16 registered rights, exercising
+all 86,240 single-right insertions/deletions; none is accepted. The report stores
+original sources/outputs once and compact mutation descriptors, not secret keys.
+
+Actual checked issuance/encapsulation exercises all 49 pairs of seven selected
+policies in each uniform encryption mode: 98 decryptions, with no disagreement.
+The isolated `output_fault.patch` introduces four final-output faults: extra key
+right, missing broadcast key right, extra ciphertext requirement, and missing
+ciphertext requirement. For both modes, the current `DPT::DEV` key still decrypts
+`DPT::DEV || SEC::LOW` without checking. The whole-output path rejects all eight
+mutants before the affected core call. A separate real-decryption witness for each
+mutant confirms gained or lost access outside the inventory pair, distinguishing
+authority faults from merely redundant ciphertext representation. Thus a correct
+inventory-pair decision does not establish authority correctness elsewhere. Mutation switches
+exist only in temporary builds, which are removed at the end.
+
+The current cost cells, with the byte-binding gate enabled, cross 2/3/4 dimensions
+(16/64/256 rights), sparse/universal key grants,
+and both uniform encryption modes. Each cell uses six fresh CPU-pinned processes,
+two warm-up call pairs and eight measured call pairs per process. Path order
+alternates by process. Summary units are milliseconds; raw units are seconds.
+Costs include the actual core call, public output adapter, a new checker process,
+JSON/decoding, full-domain validation, and receipt checks. They exclude setup,
+source parsing, and result destruction. Means and sample SDs describe process
+means. The checker is an additional preflight cost, not a speed optimization;
+these numbers do not isolate proof overhead or predict larger-domain cost.
+
+For the 256-right universal-grant cell, the retained means (sample SDs) are:
+
+| Mode / operation | Without output check, ms | With output check, ms |
+| --- | ---: | ---: |
+| Classic issuance | 0.205 (0.001) | 42.939 (0.136) |
+| Classic encapsulation | 0.086 (0.002) | 28.447 (0.099) |
+| Hybridized issuance | 2.279 (0.017) | 45.378 (0.157) |
+| Hybridized encapsulation | 0.115 (0.003) | 28.538 (0.185) |
+
+The executable is restarted for every checked call; these results do not measure
+a persistent checker or amortized startup. The artifact records all 12 cells.
+
+`output-composed-20261207.json` contains all outputs, mutations, core-call
+observations and timing samples; its summary, manifest, source archive and log
+share the same prefix. It refreshes the earlier `output-validation-20261207-complete`
+campaign with the current byte gate and composition proof; the previous pre-byte-gate
+timings remain provenance and are not pooled with current measurements. Earlier
+same-day runs and the interrupted build log are also development provenance. In the earlier
+`-final` run, the extra ciphertext term was subsumed and changed only canonical
+representation; the `-complete` run uses an incomparable extra requirement and
+records actual outside-inventory authorization witnesses for all eight mutants.
+The current runner
+checks 61 Rust library tests, the three hook tests again with `test-utils`, 78
+Python tests, and the complete Lean proof/axiom audit before measurements.
+
+The new `BoundOutput.checked_authorization` theorem composes the byte-binding and
+exact-output results: arbitrary candidate key/ciphertext byte sets accepted on one
+registered snapshot intersect iff the independently defined `SpecAuth` holds.
+The proof requires bottom coverage and ciphertext source attributes registered in
+that universe; branch induction establishes that minimal authorization witnesses
+stay inside it. It does not assume compiler or candidate-decoder correctness.
+The runtime executes the two gates separately, and external resolution,
+source/snapshot authenticity, transport and unchanged handoff remain trusted.
+Five kernel-checked concrete cases and a non-vacuous theorem instance accompany
+the generic result; a regression rejects unresolved source values with empty outputs.
+
+For `N` registered tuples, `M` candidates and `d` dimensions, the current list-based
+membership checks use `O((N+1)(M+1)(d+1))` coordinate comparisons. Full outputs
+(`M=N`) make this component quadratic in universe size. Source processing,
+coordinate lookup and byte binding add costs; this is not a complete wall-time
+model or a measured attribution of the near-limit checker cost. The fresh
+16/64/256-right measurements include real issuance/encapsulation; the separately
+retained 512/1,024/4,096-right boundary study measures the checker process only.
+
+### Semantic compiler faults through the output checker
+
+```sh
+python3 -B benches/run_output_semantic_faults.py --prefix output-semantic-faults-reproduction
+```
+
+This follow-up applies the existing `shared_compiler_fault.patch` to an isolated
+build, inside key-policy compilation rather than after the output set is produced.
+The original resolved source, registered IDs, ciphertext compiler, output hook,
+Lean checker, and cryptographic core remain unchanged. The checker therefore
+receives a faulty output bound to the original source, not to a rewritten approval.
+For each case, a healthy checked build supplies a positive control and the mutant
+also runs an unaffected `SEC::MED` / `SEC::LOW` pair through both checks.
+
+| Key-compiler fault | Source key policy | Ciphertext witness | Source / unchecked decryption | Checked issuance |
+| --- | --- | --- | --- | --- |
+| Broadcast folding | `DPT::DEV || *` | `DPT::DEV` | allow / deny | rejected |
+| Absorption | `DPT::DEV || (DPT::DEV && SEC::MED)` | `SEC::LOW` | allow / deny | rejected |
+| Cross-branch pooling | `DPT::DEV || SEC::MED` | `DPT::DEV && SEC::LOW` | deny / allow | rejected |
+
+Both Classic and Hybridized runs exercise these three cases: six mismatching
+real decryptions without checking (four false denials, two extra accepts), all six
+refused before key generation with byte-identical MSK state. All six healthy-build
+controls and all six unaffected mutant controls pass. The public evidence records
+original and mutated encoded rights, their differences, unchanged source/registry
+bindings, and the observations at issuance, encapsulation and decryption. No keys
+or ciphertexts are retained; temporary mutant builds are removed automatically.
+
+`output-semantic-faults-20261207*` contains the report, summary, source archive,
+manifest and preflight log. Preflight checks 61 Rust library tests, the three hook
+tests with `test-utils`, 74 Python tests, and the Lean proof/axiom audit. These are
+targeted synthetic faults, not a survey of deployed vulnerabilities or a general
+fault-detection rate. The earlier complete-output mutation counts and timing data
+are unchanged and are not pooled with this follow-up.
+
+### Verified byte binding and checker limits
+
+```sh
+python3 -B benches/run_output_boundary.py --prefix output-boundary-reproduction
+```
+
+The output adapter now treats byte decoding as a **candidate generator**. Before
+complete-output validation, it invokes `Wire.check` on the supplied bytes and
+candidate tuple. This executable gate validates the registry and tuple, selects
+non-bottom attribute IDs, sorts them, canonically encodes them as unsigned LEB128,
+and requires equality with the original bytes. Lean proves identifier roundtrips,
+ID-list and tuple injectivity, uniqueness of accepted bindings, isolation of empty
+broadcast bytes, and intersection preservation. A wrongly decoded candidate
+cannot pass for another right under the same checked registry. This does not
+prove that decoding always succeeds, authenticate the supplied registry, or
+verify Rust, JSON extraction, or the handoff to cryptography.
+
+The public wire tests compare the actual production `Right::from_point` encoder
+(through a `test-utils`-only helper) with the verified encoder. They agree on all
+64 rights over three dimensions under all six dimension orderings (384 checks),
+and on 30 identifier cases at unsigned LEB128 boundaries up to `2^64-1`.
+The gate accepts the 64 correct
+byte/tuple pairings and rejects every one of the 4,032 other pairings and 12
+malformed-byte, wrong-coordinate, and invalid-registry cases. Attribute ID zero
+is encoded as `[0]`, distinct from the empty broadcast encoding.
+The full ID-boundary test requires a 64-bit host because production IDs use `usize`.
+
+With the new gate enabled, the runner repeats all 5,390 valid outputs, 86,240
+single-right mutations, 154 invalid policies in both roles, and 98 real checked
+cryptographic pairs, with unchanged expected results. Four additional pairs pass
+at the 4,096-right / 64-key-branch limits across both encryption modes. Fourteen
+over-limit calls refuse: ten before key generation with byte-identical MSKs,
+and four before encapsulation (not rolling back the already completed issuance).
+The cases cover a 5,000-right universe, 65 branches, six dimensions, nine concrete
+values, and expression depth 130. The producer accepts these sources; direct
+checker calls record the specific budget error. There is no automatic unchecked
+fallback.
+
+The separate cost campaign has 36 cells: 512/1,024/4,096 registered rights,
+1/16/64 raw duplicate branches, sparse/universal outputs, and key/ciphertext roles.
+Duplicate branches keep the complete output sets fixed. Layouts are `8^3`, `4^5`,
+and `8^4` (including bottom and maximum), so this is not a fitted universe-only
+scaling law. Sparse keys have two rights, universal keys have the full universe,
+and these ciphertexts have one right.
+
+Each cell has one warm-up checker process followed by six fresh CPU-0-pinned
+processes in rotated/reversed cell order. The timer includes checker startup,
+JSON input/output, candidate decoding, the byte gate, and full-domain checking;
+it excludes Python worker startup, fixture generation, packet preparation,
+cryptographic setup, issuance, and encapsulation. Linux child `ru_maxrss` records
+the checker process's peak resident set, including its runtime; it is neither an
+allocation count nor the sum of a process tree. Raw wall/CPU time, peak RSS,
+responses, warm-ups, and all 216 measured calls are retained.
+
+Universal-key checks, mean (sample SD) of six process calls:
+
+| Registered universe | 1 branch, ms | 64 branches, ms | Peak RSS at 64 branches, MiB |
+| --- | ---: | ---: | ---: |
+| 512 (`8^3`) | 67.69 (1.30) | 72.89 (0.35) | 94.51 |
+| 1,024 (`4^5`) | 242.11 (4.63) | 260.45 (4.44) | 93.38 |
+| 4,096 (`8^4`) | 2,289.35 (25.79) | 2,311.42 (14.21) | 96.37 |
+
+At 4,096 rights and 64 branches, the sparse-key check takes 66.01 (0.81) ms and
+94.62 MiB; the universal ciphertext check takes 121.04 (1.19) ms and 95.02 MiB.
+These are assurance costs, not cryptographic workflow times, and are not pooled
+with the earlier 16--256-right measurements. The serialized source/registry and
+output sets are public; no user keys, master secrets, or ciphertexts are retained.
+
+`output-boundary-20261207*` retains the raw report, summary, source archive,
+manifest, and preflight log directly in `benchmark-results/`. Preflight checks
+the full Lean proof/axiom audit, 61 Rust library tests, three extra-feature hook
+tests, and 77 Python tests. The manifest binds source files and all four measured
+executables. To verify the retained campaign against its recorded file hashes:
+
+```sh
+jq -r '(.sources + .outputs)[] | "\(.sha256)  \(.path)"' \
+  benchmark-results/output-boundary-20261207-manifest.json | sha256sum --check
+```
+
+### Proof-guided production pruning and checker comparison
+
+```sh
+python3 -B -m unittest discover -s benches -p 'test_*.py'
+bash formal/lean/check.sh
+python3 -B benches/run_pruning_comparison.py --prefix proof-guided-reproduction
+```
+
+This campaign binds a new source snapshot, not the earlier clean `d139c21`
+performance measurements. The production key compiler now validates every
+original branch, deduplicates normalized clauses, retains maximal generators,
+then expands their lower closures. `pruned_key_adequacy` proves equality with
+the valid source contract in the Lean model. Rust is not extracted or verified.
+The ciphertext compiler retains its opposite, minimal-requirement pruning.
+
+`unpruned_key_compiler.patch` restores only the old key compilation path in a
+disposable build, under the same release profile/lockfile. Four synthetic
+four-dimensional cases compare **complete sorted encoded key and ciphertext
+sets**, not just sampled decisions:
+
+| Shape | Original / retained branches | Candidate points before / after | Final key rights |
+| --- | ---: | ---: | ---: |
+| Single hierarchical grant | 1 / 1 | 6,561 / 6,561 | 6,561 |
+| Factorized overlapping hierarchy | 81 / 1 | 194,481 / 6,561 | 6,561 |
+| Sixteen duplicate hierarchical branches | 16 / 1 | 104,976 / 6,561 | 6,561 |
+| Full anarchic antichain | 256 / 256 | 4,096 / 4,096 | 625 |
+
+Hierarchies have eight concrete values and a maximum; the overlapping source
+selects V3/V5/V7 in each dimension. Anarchies have four concrete values and a
+maximum; the antichain selects every complete concrete tuple. Bottom is implicit.
+The point counts follow these explicit products and exclude duplicates removed
+after enumeration. Single/duplicate/overlap final closures are identical; the
+antichain contains the 5^4 tuples over four concrete values and bottom.
+
+Six fresh processes per shape/variant run three warm-ups and 20 API calls.
+Variant order alternates; shape order rotates. The parent pins timed processes to
+the first allowed CPU, recorded in the report. Times include DNF, normalization,
+pruning, expansion, encoding and deduplication; parsing, destruction of the
+returned set, setup and cryptography are excluded. Reported uncertainty is the
+sample SD of six process means. Peak RSS is `/proc/self/status` high-water memory
+for the whole process, including structure construction, parsing and warm-ups;
+it is not incremental allocator usage. Hints are Classic, but this experiment
+performs no cryptography and makes no cryptographic-speed or key-size claim.
+The optimized compiler also reruns the 2,849-expression bounded suite.
+
+The retained campaign reports the following means (sample SDs). Time is
+milliseconds; memory is whole-process peak RSS in MiB.
+
+| Shape | Unpruned time | Pruned time | Unpruned RSS | Pruned RSS |
+| --- | ---: | ---: | ---: | ---: |
+| Single | 1.220 (0.062) | 1.301 (0.099) | 3.954 (0.102) | 4.013 (0.019) |
+| Overlap | 32.261 (1.750) | 2.010 (0.115) | 12.245 (0.153) | 3.981 (0.037) |
+| Duplicates | 18.571 (0.904) | 1.330 (0.083) | 11.835 (0.349) | 4.048 (0.014) |
+| Antichain | 0.958 (0.043) | 6.734 (0.130) | 3.028 (0.017) | 3.044 (0.014) |
+
+All four complete encoded key/ciphertext set comparisons pass. Overlap and
+duplicates avoid repeated enumeration; the antichain retains all 256 generators
+and pays the pairwise comparison cost. Pruning is not a universal speedup or a
+key-size improvement. The bounded rerun again agrees on all 86,240 valid
+decisions and rejects all 154 invalid inputs. Preflight passes 58 Rust library,
+6 migration-driver, and 64 Python tests (including 30 controller/read-check tests);
+the Lean build and theorem/axiom audit also pass.
+
+The checker comparison adds an independent, unverified Python occurrence
+checker. It consumes the same resolved source trees, validates all occurrence
+pairs before finding a dominating occurrence, and compares branch coverage with
+the target/observed/old matrices. It does not call the Rust or Lean normalizer.
+`activate --reference-checker benches/reference_authorization.py` is an
+experimental comparison path; it cannot be combined with `--lean-checker`.
+Its result schema and receipt field are distinct from Lean's, so a successful
+reference check never masquerades as a machine-verified check.
+
+All three paths undergo the three shared-fault scenarios in both encryption and
+admission modes, with two users/two objects: 108 activation attempts in total.
+Rejected attempts must preserve the pointer and create no export or receipt.
+Accepted receipts must contain the correct checker label. The correlated-error
+case tests consistency with the unchanged source contract, not administrator
+intent. Matching detection results do not imply that the reference checker is
+proved, or that Lean necessarily detects more faults.
+
+| Compiler / target | Original accepts | Reference accepts | Lean accepts |
+| --- | ---: | ---: | ---: |
+| Correct / accurate | 12/12 | 12/12 | 12/12 |
+| Faulty / accurate | 0/12 | 0/12 | 0/12 |
+| Faulty / correlated error | 12/12 | 0/12 | 0/12 |
+
+The separate cost study uses preservation/reduction, Classic/Hybridized, and
+8-user/9-object or 32-user/36-object cloned inventories with 1 KiB objects. Each
+of eight cells has one warm-up stage and six independently generated measured
+stages. All six permutations balance the order of original/reference/Lean
+activation on the same stage, using distinct private control/export directories.
+Strict activation is measured end to end, including complete cryptographic
+re-verification, checker/process/JSON overhead where enabled, public export,
+publication and fsync. Fixture creation, staging, review, key delivery, network
+transfer, post-activation reads and rollback are excluded. Checker-only values
+are means of five fresh process invocations per stage and include startup and
+JSON handling. They cannot be subtracted directly from end-to-end activation:
+checked paths also construct evidence. Larger cloned inventories add work, not
+new semantic coverage; host frequency/load remain uncontrolled. Python and Lean
+use different runtimes: these measurements compare implementations, not the
+isolated runtime cost of adding a proof.
+
+All 144 measured activations across 48 stages succeed; the 24 warm-up
+activations are excluded below. Full strict activation, seconds, mean (sample
+SD) of six paired stages per row:
+
+| Encryption | Target | Users / objects | Original | Reference | Lean |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Classic | Preserve | 8 / 9 | 0.319 (0.012) | 0.332 (0.004) | 0.361 (0.025) |
+| Classic | Preserve | 32 / 36 | 4.062 (0.153) | 4.003 (0.068) | 4.015 (0.061) |
+| Classic | Reduce | 8 / 9 | 0.231 (0.005) | 0.247 (0.007) | 0.261 (0.007) |
+| Classic | Reduce | 32 / 36 | 2.596 (0.179) | 2.601 (0.082) | 2.612 (0.078) |
+| Hybridized | Preserve | 8 / 9 | 0.563 (0.021) | 0.581 (0.023) | 0.588 (0.012) |
+| Hybridized | Preserve | 32 / 36 | 7.272 (0.013) | 7.381 (0.187) | 7.503 (0.287) |
+| Hybridized | Reduce | 8 / 9 | 0.370 (0.006) | 0.387 (0.006) | 0.408 (0.007) |
+| Hybridized | Reduce | 32 / 36 | 4.490 (0.072) | 4.504 (0.025) | 4.567 (0.076) |
+
+Checker process time and paired added activation time, milliseconds, mean
+(sample SD). Added activation is checked minus original on the same stage;
+negative means reflect variability, not a claimed benefit from extra checking.
+
+| Encryption | Target | Users / objects | Reference process | Lean process | Reference added | Lean added |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Classic | Preserve | 8 / 9 | 19.178 (0.261) | 28.986 (0.298) | 12.704 (9.748) | 41.634 (21.722) |
+| Classic | Preserve | 32 / 36 | 21.134 (0.069) | 30.467 (0.131) | -59.443 (143.218) | -47.176 (182.993) |
+| Classic | Reduce | 8 / 9 | 19.277 (0.249) | 29.047 (0.450) | 15.803 (5.922) | 29.465 (9.669) |
+| Classic | Reduce | 32 / 36 | 20.891 (0.147) | 30.325 (0.115) | 5.032 (196.052) | 16.008 (204.493) |
+| Hybridized | Preserve | 8 / 9 | 19.136 (0.210) | 28.908 (0.222) | 18.220 (40.759) | 25.347 (30.748) |
+| Hybridized | Preserve | 32 / 36 | 21.135 (0.108) | 30.520 (0.163) | 109.105 (177.911) | 230.617 (287.560) |
+| Hybridized | Reduce | 8 / 9 | 19.185 (0.179) | 28.803 (0.226) | 16.891 (4.609) | 38.325 (5.846) |
+| Hybridized | Reduce | 32 / 36 | 20.858 (0.115) | 30.023 (0.106) | 14.710 (81.888) | 77.646 (57.365) |
+
+The raw JSON retains every timing and complete equality witness; the summary
+reports means, sample SDs, extrema and paired added activation time. Source and
+binary hashes distinguish normal, unpruned and fault-injected builds. All secret
+fixtures and copied builds are deleted with their temporary directory.
+
+## Verification and prototype boundaries
+
+The paper keeps compiler pseudocode and concise verification/prototype boundaries
+in its appendices. The following sections retain the detailed artifact assumptions
+and operational limits alongside the experiment instructions.
+
+### Formal verification coverage and limits
+
+The recorded Lean 4.27.0 verification checks proofs and examples using only
+propositional extensionality, classical choice, and quotient soundness. It uses
+no project-specific axioms, admitted proofs, or native-evaluation proof shortcuts.
+The [Lean documentation](formal/lean/README.md) gives the complete theorem/module
+mapping, trusted base, and reproduction commands.
+
+The source contract directly relates one raw requirement branch to one grant
+branch; it does not invoke normalization, minimization or compiled right sets.
+The source model types values by dimension, with bottom, maximum, and a partial
+order. Structural induction connects independent branch semantics to DNF.
+Validation checks all same-dimension occurrence pairs before normalization:
+neither a maximum nor another valid disjunct can rescue an invalid branch.
+The greatest-value fold then matches occurrence-level meaning, with absence
+remaining bottom.
+
+For static authorization, finite descent supplies a retained minimal requirement
+below every removed ciphertext requirement. Downward closure preserves both
+authorization directions, and injective encoding preserves intersection. The
+proofs also cover dimension-local expansion, complete-policy preservation,
+broadcast identities, and validated maximum completion for the ideal shared-domain
+comparator. Expression-level strictness needs a witness not regenerated by another
+branch. The validator result concerns unchanged-policy pass/reject gates only.
+Compiler right sets are predicates: Rust enumeration, encoding, and complexity
+are not verified implementation properties. The separate checker has a proved
+finite enumeration and a proved canonical byte/right binding gate.
+
+`Rewriting.lean` additionally characterizes key-grant equality by mutual upper
+coverage of branch generators and ciphertext satisfaction by mutual lower
+coverage. Finite ascent/descent proves maximal-key/minimal-ciphertext pruning;
+source adequacy connects the criterion to valid source policies. These are
+role-specific authorization-preserving transformations, not a claim that ordinary
+Boolean simplification is valid on both paths. Validation precedes pruning.
+
+The executable migration checker assumes complete finite dimension, user, and
+object lists, a correct Boolean order test, and decidable plaintext equality.
+It checks valid ciphertext policies, valid issued-key policies, every target
+decision including unissued users, and unchanged plaintexts, without enumerating
+the right universe. Acceptance is equivalent to the reviewed `PlanOK` predicate.
+Target inclusion in old authority remains a caller-supplied context premise.
+Static adequacy supplies compiled target equality; induction covers arbitrary
+reachable traces. Preparation may introduce any candidate, replacement clears
+verification, and only verified plans activate. Successful traces establish
+activation in both modes, not progress after external failure. There is no fixed
+corpus-size or trace-length bound.
+
+The abstract checker compares plaintext values, not hashes. Its authorization
+portion is integrated through the optional gate above; Rust still checks actual
+payload equality. Parsing, JSON/tree resolution, external evidence and bindings,
+publication, and cryptography remain outside the proof. There is no verified
+refinement from the full Rust/Python prototype to the model.
+
+### Persistent identifiers and formats
 
 LP-Covercrypt uses access-structure format V2. A persistent monotone
 allocation watermark prevents deleted attribute IDs, including dimension maxima,
@@ -357,6 +893,9 @@ from being reassigned along one non-rollback history. It survives structure and
 master-key serialization. Failed registration does not consume an ID, and
 exhaustion fails closed. Restoring an older snapshot or independently editing
 concurrent copies still requires external coordination or a new master-key domain.
+Loading rejects duplicate identifiers and live identifiers at or above the
+watermark. V1/V2 are access-structure formats, not migration modes, and a format
+tag alone cannot identify which compiler issued a key.
 
 V2 uses wire tag 2 and rejects legacy V1 and development snapshots without
 allocation history, including their AccessStructure, MSK, and MPK objects.
@@ -376,6 +915,34 @@ cargo test --offline --locked
 
 The canonical `unit-validation.log` and `unit-validation-metadata.json` record
 the results and tested source revision, alongside every other paper experiment.
+
+### Refresh and recoverability
+
+`keep_old_secrets` is inherited from Covercrypt, not introduced by LP. In the
+tested deletions, `true` drops components absent from the updated MSK; it does
+not remove all historical versions of retained rights. With `false`, missing
+rights may produce `KeyError` after consuming USK state without rollback.
+The replacement tests observe this expected failure in 16 of 32 cases.
+Preventing retired-ID reuse guarantees neither refresh success nor preservation
+of the input key after an error.
+
+Refresh adds no new identifiers. Newly available hierarchical or maximum grants
+require key regeneration. A failure-atomic wrapper would need protected working
+copies of both MSK and USK and commit them together only on success; that is an
+additional requirement, not a property established by the current refresh API.
+Recovery does not narrow authority held in recipients' copies, and reserializing
+a key cannot replace reissuance in a fresh domain. These lifecycle limitations do
+not change the fixed-snapshot authorization theorem.
+
+### Observable metadata
+
+In the Hybridized collaboration profile, `*` and `SEC::PUBLIC` each compile to
+one ciphertext right under the same MPK, but their 1 KiB payload ciphertexts
+occupy 1,169 and 1,937 bytes. Broadcast remains Classic, so the public mode flag
+and ciphertext length disclose more than the number of rights. Equal-cardinality
+policies alone therefore do not establish cross-mode policy hiding. This is a
+serialization observation in the retained Boolean workload, not a separate
+performance experiment or a new security theorem.
 
 ## Executable fresh-domain migration
 
@@ -411,7 +978,7 @@ Public reports, logs, source archives, and manifests remain flat in
 `benchmark-results/`; temporary test keys/ciphertexts are removed. The runner
 also checks three staging interruption points, safe restart, local cutover and
 rollback, invalid target relations, domain-label/key/ciphertext tampering, and
-absence of fallback after LP denial. The current run's preflight includes 56 core
+absence of fallback after LP denial. This retained migration run's preflight includes 56 core
 tests, 6 driver tests, and 30 controller/read-check tests. Controller tests inject failures just
 before/after pointer replacement and race two cooperating local publishers.
 
@@ -584,6 +1151,10 @@ package is a JSON file beside its delivered key, with these fields:
 
 Labels/hashes are trusted operator metadata, not signatures or proof of
 delivery. A forged label cannot replace the cross-domain cryptographic check.
+The MPK's SHA3-256 digest identifies public-key material, not compiler provenance.
+Trusted issuance records must bind the compiler build, access structure,
+identifier meanings, MSK/MPK domain, and key/object hashes. Relabelling an old
+key cannot change its granted rights.
 The LP bundle uses the controller's `public-manifest.json` and `ct-ID.bin`
 names; legacy checks use the synthetic fixture's manifest and `legacy-ct-ID.bin`
 names. Other storage layouts need an adapter.
@@ -611,6 +1182,9 @@ pointers block publication. An interrupted stage remains private without a
 valid completion seal; inspect it and retry in a **new** directory.
 Failed publication may leave an unreferenced public bundle or recovery intent.
 Use status to determine whether the pointer changed, particularly after a crash.
+The recovery record is written before atomic descriptor replacement; its presence
+alone does not prove that activation committed. Frozen inputs and trusted local
+storage remain prerequisites, not a distributed transaction guarantee.
 
 Rollback is only appropriate during a quiescent offline acceptance window
 while the old snapshot is an acceptable data state. **Do not roll back after

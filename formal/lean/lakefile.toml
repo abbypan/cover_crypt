@@ -1,7 +1,23 @@
 name = "lp_covercrypt_proofs"
 version = "0.1.0"
-defaultTargets = ["LPCovercrypt"]
+defaultTargets = ["LPCovercrypt", "lp_policy_check", "lp_policy_probe", "lp_output_check", "lp_wire_probe"]
 moreLeanArgs = ["-DwarningAsError=true"]
 
 [[lean_lib]]
 name = "LPCovercrypt"
+
+[[lean_exe]]
+name = "lp_policy_check"
+root = "Checker"
+
+[[lean_exe]]
+name = "lp_policy_probe"
+root = "PolicyProbe"
+
+[[lean_exe]]
+name = "lp_output_check"
+root = "OutputChecker"
+
+[[lean_exe]]
+name = "lp_wire_probe"
+root = "WireProbe"

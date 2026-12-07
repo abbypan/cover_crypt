@@ -1,0 +1,39 @@
+--- a/src/abe_policy/access_structure.rs
++++ b/src/abe_policy/access_structure.rs
+@@ -35,7 +35,35 @@
+ 
+     /// Generate the set of USK rights described by the given access policy.
+     pub fn ap_to_usk_rights(&self, ap: &AccessPolicy) -> Result<HashSet<Right>, Error> {
+-        self.generate_complementary_rights(ap)
++        // TEST ONLY: applied to an isolated build, never the workspace library.
++        fn mutate(p: &AccessPolicy, fault: &str) -> AccessPolicy {
++            match p {
++                AccessPolicy::Disjunction(a, b) => {
++                    let a = mutate(a, fault);
++                    let b = mutate(b, fault);
++                    if fault == "broadcast-fold" &&
++                        (a == AccessPolicy::Broadcast || b == AccessPolicy::Broadcast) {
++                        return AccessPolicy::Broadcast;
++                    }
++                    if fault == "absorption" {
++                        if let AccessPolicy::Conjunction(x, y) = &b {
++                            if **x == a || **y == a { return a; }
++                        }
++                        if let AccessPolicy::Conjunction(x, y) = &a {
++                            if **x == b || **y == b { return b; }
++                        }
++                    }
++                    if fault == "pooling" {
++                        AccessPolicy::Conjunction(Box::new(a), Box::new(b))
++                    } else { AccessPolicy::Disjunction(Box::new(a), Box::new(b)) }
++                }
++                AccessPolicy::Conjunction(a, b) => AccessPolicy::Conjunction(
++                    Box::new(mutate(a, fault)), Box::new(mutate(b, fault))),
++                _ => p.clone(),
++            }
++        }
++        let fault = std::env::var("LP_REWRITE_TEST_MUTANT").unwrap_or_default();
++        self.generate_complementary_rights(&mutate(ap, &fault))
+     }
+ 
+     /// Generate the set of ciphertext rights described by the given access policy.

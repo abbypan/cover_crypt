@@ -1,0 +1,1027 @@
+Build completed successfully (23 jobs).
+Build/preflight: cargo test --offline --locked --manifest-path /tmp/lp-rewrite-validation-msp9iiik/lp/Cargo.toml
+
+running 56 tests
+test abe_policy::access_structure::serialization::test_invalid_allocation_watermark_is_rejected ... ok
+test abe_policy::access_policy::tests::test_access_policy_parsing ... ok
+test abe_policy::access_structure::serialization::test_access_structure_serialization ... ok
+test abe_policy::access_structure::serialization::test_identifier_exhaustion_is_atomic ... ok
+test abe_policy::access_structure::serialization::test_failed_registration_does_not_consume_identifiers ... ok
+test abe_policy::access_structure::serialization::test_legacy_access_structure_version_is_rejected ... ok
+test abe_policy::access_structure::serialization::test_retired_ids_survive_serialization ... ok
+test abe_policy::access_structure::tests::test_combine ... ok
+test abe_policy::access_structure::tests::test_ciphertext_subsumption_removes_redundant_clauses ... ok
+test abe_policy::access_structure::tests::test_hierarchical_conjunction_reduces_to_stronger_attribute ... ok
+test abe_policy::access_structure::tests::test_invalid_anarchic_conjunction_is_rejected ... ok
+test abe_policy::access_structure::tests::test_generate_complementary_rights ... ok
+test abe_policy::access_structure::tests::test_maximum_attribute_is_structural_and_protected ... ok
+test abe_policy::access_structure::tests::test_lp_missing_dimension_and_explicit_maximum ... ok
+test abe_policy::access_structure::tests::test_reserved_tokens_are_rejected_in_ordinary_names ... ok
+test abe_policy::access_structure::tests::test_maximum_has_explicit_key_and_ciphertext_polarity ... ok
+test abe_policy::access_structure::tests::test_mixed_broadcast_is_compiled_per_policy_path ... ok
+test abe_policy::access_structure::tests::test_validation_regression_delimiters_rejected_on_load ... ok
+test abe_policy::dimension::serialization::test_attribute_serialization ... ok
+test abe_policy::rights::tests::test_rights ... ok
+test abe_policy::access_structure::tests::test_validation_regression_names_share_one_rule ... ok
+test abe_policy::dimension::serialization::test_dimension_serialization ... ok
+test abe_policy::tests::test_edit_hierarchic_attributes ... ok
+test abe_policy::tests::test_edit_anarchic_attributes ... ok
+test abe_policy::access_structure::tests::test_validation_regression_valid_names_round_trip ... ok
+test data_struct::dictionary::tests::test_dict_serialization ... ok
+test data_struct::dictionary::tests::test_dict ... ok
+test data_struct::revision_map::tests::test_revision_map ... ok
+test data_struct::revision_vec::tests::test_revision_vec ... ok
+test abe_policy::access_structure::tests::test_validation_regression_anarchic_conflicts_ignore_term_order ... ok
+test core::tests::test_integrity_check ... ok
+test abe_policy::access_structure::tests::test_missing_dimension_scaling_matches_cartesian_product ... ok
+test core::kem::mlkem::tests::test_mlkem512 ... ok
+test core::kem::mlkem::tests::test_mlkem768 ... ok
+test core::nike::r25519::tests::test_r25519 ... ok
+test abe_policy::access_structure::tests::test_exhaustive_small_model_semantics_144_policies ... ok
+test test_utils::tests::test_broadcast ... ok
+test core::tests::test_encapsulation ... ok
+test test_utils::tests::test_single_attribute_in_access_policy ... ok
+test core::tests::test_covercrypt_pke ... ok
+test test_utils::tests::encrypt_decrypt_sym_key ... ok
+test core::tests::test_update ... ok
+test core::serialization::tests::test_serializations ... ok
+test test_utils::tests::test_delete_attribute ... ok
+test test_utils::tests::test_least_privilege_requires_explicit_dimension_maximum ... ok
+test test_utils::tests::test_add_attribute ... ok
+test test_utils::tests::test_rename_attribute ... ok
+test core::tests::test_rekey ... ok
+test core::tests::test_covercrypt_kem ... ok
+test encrypted_header::serialization::test_ser ... ok
+test test_utils::tests::test_deactivate_attribute ... ok
+test test_utils::tests::test_rotate_then_encrypt ... ok
+test test_utils::tests::test_maximum_key_requires_regeneration_after_structure_extension ... ok
+test core::tests::test_reencrypt_with_msk ... ok
+test test_utils::tests::test_retired_dimension_ids_cannot_authorize_replacement ... ok
+test test_utils::tests::test_retired_attribute_id_cannot_authorize_replacement ... ok
+
+test result: ok. 56 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.79s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Compiling proc-macro2 v1.0.107
+   Compiling libc v0.2.189
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.24
+   Compiling cfg-if v1.0.4
+   Compiling version_check v0.9.5
+   Compiling typenum v1.20.1
+   Compiling zerocopy v0.8.56
+   Compiling cpufeatures v0.2.17
+   Compiling serde_core v1.0.229
+   Compiling subtle v2.6.1
+   Compiling semver v1.0.28
+   Compiling serde v1.0.229
+   Compiling zmij v1.0.23
+   Compiling equivalent v1.0.2
+   Compiling hashbrown v0.17.1
+   Compiling crunchy v0.2.4
+   Compiling opaque-debug v0.3.1
+   Compiling serde_json v1.0.151
+   Compiling memchr v2.8.3
+   Compiling tiny-keccak v2.0.2
+   Compiling signature v2.2.0
+   Compiling autocfg v1.5.1
+   Compiling itoa v1.0.18
+   Compiling ciborium-io v0.2.2
+   Compiling either v1.17.0
+   Compiling keccak v0.1.6
+   Compiling anstyle v1.0.14
+   Compiling regex-syntax v0.8.11
+   Compiling clap_lex v1.1.0
+   Compiling ed25519 v2.2.3
+   Compiling same-file v1.0.6
+   Compiling cast v0.3.0
+   Compiling leb128 v0.2.7
+   Compiling rustc_version v0.4.1
+   Compiling once_cell v1.21.4
+   Compiling clap_builder v4.6.6
+   Compiling walkdir v2.5.0
+   Compiling itertools v0.10.5
+   Compiling oorandom v11.1.5
+   Compiling anes v0.1.6
+   Compiling base64 v0.21.7
+   Compiling generic-array v0.14.9
+   Compiling num-traits v0.2.19
+   Compiling curve25519-dalek v4.1.3
+   Compiling indexmap v2.14.0
+   Compiling syn v2.0.119
+   Compiling syn v3.0.3
+   Compiling hybrid-array v0.2.3
+   Compiling getrandom v0.2.17
+   Compiling is-terminal v0.4.17
+   Compiling regex-automata v0.4.18
+   Compiling rand_core v0.6.4
+   Compiling criterion-plot v0.5.0
+   Compiling crypto-common v0.1.6
+   Compiling block-buffer v0.10.4
+   Compiling inout v0.1.4
+   Compiling universal-hash v0.5.1
+   Compiling aead v0.5.2
+   Compiling digest v0.10.7
+   Compiling cipher v0.4.4
+   Compiling polyval v0.6.2
+   Compiling ctr v0.9.2
+   Compiling aes v0.8.4
+   Compiling ghash v0.5.1
+   Compiling sha2 v0.10.9
+   Compiling sha3 v0.10.9
+   Compiling clap v4.6.6
+   Compiling serde_derive v1.0.229
+   Compiling regex v1.13.1
+   Compiling zerocopy-derive v0.8.56
+   Compiling zeroize_derive v1.5.0
+   Compiling curve25519-dalek-derive v0.1.1
+   Compiling zeroize v1.9.0
+   Compiling kem v0.3.0-pre.0
+   Compiling aes-gcm v0.10.3
+   Compiling ml-kem v0.2.3
+   Compiling tinytemplate v1.2.1
+   Compiling ed25519-dalek v2.2.0
+   Compiling half v2.7.1
+   Compiling ppv-lite86 v0.2.21
+   Compiling ciborium-ll v0.2.2
+   Compiling rand_chacha v0.3.1
+   Compiling ciborium v0.2.2
+   Compiling cosmian_crypto_core v10.3.0
+   Compiling criterion v0.5.1
+   Compiling cosmian_cover_crypt v15.0.0 (/tmp/lp-rewrite-validation-msp9iiik/lp)
+warning: value assigned to `n` is never read
+   --> src/core/serialization/mod.rs:149:21
+    |
+149 |         let mut n = self.s.write(ser)?;
+    |                     ^^^^^^^^^^^^^^^^^^ this value is reassigned later and never used
+150 |
+151 |         n += ser.write_leb128_u64(self.tracers.len() as u64)?;
+    |         ----------------------------------------------------- `n` is overwritten here before the previous value is read
+    |
+    = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+warning: value assigned to `n` is never read
+   --> src/core/serialization/mod.rs:151:9
+    |
+151 |         n += ser.write_leb128_u64(self.tracers.len() as u64)?;
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ this value is reassigned later and never used
+...
+157 |         n = ser.write_leb128_u64(self.users.len() as u64)?;
+    |         -------------------------------------------------- `n` is overwritten here before the previous value is read
+
+warning: value assigned to `n` is never read
+   --> src/core/serialization/mod.rs:153:13
+    |
+153 |             n += ser.write(sk)?;
+    |             ^^^^^^^^^^^^^^^^^^^ this value is reassigned later and never used
+154 |             n += ser.write(pk)?;
+    |             ------------------- `n` is overwritten here before the previous value is read
+
+warning: value assigned to `n` is never read
+   --> src/core/serialization/mod.rs:154:13
+    |
+154 |             n += ser.write(pk)?;
+    |             ^^^^^^^^^^^^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+
+warning: struct `Encapsulation768` is never constructed
+   --> src/core/kem/mlkem.rs:153:5
+    |
+153 |     Encapsulation768,
+    |     ^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+    = note: this warning originates in the macro `make_mlkem` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: struct `MlKem768` is never constructed
+   --> src/core/kem/mlkem.rs:148:5
+    |
+148 |     MlKem768,
+    |     ^^^^^^^^
+    |
+    = note: this warning originates in the macro `make_mlkem` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> src/data_struct/revision_vec.rs:134:16
+    |
+134 |     pub fn bfs(&self) -> BfsQueue<T> {
+    |                ^^^^^     ^^^^^^^^^^^ the same lifetime is hidden here
+    |                |
+    |                the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+    = note: `#[warn(mismatched_lifetime_syntaxes)]` on by default
+help: use `'_` for type paths
+    |
+134 |     pub fn bfs(&self) -> BfsQueue<'_, T> {
+    |                                   +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+  --> src/api.rs:33:16
+   |
+33 |     pub fn rng(&self) -> MutexGuard<CsRng> {
+   |                ^^^^^     ^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+   |                |
+   |                the lifetime is elided here
+   |
+   = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+   |
+33 |     pub fn rng(&self) -> MutexGuard<'_, CsRng> {
+   |                                     +++
+
+warning: `cosmian_cover_crypt` (lib) generated 8 warnings (run `cargo fix --lib -p cosmian_cover_crypt` to apply 2 suggestions)
+warning: `cosmian_cover_crypt` (lib test) generated 6 warnings (6 duplicates)
+warning: unused dependency `serde_json`
+  --> Cargo.toml:56:1
+   |
+56 | serde_json = { version = "1.0", features = ["preserve_order"] }
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `cargo::unused_dependencies` is set to `warn` by default
+help: consider removing the dependency on `serde_json`
+help: to still use for development builds, move to `dev-dependencies`
+warning: `cosmian_cover_crypt` (manifest) generated 1 warning
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 11.64s
+     Running unittests src/lib.rs (/tmp/lp-rewrite-validation-msp9iiik/lp/target/debug/build/cosmian_cover_crypt/a68d7634f8aad34c/out/cosmian_cover_crypt-a68d7634f8aad34c)
+   Doc-tests cosmian_cover_crypt
+Build/preflight: cargo test --offline --locked --manifest-path /tmp/lp-rewrite-validation-msp9iiik/lp/Cargo.toml --example migrate_domain
+
+running 6 tests
+test tests::preserve_relation_requires_exact_observed_authority ... ok
+test tests::relation_check_rejects_incomplete_evidence ... ok
+test tests::paths_and_policy_budgets ... ok
+test tests::reduce_relation_forbids_new_access ... ok
+test tests::sha3_known_vector ... ok
+test tests::bounded_synthetic_payloads ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+warning: value assigned to `n` is never read
+   --> src/core/serialization/mod.rs:149:21
+    |
+149 |         let mut n = self.s.write(ser)?;
+    |                     ^^^^^^^^^^^^^^^^^^ this value is reassigned later and never used
+150 |
+151 |         n += ser.write_leb128_u64(self.tracers.len() as u64)?;
+    |         ----------------------------------------------------- `n` is overwritten here before the previous value is read
+    |
+    = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+warning: value assigned to `n` is never read
+   --> src/core/serialization/mod.rs:151:9
+    |
+151 |         n += ser.write_leb128_u64(self.tracers.len() as u64)?;
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ this value is reassigned later and never used
+...
+157 |         n = ser.write_leb128_u64(self.users.len() as u64)?;
+    |         -------------------------------------------------- `n` is overwritten here before the previous value is read
+
+warning: value assigned to `n` is never read
+   --> src/core/serialization/mod.rs:153:13
+    |
+153 |             n += ser.write(sk)?;
+    |             ^^^^^^^^^^^^^^^^^^^ this value is reassigned later and never used
+154 |             n += ser.write(pk)?;
+    |             ------------------- `n` is overwritten here before the previous value is read
+
+warning: value assigned to `n` is never read
+   --> src/core/serialization/mod.rs:154:13
+    |
+154 |             n += ser.write(pk)?;
+    |             ^^^^^^^^^^^^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+
+warning: struct `Encapsulation768` is never constructed
+   --> src/core/kem/mlkem.rs:153:5
+    |
+153 |     Encapsulation768,
+    |     ^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+    = note: this warning originates in the macro `make_mlkem` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: struct `MlKem768` is never constructed
+   --> src/core/kem/mlkem.rs:148:5
+    |
+148 |     MlKem768,
+    |     ^^^^^^^^
+    |
+    = note: this warning originates in the macro `make_mlkem` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> src/data_struct/revision_vec.rs:134:16
+    |
+134 |     pub fn bfs(&self) -> BfsQueue<T> {
+    |                ^^^^^     ^^^^^^^^^^^ the same lifetime is hidden here
+    |                |
+    |                the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+    = note: `#[warn(mismatched_lifetime_syntaxes)]` on by default
+help: use `'_` for type paths
+    |
+134 |     pub fn bfs(&self) -> BfsQueue<'_, T> {
+    |                                   +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+  --> src/api.rs:33:16
+   |
+33 |     pub fn rng(&self) -> MutexGuard<CsRng> {
+   |                ^^^^^     ^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+   |                |
+   |                the lifetime is elided here
+   |
+   = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+   |
+33 |     pub fn rng(&self) -> MutexGuard<'_, CsRng> {
+   |                                     +++
+
+warning: `cosmian_cover_crypt` (lib) generated 8 warnings (run `cargo fix --lib -p cosmian_cover_crypt` to apply 2 suggestions)
+   Compiling cosmian_cover_crypt v15.0.0 (/tmp/lp-rewrite-validation-msp9iiik/lp)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.45s
+     Running unittests examples/migrate_domain.rs (/tmp/lp-rewrite-validation-msp9iiik/lp/target/debug/build/cosmian_cover_crypt/dac0d709318c41f6/out/migrate_domain-dac0d709318c41f6)
+Build/preflight: /usr/bin/python3 -B -m unittest discover -s benches -p test_migration_control.py
+..............................
+----------------------------------------------------------------------
+Ran 30 tests in 0.033s
+
+OK
+Build/preflight: cargo build --offline --locked --release --manifest-path /tmp/lp-rewrite-validation-msp9iiik/stock/Cargo.toml --example migrate_domain
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.24
+   Compiling cfg-if v1.0.4
+   Compiling libc v0.2.189
+   Compiling version_check v0.9.5
+   Compiling typenum v1.20.1
+   Compiling zerocopy v0.8.56
+   Compiling cpufeatures v0.2.17
+   Compiling subtle v2.6.1
+   Compiling serde_core v1.0.229
+   Compiling semver v1.0.28
+   Compiling zmij v1.0.23
+   Compiling serde v1.0.229
+   Compiling equivalent v1.0.2
+   Compiling hashbrown v0.17.1
+   Compiling opaque-debug v0.3.1
+   Compiling crunchy v0.2.4
+   Compiling serde_json v1.0.151
+   Compiling autocfg v1.5.1
+   Compiling memchr v2.8.3
+   Compiling signature v2.2.0
+   Compiling itoa v1.0.18
+   Compiling tiny-keccak v2.0.2
+   Compiling keccak v0.1.6
+   Compiling clap_lex v1.1.0
+   Compiling ciborium-io v0.2.2
+   Compiling regex-syntax v0.8.11
+   Compiling either v1.17.0
+   Compiling anstyle v1.0.14
+   Compiling ed25519 v2.2.3
+   Compiling leb128 v0.2.7
+   Compiling same-file v1.0.6
+   Compiling cast v0.3.0
+   Compiling anes v0.1.6
+   Compiling rustc_version v0.4.1
+   Compiling walkdir v2.5.0
+   Compiling itertools v0.10.5
+   Compiling clap_builder v4.6.6
+   Compiling generic-array v0.14.9
+   Compiling once_cell v1.21.4
+   Compiling oorandom v11.1.5
+   Compiling base64 v0.21.7
+   Compiling num-traits v0.2.19
+   Compiling curve25519-dalek v4.1.3
+   Compiling indexmap v2.14.0
+   Compiling syn v2.0.119
+   Compiling syn v3.0.3
+   Compiling hybrid-array v0.2.3
+   Compiling getrandom v0.2.17
+   Compiling is-terminal v0.4.17
+   Compiling rand_core v0.6.4
+   Compiling regex-automata v0.4.18
+   Compiling crypto-common v0.1.6
+   Compiling block-buffer v0.10.4
+   Compiling inout v0.1.4
+   Compiling criterion-plot v0.5.0
+   Compiling digest v0.10.7
+   Compiling universal-hash v0.5.1
+   Compiling aead v0.5.2
+   Compiling cipher v0.4.4
+   Compiling polyval v0.6.2
+   Compiling sha2 v0.10.9
+   Compiling sha3 v0.10.9
+   Compiling ctr v0.9.2
+   Compiling aes v0.8.4
+   Compiling ghash v0.5.1
+   Compiling clap v4.6.6
+   Compiling serde_derive v1.0.229
+   Compiling regex v1.13.1
+   Compiling zerocopy-derive v0.8.56
+   Compiling zeroize_derive v1.5.0
+   Compiling curve25519-dalek-derive v0.1.1
+   Compiling zeroize v1.9.0
+   Compiling kem v0.3.0-pre.0
+   Compiling aes-gcm v0.10.3
+   Compiling ml-kem v0.2.3
+   Compiling tinytemplate v1.2.1
+   Compiling ed25519-dalek v2.2.0
+   Compiling half v2.7.1
+   Compiling ppv-lite86 v0.2.21
+   Compiling ciborium-ll v0.2.2
+   Compiling rand_chacha v0.3.1
+   Compiling ciborium v0.2.2
+   Compiling cosmian_crypto_core v10.3.0
+   Compiling criterion v0.5.1
+   Compiling cosmian_cover_crypt v15.0.0 (/tmp/lp-rewrite-validation-msp9iiik/stock)
+warning: value assigned to `n` is never read
+   --> src/core/serialization/mod.rs:149:21
+    |
+149 |         let mut n = self.s.write(ser)?;
+    |                     ^^^^^^^^^^^^^^^^^^ this value is reassigned later and never used
+150 |
+151 |         n += ser.write_leb128_u64(self.tracers.len() as u64)?;
+    |         ----------------------------------------------------- `n` is overwritten here before the previous value is read
+    |
+    = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+warning: value assigned to `n` is never read
+   --> src/core/serialization/mod.rs:151:9
+    |
+151 |         n += ser.write_leb128_u64(self.tracers.len() as u64)?;
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ this value is reassigned later and never used
+...
+157 |         n = ser.write_leb128_u64(self.users.len() as u64)?;
+    |         -------------------------------------------------- `n` is overwritten here before the previous value is read
+
+warning: value assigned to `n` is never read
+   --> src/core/serialization/mod.rs:153:13
+    |
+153 |             n += ser.write(sk)?;
+    |             ^^^^^^^^^^^^^^^^^^^ this value is reassigned later and never used
+154 |             n += ser.write(pk)?;
+    |             ------------------- `n` is overwritten here before the previous value is read
+
+warning: value assigned to `n` is never read
+   --> src/core/serialization/mod.rs:154:13
+    |
+154 |             n += ser.write(pk)?;
+    |             ^^^^^^^^^^^^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+
+warning: struct `Encapsulation768` is never constructed
+   --> src/core/kem/mlkem.rs:153:5
+    |
+153 |     Encapsulation768,
+    |     ^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+    = note: this warning originates in the macro `make_mlkem` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: struct `MlKem768` is never constructed
+   --> src/core/kem/mlkem.rs:148:5
+    |
+148 |     MlKem768,
+    |     ^^^^^^^^
+    |
+    = note: this warning originates in the macro `make_mlkem` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> src/data_struct/revision_vec.rs:134:16
+    |
+134 |     pub fn bfs(&self) -> BfsQueue<T> {
+    |                ^^^^^     ^^^^^^^^^^^ the same lifetime is hidden here
+    |                |
+    |                the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+    = note: `#[warn(mismatched_lifetime_syntaxes)]` on by default
+help: use `'_` for type paths
+    |
+134 |     pub fn bfs(&self) -> BfsQueue<'_, T> {
+    |                                   +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+  --> src/api.rs:33:16
+   |
+33 |     pub fn rng(&self) -> MutexGuard<CsRng> {
+   |                ^^^^^     ^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+   |                |
+   |                the lifetime is elided here
+   |
+   = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+   |
+33 |     pub fn rng(&self) -> MutexGuard<'_, CsRng> {
+   |                                     +++
+
+warning: `cosmian_cover_crypt` (lib) generated 8 warnings (run `cargo fix --lib -p cosmian_cover_crypt` to apply 2 suggestions)
+    Finished `release` profile [optimized] target(s) in 13.26s
+Build/preflight: cargo build --offline --locked --release --manifest-path /tmp/lp-rewrite-validation-msp9iiik/lp/Cargo.toml --example migrate_domain
+   Compiling proc-macro2 v1.0.107
+   Compiling cfg-if v1.0.4
+   Compiling unicode-ident v1.0.24
+   Compiling libc v0.2.189
+   Compiling quote v1.0.47
+   Compiling version_check v0.9.5
+   Compiling typenum v1.20.1
+   Compiling zerocopy v0.8.56
+   Compiling cpufeatures v0.2.17
+   Compiling subtle v2.6.1
+   Compiling serde_core v1.0.229
+   Compiling semver v1.0.28
+   Compiling serde v1.0.229
+   Compiling zmij v1.0.23
+   Compiling crunchy v0.2.4
+   Compiling serde_json v1.0.151
+   Compiling opaque-debug v0.3.1
+   Compiling equivalent v1.0.2
+   Compiling hashbrown v0.17.1
+   Compiling signature v2.2.0
+   Compiling itoa v1.0.18
+   Compiling autocfg v1.5.1
+   Compiling tiny-keccak v2.0.2
+   Compiling memchr v2.8.3
+   Compiling either v1.17.0
+   Compiling anstyle v1.0.14
+   Compiling keccak v0.1.6
+   Compiling clap_lex v1.1.0
+   Compiling ciborium-io v0.2.2
+   Compiling ed25519 v2.2.3
+   Compiling regex-syntax v0.8.11
+   Compiling leb128 v0.2.7
+   Compiling cast v0.3.0
+   Compiling same-file v1.0.6
+   Compiling once_cell v1.21.4
+   Compiling rustc_version v0.4.1
+   Compiling clap_builder v4.6.6
+   Compiling itertools v0.10.5
+   Compiling generic-array v0.14.9
+   Compiling walkdir v2.5.0
+   Compiling oorandom v11.1.5
+   Compiling anes v0.1.6
+   Compiling base64 v0.21.7
+   Compiling num-traits v0.2.19
+   Compiling curve25519-dalek v4.1.3
+   Compiling indexmap v2.14.0
+   Compiling syn v2.0.119
+   Compiling syn v3.0.3
+   Compiling hybrid-array v0.2.3
+   Compiling getrandom v0.2.17
+   Compiling is-terminal v0.4.17
+   Compiling rand_core v0.6.4
+   Compiling regex-automata v0.4.18
+   Compiling criterion-plot v0.5.0
+   Compiling crypto-common v0.1.6
+   Compiling block-buffer v0.10.4
+   Compiling inout v0.1.4
+   Compiling universal-hash v0.5.1
+   Compiling aead v0.5.2
+   Compiling cipher v0.4.4
+   Compiling digest v0.10.7
+   Compiling polyval v0.6.2
+   Compiling sha2 v0.10.9
+   Compiling sha3 v0.10.9
+   Compiling ghash v0.5.1
+   Compiling aes v0.8.4
+   Compiling ctr v0.9.2
+   Compiling clap v4.6.6
+   Compiling serde_derive v1.0.229
+   Compiling regex v1.13.1
+   Compiling zerocopy-derive v0.8.56
+   Compiling zeroize_derive v1.5.0
+   Compiling curve25519-dalek-derive v0.1.1
+   Compiling zeroize v1.9.0
+   Compiling aes-gcm v0.10.3
+   Compiling kem v0.3.0-pre.0
+   Compiling ml-kem v0.2.3
+   Compiling tinytemplate v1.2.1
+   Compiling ed25519-dalek v2.2.0
+   Compiling ppv-lite86 v0.2.21
+   Compiling half v2.7.1
+   Compiling ciborium-ll v0.2.2
+   Compiling rand_chacha v0.3.1
+   Compiling ciborium v0.2.2
+   Compiling cosmian_crypto_core v10.3.0
+   Compiling criterion v0.5.1
+   Compiling cosmian_cover_crypt v15.0.0 (/tmp/lp-rewrite-validation-msp9iiik/lp)
+warning: value assigned to `n` is never read
+   --> src/core/serialization/mod.rs:149:21
+    |
+149 |         let mut n = self.s.write(ser)?;
+    |                     ^^^^^^^^^^^^^^^^^^ this value is reassigned later and never used
+150 |
+151 |         n += ser.write_leb128_u64(self.tracers.len() as u64)?;
+    |         ----------------------------------------------------- `n` is overwritten here before the previous value is read
+    |
+    = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+warning: value assigned to `n` is never read
+   --> src/core/serialization/mod.rs:151:9
+    |
+151 |         n += ser.write_leb128_u64(self.tracers.len() as u64)?;
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ this value is reassigned later and never used
+...
+157 |         n = ser.write_leb128_u64(self.users.len() as u64)?;
+    |         -------------------------------------------------- `n` is overwritten here before the previous value is read
+
+warning: value assigned to `n` is never read
+   --> src/core/serialization/mod.rs:153:13
+    |
+153 |             n += ser.write(sk)?;
+    |             ^^^^^^^^^^^^^^^^^^^ this value is reassigned later and never used
+154 |             n += ser.write(pk)?;
+    |             ------------------- `n` is overwritten here before the previous value is read
+
+warning: value assigned to `n` is never read
+   --> src/core/serialization/mod.rs:154:13
+    |
+154 |             n += ser.write(pk)?;
+    |             ^^^^^^^^^^^^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+
+warning: struct `Encapsulation768` is never constructed
+   --> src/core/kem/mlkem.rs:153:5
+    |
+153 |     Encapsulation768,
+    |     ^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+    = note: this warning originates in the macro `make_mlkem` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: struct `MlKem768` is never constructed
+   --> src/core/kem/mlkem.rs:148:5
+    |
+148 |     MlKem768,
+    |     ^^^^^^^^
+    |
+    = note: this warning originates in the macro `make_mlkem` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> src/data_struct/revision_vec.rs:134:16
+    |
+134 |     pub fn bfs(&self) -> BfsQueue<T> {
+    |                ^^^^^     ^^^^^^^^^^^ the same lifetime is hidden here
+    |                |
+    |                the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+    = note: `#[warn(mismatched_lifetime_syntaxes)]` on by default
+help: use `'_` for type paths
+    |
+134 |     pub fn bfs(&self) -> BfsQueue<'_, T> {
+    |                                   +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+  --> src/api.rs:33:16
+   |
+33 |     pub fn rng(&self) -> MutexGuard<CsRng> {
+   |                ^^^^^     ^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+   |                |
+   |                the lifetime is elided here
+   |
+   = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+   |
+33 |     pub fn rng(&self) -> MutexGuard<'_, CsRng> {
+   |                                     +++
+
+warning: `cosmian_cover_crypt` (lib) generated 8 warnings (run `cargo fix --lib -p cosmian_cover_crypt` to apply 2 suggestions)
+    Finished `release` profile [optimized] target(s) in 13.23s
+warning: value assigned to `n` is never read
+   --> src/core/serialization/mod.rs:149:21
+    |
+149 |         let mut n = self.s.write(ser)?;
+    |                     ^^^^^^^^^^^^^^^^^^ this value is reassigned later and never used
+150 |
+151 |         n += ser.write_leb128_u64(self.tracers.len() as u64)?;
+    |         ----------------------------------------------------- `n` is overwritten here before the previous value is read
+    |
+    = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+warning: value assigned to `n` is never read
+   --> src/core/serialization/mod.rs:151:9
+    |
+151 |         n += ser.write_leb128_u64(self.tracers.len() as u64)?;
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ this value is reassigned later and never used
+...
+157 |         n = ser.write_leb128_u64(self.users.len() as u64)?;
+    |         -------------------------------------------------- `n` is overwritten here before the previous value is read
+
+warning: value assigned to `n` is never read
+   --> src/core/serialization/mod.rs:153:13
+    |
+153 |             n += ser.write(sk)?;
+    |             ^^^^^^^^^^^^^^^^^^^ this value is reassigned later and never used
+154 |             n += ser.write(pk)?;
+    |             ------------------- `n` is overwritten here before the previous value is read
+
+warning: value assigned to `n` is never read
+   --> src/core/serialization/mod.rs:154:13
+    |
+154 |             n += ser.write(pk)?;
+    |             ^^^^^^^^^^^^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+
+warning: struct `Encapsulation768` is never constructed
+   --> src/core/kem/mlkem.rs:153:5
+    |
+153 |     Encapsulation768,
+    |     ^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+    = note: this warning originates in the macro `make_mlkem` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: struct `MlKem768` is never constructed
+   --> src/core/kem/mlkem.rs:148:5
+    |
+148 |     MlKem768,
+    |     ^^^^^^^^
+    |
+    = note: this warning originates in the macro `make_mlkem` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> src/data_struct/revision_vec.rs:134:16
+    |
+134 |     pub fn bfs(&self) -> BfsQueue<T> {
+    |                ^^^^^     ^^^^^^^^^^^ the same lifetime is hidden here
+    |                |
+    |                the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+    = note: `#[warn(mismatched_lifetime_syntaxes)]` on by default
+help: use `'_` for type paths
+    |
+134 |     pub fn bfs(&self) -> BfsQueue<'_, T> {
+    |                                   +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+  --> src/api.rs:33:16
+   |
+33 |     pub fn rng(&self) -> MutexGuard<CsRng> {
+   |                ^^^^^     ^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+   |                |
+   |                the lifetime is elided here
+   |
+   = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+   |
+33 |     pub fn rng(&self) -> MutexGuard<'_, CsRng> {
+   |                                     +++
+
+warning: `cosmian_cover_crypt` (lib) generated 8 warnings (run `cargo fix --lib -p cosmian_cover_crypt` to apply 2 suggestions)
+   Compiling cosmian_cover_crypt v15.0.0 (/tmp/lp-rewrite-validation-msp9iiik/lp)
+    Finished `release` profile [optimized] target(s) in 0.45s
+patching file src/abe_policy/access_structure.rs
+   Compiling cosmian_cover_crypt v15.0.0 (/tmp/lp-rewrite-validation-msp9iiik/lp)
+warning: value assigned to `n` is never read
+   --> src/core/serialization/mod.rs:149:21
+    |
+149 |         let mut n = self.s.write(ser)?;
+    |                     ^^^^^^^^^^^^^^^^^^ this value is reassigned later and never used
+150 |
+151 |         n += ser.write_leb128_u64(self.tracers.len() as u64)?;
+    |         ----------------------------------------------------- `n` is overwritten here before the previous value is read
+    |
+    = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+warning: value assigned to `n` is never read
+   --> src/core/serialization/mod.rs:151:9
+    |
+151 |         n += ser.write_leb128_u64(self.tracers.len() as u64)?;
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ this value is reassigned later and never used
+...
+157 |         n = ser.write_leb128_u64(self.users.len() as u64)?;
+    |         -------------------------------------------------- `n` is overwritten here before the previous value is read
+
+warning: value assigned to `n` is never read
+   --> src/core/serialization/mod.rs:153:13
+    |
+153 |             n += ser.write(sk)?;
+    |             ^^^^^^^^^^^^^^^^^^^ this value is reassigned later and never used
+154 |             n += ser.write(pk)?;
+    |             ------------------- `n` is overwritten here before the previous value is read
+
+warning: value assigned to `n` is never read
+   --> src/core/serialization/mod.rs:154:13
+    |
+154 |             n += ser.write(pk)?;
+    |             ^^^^^^^^^^^^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+
+warning: struct `Encapsulation768` is never constructed
+   --> src/core/kem/mlkem.rs:153:5
+    |
+153 |     Encapsulation768,
+    |     ^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+    = note: this warning originates in the macro `make_mlkem` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: struct `MlKem768` is never constructed
+   --> src/core/kem/mlkem.rs:148:5
+    |
+148 |     MlKem768,
+    |     ^^^^^^^^
+    |
+    = note: this warning originates in the macro `make_mlkem` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> src/data_struct/revision_vec.rs:134:16
+    |
+134 |     pub fn bfs(&self) -> BfsQueue<T> {
+    |                ^^^^^     ^^^^^^^^^^^ the same lifetime is hidden here
+    |                |
+    |                the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+    = note: `#[warn(mismatched_lifetime_syntaxes)]` on by default
+help: use `'_` for type paths
+    |
+134 |     pub fn bfs(&self) -> BfsQueue<'_, T> {
+    |                                   +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+  --> src/api.rs:33:16
+   |
+33 |     pub fn rng(&self) -> MutexGuard<CsRng> {
+   |                ^^^^^     ^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+   |                |
+   |                the lifetime is elided here
+   |
+   = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+   |
+33 |     pub fn rng(&self) -> MutexGuard<'_, CsRng> {
+   |                                     +++
+
+warning: `cosmian_cover_crypt` (lib) generated 8 warnings (run `cargo fix --lib -p cosmian_cover_crypt` to apply 2 suggestions)
+    Finished `release` profile [optimized] target(s) in 5.21s
+$ /tmp/lp-rewrite-validation-msp9iiik/stock/target/release/examples/migrate_domain fixture /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/correct.json /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/source
+$ /tmp/lp-rewrite-validation-msp9iiik/normal-migration inspect /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/correct.json /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/source
+$ /tmp/lp-rewrite-validation-msp9iiik/normal-migration stage /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/correct.json /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/source /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/correct-stage 3df2a5f8d46b3271fc9d37ccb55dae71d273674a8a665d6bd4a54384864075b5
+$ /tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain inspect /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/correct.json /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/source
+migration refused: reviewed authorization disagrees with target compiler: probe/subject
+$ /tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain inspect /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/coupled.json /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/source
+$ /tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain stage /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/coupled.json /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/source /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/coupled-stage 991dd5ccc6b93c67c35e61312aae663450b1146764cd4e531f195fc3ae3ae86e
+$ /tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain verify-model /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/coupled.json /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/source /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/coupled-stage 991dd5ccc6b93c67c35e61312aae663450b1146764cd4e531f195fc3ae3ae86e
+$ /usr/bin/python3 -B /mnt/code/lp_cover_crypt/tools/migration_control.py activate --tool /tmp/lp-rewrite-validation-msp9iiik/normal-migration --plan /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/correct.json --source /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/source --stage /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/correct-stage --public /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/positive-control-compatibility-False/public --pointer /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/positive-control-compatibility-False/active.json --receipt /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/positive-control-compatibility-False/intent.json --approval 3df2a5f8d46b3271fc9d37ccb55dae71d273674a8a665d6bd4a54384864075b5 --expect-current ac3697010d1ebacea17f12b2c2cff4480ec38bab4d8d6445f2d4c5f1b4bcd687 --offline-writes-frozen --recipient-keys-delivered --migration-mode compatibility
+$ /usr/bin/python3 -B /mnt/code/lp_cover_crypt/tools/migration_control.py activate --tool /tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain --plan /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/correct.json --source /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/source --stage /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/correct-stage --public /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/accurate-matrix-compatibility-False/public --pointer /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/accurate-matrix-compatibility-False/active.json --receipt /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/accurate-matrix-compatibility-False/intent.json --approval 3df2a5f8d46b3271fc9d37ccb55dae71d273674a8a665d6bd4a54384864075b5 --expect-current ac3697010d1ebacea17f12b2c2cff4480ec38bab4d8d6445f2d4c5f1b4bcd687 --offline-writes-frozen --recipient-keys-delivered --migration-mode compatibility
+cutover refused or interrupted: Command '['/tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain', 'verify', '/tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/correct.json', '/tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/source', '/tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/correct-stage', '3df2a5f8d46b3271fc9d37ccb55dae71d273674a8a665d6bd4a54384864075b5']' returned non-zero exit status 2.; inspect pointer and recovery intent before retrying
+$ /usr/bin/python3 -B /mnt/code/lp_cover_crypt/tools/migration_control.py activate --tool /tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain --plan /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/coupled.json --source /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/source --stage /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/coupled-stage --public /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/correlated-matrix-compatibility-False/public --pointer /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/correlated-matrix-compatibility-False/active.json --receipt /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/correlated-matrix-compatibility-False/intent.json --approval 991dd5ccc6b93c67c35e61312aae663450b1146764cd4e531f195fc3ae3ae86e --expect-current ac3697010d1ebacea17f12b2c2cff4480ec38bab4d8d6445f2d4c5f1b4bcd687 --offline-writes-frozen --recipient-keys-delivered --migration-mode compatibility
+$ /usr/bin/python3 -B /mnt/code/lp_cover_crypt/tools/migration_control.py activate --tool /tmp/lp-rewrite-validation-msp9iiik/normal-migration --plan /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/correct.json --source /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/source --stage /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/correct-stage --public /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/positive-control-compatibility-True/public --pointer /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/positive-control-compatibility-True/active.json --receipt /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/positive-control-compatibility-True/intent.json --approval 3df2a5f8d46b3271fc9d37ccb55dae71d273674a8a665d6bd4a54384864075b5 --expect-current ac3697010d1ebacea17f12b2c2cff4480ec38bab4d8d6445f2d4c5f1b4bcd687 --offline-writes-frozen --recipient-keys-delivered --migration-mode compatibility --lean-checker /mnt/code/lp_cover_crypt/formal/lean/.lake/build/bin/lp_policy_check
+$ /usr/bin/python3 -B /mnt/code/lp_cover_crypt/tools/migration_control.py activate --tool /tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain --plan /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/correct.json --source /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/source --stage /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/correct-stage --public /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/accurate-matrix-compatibility-True/public --pointer /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/accurate-matrix-compatibility-True/active.json --receipt /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/accurate-matrix-compatibility-True/intent.json --approval 3df2a5f8d46b3271fc9d37ccb55dae71d273674a8a665d6bd4a54384864075b5 --expect-current ac3697010d1ebacea17f12b2c2cff4480ec38bab4d8d6445f2d4c5f1b4bcd687 --offline-writes-frozen --recipient-keys-delivered --migration-mode compatibility --lean-checker /mnt/code/lp_cover_crypt/formal/lean/.lake/build/bin/lp_policy_check
+cutover refused or interrupted: Command '['/tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain', 'verify-model', '/tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/correct.json', '/tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/source', '/tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/correct-stage', '3df2a5f8d46b3271fc9d37ccb55dae71d273674a8a665d6bd4a54384864075b5']' returned non-zero exit status 2.; inspect pointer and recovery intent before retrying
+$ /usr/bin/python3 -B /mnt/code/lp_cover_crypt/tools/migration_control.py activate --tool /tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain --plan /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/coupled.json --source /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/source --stage /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/coupled-stage --public /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/correlated-matrix-compatibility-True/public --pointer /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/correlated-matrix-compatibility-True/active.json --receipt /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/correlated-matrix-compatibility-True/intent.json --approval 991dd5ccc6b93c67c35e61312aae663450b1146764cd4e531f195fc3ae3ae86e --expect-current ac3697010d1ebacea17f12b2c2cff4480ec38bab4d8d6445f2d4c5f1b4bcd687 --offline-writes-frozen --recipient-keys-delivered --migration-mode compatibility --lean-checker /mnt/code/lp_cover_crypt/formal/lean/.lake/build/bin/lp_policy_check
+cutover refused or interrupted: Command '['/mnt/code/lp_cover_crypt/formal/lean/.lake/build/bin/lp_policy_check']' returned non-zero exit status 2.; inspect pointer and recovery intent before retrying
+$ /usr/bin/python3 -B /mnt/code/lp_cover_crypt/tools/migration_control.py activate --tool /tmp/lp-rewrite-validation-msp9iiik/normal-migration --plan /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/correct.json --source /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/source --stage /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/correct-stage --public /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/positive-control-strict-False/public --pointer /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/positive-control-strict-False/active.json --receipt /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/positive-control-strict-False/intent.json --approval 3df2a5f8d46b3271fc9d37ccb55dae71d273674a8a665d6bd4a54384864075b5 --expect-current ac3697010d1ebacea17f12b2c2cff4480ec38bab4d8d6445f2d4c5f1b4bcd687 --offline-writes-frozen --recipient-keys-delivered --migration-mode strict
+$ /usr/bin/python3 -B /mnt/code/lp_cover_crypt/tools/migration_control.py activate --tool /tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain --plan /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/correct.json --source /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/source --stage /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/correct-stage --public /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/accurate-matrix-strict-False/public --pointer /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/accurate-matrix-strict-False/active.json --receipt /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/accurate-matrix-strict-False/intent.json --approval 3df2a5f8d46b3271fc9d37ccb55dae71d273674a8a665d6bd4a54384864075b5 --expect-current ac3697010d1ebacea17f12b2c2cff4480ec38bab4d8d6445f2d4c5f1b4bcd687 --offline-writes-frozen --recipient-keys-delivered --migration-mode strict
+cutover refused or interrupted: Command '['/tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain', 'verify', '/tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/correct.json', '/tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/source', '/tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/correct-stage', '3df2a5f8d46b3271fc9d37ccb55dae71d273674a8a665d6bd4a54384864075b5']' returned non-zero exit status 2.; inspect pointer and recovery intent before retrying
+$ /usr/bin/python3 -B /mnt/code/lp_cover_crypt/tools/migration_control.py activate --tool /tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain --plan /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/coupled.json --source /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/source --stage /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/coupled-stage --public /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/correlated-matrix-strict-False/public --pointer /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/correlated-matrix-strict-False/active.json --receipt /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/correlated-matrix-strict-False/intent.json --approval 991dd5ccc6b93c67c35e61312aae663450b1146764cd4e531f195fc3ae3ae86e --expect-current ac3697010d1ebacea17f12b2c2cff4480ec38bab4d8d6445f2d4c5f1b4bcd687 --offline-writes-frozen --recipient-keys-delivered --migration-mode strict
+$ /usr/bin/python3 -B /mnt/code/lp_cover_crypt/tools/migration_control.py activate --tool /tmp/lp-rewrite-validation-msp9iiik/normal-migration --plan /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/correct.json --source /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/source --stage /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/correct-stage --public /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/positive-control-strict-True/public --pointer /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/positive-control-strict-True/active.json --receipt /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/positive-control-strict-True/intent.json --approval 3df2a5f8d46b3271fc9d37ccb55dae71d273674a8a665d6bd4a54384864075b5 --expect-current ac3697010d1ebacea17f12b2c2cff4480ec38bab4d8d6445f2d4c5f1b4bcd687 --offline-writes-frozen --recipient-keys-delivered --migration-mode strict --lean-checker /mnt/code/lp_cover_crypt/formal/lean/.lake/build/bin/lp_policy_check
+$ /usr/bin/python3 -B /mnt/code/lp_cover_crypt/tools/migration_control.py activate --tool /tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain --plan /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/correct.json --source /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/source --stage /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/correct-stage --public /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/accurate-matrix-strict-True/public --pointer /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/accurate-matrix-strict-True/active.json --receipt /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/accurate-matrix-strict-True/intent.json --approval 3df2a5f8d46b3271fc9d37ccb55dae71d273674a8a665d6bd4a54384864075b5 --expect-current ac3697010d1ebacea17f12b2c2cff4480ec38bab4d8d6445f2d4c5f1b4bcd687 --offline-writes-frozen --recipient-keys-delivered --migration-mode strict --lean-checker /mnt/code/lp_cover_crypt/formal/lean/.lake/build/bin/lp_policy_check
+cutover refused or interrupted: Command '['/tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain', 'verify-model', '/tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/correct.json', '/tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/source', '/tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/correct-stage', '3df2a5f8d46b3271fc9d37ccb55dae71d273674a8a665d6bd4a54384864075b5']' returned non-zero exit status 2.; inspect pointer and recovery intent before retrying
+$ /usr/bin/python3 -B /mnt/code/lp_cover_crypt/tools/migration_control.py activate --tool /tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain --plan /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/coupled.json --source /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/source --stage /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/coupled-stage --public /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/correlated-matrix-strict-True/public --pointer /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/correlated-matrix-strict-True/active.json --receipt /tmp/lp-rewrite-validation-msp9iiik/paired-classic-broadcast-fold/correlated-matrix-strict-True/intent.json --approval 991dd5ccc6b93c67c35e61312aae663450b1146764cd4e531f195fc3ae3ae86e --expect-current ac3697010d1ebacea17f12b2c2cff4480ec38bab4d8d6445f2d4c5f1b4bcd687 --offline-writes-frozen --recipient-keys-delivered --migration-mode strict --lean-checker /mnt/code/lp_cover_crypt/formal/lean/.lake/build/bin/lp_policy_check
+cutover refused or interrupted: Command '['/mnt/code/lp_cover_crypt/formal/lean/.lake/build/bin/lp_policy_check']' returned non-zero exit status 2.; inspect pointer and recovery intent before retrying
+$ /tmp/lp-rewrite-validation-msp9iiik/stock/target/release/examples/migrate_domain fixture /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/correct.json /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/source
+$ /tmp/lp-rewrite-validation-msp9iiik/normal-migration inspect /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/correct.json /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/source
+$ /tmp/lp-rewrite-validation-msp9iiik/normal-migration stage /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/correct.json /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/source /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/correct-stage 46f279d3dff4343d00cc13b4c17a7bc5bbbde884ef9adbe9ccde9fb9efe576ae
+$ /tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain inspect /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/correct.json /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/source
+migration refused: reviewed authorization disagrees with target compiler: probe/subject
+$ /tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain inspect /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/coupled.json /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/source
+$ /tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain stage /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/coupled.json /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/source /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/coupled-stage 06a44a96e9cdc5bff3f510288c26c0e7e1e36dd9ed51ad86b7046658b9936a59
+$ /tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain verify-model /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/coupled.json /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/source /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/coupled-stage 06a44a96e9cdc5bff3f510288c26c0e7e1e36dd9ed51ad86b7046658b9936a59
+$ /usr/bin/python3 -B /mnt/code/lp_cover_crypt/tools/migration_control.py activate --tool /tmp/lp-rewrite-validation-msp9iiik/normal-migration --plan /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/correct.json --source /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/source --stage /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/correct-stage --public /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/positive-control-compatibility-False/public --pointer /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/positive-control-compatibility-False/active.json --receipt /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/positive-control-compatibility-False/intent.json --approval 46f279d3dff4343d00cc13b4c17a7bc5bbbde884ef9adbe9ccde9fb9efe576ae --expect-current 906ea85e678b8d5ca9db0a2132bbd9199d7cb0fbfa7de1ea0c36d5e6794a5654 --offline-writes-frozen --recipient-keys-delivered --migration-mode compatibility
+$ /usr/bin/python3 -B /mnt/code/lp_cover_crypt/tools/migration_control.py activate --tool /tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain --plan /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/correct.json --source /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/source --stage /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/correct-stage --public /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/accurate-matrix-compatibility-False/public --pointer /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/accurate-matrix-compatibility-False/active.json --receipt /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/accurate-matrix-compatibility-False/intent.json --approval 46f279d3dff4343d00cc13b4c17a7bc5bbbde884ef9adbe9ccde9fb9efe576ae --expect-current 906ea85e678b8d5ca9db0a2132bbd9199d7cb0fbfa7de1ea0c36d5e6794a5654 --offline-writes-frozen --recipient-keys-delivered --migration-mode compatibility
+cutover refused or interrupted: Command '['/tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain', 'verify', '/tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/correct.json', '/tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/source', '/tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/correct-stage', '46f279d3dff4343d00cc13b4c17a7bc5bbbde884ef9adbe9ccde9fb9efe576ae']' returned non-zero exit status 2.; inspect pointer and recovery intent before retrying
+$ /usr/bin/python3 -B /mnt/code/lp_cover_crypt/tools/migration_control.py activate --tool /tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain --plan /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/coupled.json --source /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/source --stage /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/coupled-stage --public /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/correlated-matrix-compatibility-False/public --pointer /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/correlated-matrix-compatibility-False/active.json --receipt /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/correlated-matrix-compatibility-False/intent.json --approval 06a44a96e9cdc5bff3f510288c26c0e7e1e36dd9ed51ad86b7046658b9936a59 --expect-current 906ea85e678b8d5ca9db0a2132bbd9199d7cb0fbfa7de1ea0c36d5e6794a5654 --offline-writes-frozen --recipient-keys-delivered --migration-mode compatibility
+$ /usr/bin/python3 -B /mnt/code/lp_cover_crypt/tools/migration_control.py activate --tool /tmp/lp-rewrite-validation-msp9iiik/normal-migration --plan /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/correct.json --source /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/source --stage /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/correct-stage --public /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/positive-control-compatibility-True/public --pointer /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/positive-control-compatibility-True/active.json --receipt /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/positive-control-compatibility-True/intent.json --approval 46f279d3dff4343d00cc13b4c17a7bc5bbbde884ef9adbe9ccde9fb9efe576ae --expect-current 906ea85e678b8d5ca9db0a2132bbd9199d7cb0fbfa7de1ea0c36d5e6794a5654 --offline-writes-frozen --recipient-keys-delivered --migration-mode compatibility --lean-checker /mnt/code/lp_cover_crypt/formal/lean/.lake/build/bin/lp_policy_check
+$ /usr/bin/python3 -B /mnt/code/lp_cover_crypt/tools/migration_control.py activate --tool /tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain --plan /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/correct.json --source /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/source --stage /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/correct-stage --public /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/accurate-matrix-compatibility-True/public --pointer /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/accurate-matrix-compatibility-True/active.json --receipt /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/accurate-matrix-compatibility-True/intent.json --approval 46f279d3dff4343d00cc13b4c17a7bc5bbbde884ef9adbe9ccde9fb9efe576ae --expect-current 906ea85e678b8d5ca9db0a2132bbd9199d7cb0fbfa7de1ea0c36d5e6794a5654 --offline-writes-frozen --recipient-keys-delivered --migration-mode compatibility --lean-checker /mnt/code/lp_cover_crypt/formal/lean/.lake/build/bin/lp_policy_check
+cutover refused or interrupted: Command '['/tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain', 'verify-model', '/tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/correct.json', '/tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/source', '/tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/correct-stage', '46f279d3dff4343d00cc13b4c17a7bc5bbbde884ef9adbe9ccde9fb9efe576ae']' returned non-zero exit status 2.; inspect pointer and recovery intent before retrying
+$ /usr/bin/python3 -B /mnt/code/lp_cover_crypt/tools/migration_control.py activate --tool /tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain --plan /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/coupled.json --source /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/source --stage /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/coupled-stage --public /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/correlated-matrix-compatibility-True/public --pointer /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/correlated-matrix-compatibility-True/active.json --receipt /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/correlated-matrix-compatibility-True/intent.json --approval 06a44a96e9cdc5bff3f510288c26c0e7e1e36dd9ed51ad86b7046658b9936a59 --expect-current 906ea85e678b8d5ca9db0a2132bbd9199d7cb0fbfa7de1ea0c36d5e6794a5654 --offline-writes-frozen --recipient-keys-delivered --migration-mode compatibility --lean-checker /mnt/code/lp_cover_crypt/formal/lean/.lake/build/bin/lp_policy_check
+cutover refused or interrupted: Command '['/mnt/code/lp_cover_crypt/formal/lean/.lake/build/bin/lp_policy_check']' returned non-zero exit status 2.; inspect pointer and recovery intent before retrying
+$ /usr/bin/python3 -B /mnt/code/lp_cover_crypt/tools/migration_control.py activate --tool /tmp/lp-rewrite-validation-msp9iiik/normal-migration --plan /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/correct.json --source /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/source --stage /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/correct-stage --public /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/positive-control-strict-False/public --pointer /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/positive-control-strict-False/active.json --receipt /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/positive-control-strict-False/intent.json --approval 46f279d3dff4343d00cc13b4c17a7bc5bbbde884ef9adbe9ccde9fb9efe576ae --expect-current 906ea85e678b8d5ca9db0a2132bbd9199d7cb0fbfa7de1ea0c36d5e6794a5654 --offline-writes-frozen --recipient-keys-delivered --migration-mode strict
+$ /usr/bin/python3 -B /mnt/code/lp_cover_crypt/tools/migration_control.py activate --tool /tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain --plan /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/correct.json --source /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/source --stage /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/correct-stage --public /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/accurate-matrix-strict-False/public --pointer /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/accurate-matrix-strict-False/active.json --receipt /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/accurate-matrix-strict-False/intent.json --approval 46f279d3dff4343d00cc13b4c17a7bc5bbbde884ef9adbe9ccde9fb9efe576ae --expect-current 906ea85e678b8d5ca9db0a2132bbd9199d7cb0fbfa7de1ea0c36d5e6794a5654 --offline-writes-frozen --recipient-keys-delivered --migration-mode strict
+cutover refused or interrupted: Command '['/tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain', 'verify', '/tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/correct.json', '/tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/source', '/tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/correct-stage', '46f279d3dff4343d00cc13b4c17a7bc5bbbde884ef9adbe9ccde9fb9efe576ae']' returned non-zero exit status 2.; inspect pointer and recovery intent before retrying
+$ /usr/bin/python3 -B /mnt/code/lp_cover_crypt/tools/migration_control.py activate --tool /tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain --plan /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/coupled.json --source /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/source --stage /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/coupled-stage --public /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/correlated-matrix-strict-False/public --pointer /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/correlated-matrix-strict-False/active.json --receipt /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/correlated-matrix-strict-False/intent.json --approval 06a44a96e9cdc5bff3f510288c26c0e7e1e36dd9ed51ad86b7046658b9936a59 --expect-current 906ea85e678b8d5ca9db0a2132bbd9199d7cb0fbfa7de1ea0c36d5e6794a5654 --offline-writes-frozen --recipient-keys-delivered --migration-mode strict
+$ /usr/bin/python3 -B /mnt/code/lp_cover_crypt/tools/migration_control.py activate --tool /tmp/lp-rewrite-validation-msp9iiik/normal-migration --plan /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/correct.json --source /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/source --stage /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/correct-stage --public /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/positive-control-strict-True/public --pointer /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/positive-control-strict-True/active.json --receipt /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/positive-control-strict-True/intent.json --approval 46f279d3dff4343d00cc13b4c17a7bc5bbbde884ef9adbe9ccde9fb9efe576ae --expect-current 906ea85e678b8d5ca9db0a2132bbd9199d7cb0fbfa7de1ea0c36d5e6794a5654 --offline-writes-frozen --recipient-keys-delivered --migration-mode strict --lean-checker /mnt/code/lp_cover_crypt/formal/lean/.lake/build/bin/lp_policy_check
+$ /usr/bin/python3 -B /mnt/code/lp_cover_crypt/tools/migration_control.py activate --tool /tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain --plan /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/correct.json --source /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/source --stage /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/correct-stage --public /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/accurate-matrix-strict-True/public --pointer /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/accurate-matrix-strict-True/active.json --receipt /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/accurate-matrix-strict-True/intent.json --approval 46f279d3dff4343d00cc13b4c17a7bc5bbbde884ef9adbe9ccde9fb9efe576ae --expect-current 906ea85e678b8d5ca9db0a2132bbd9199d7cb0fbfa7de1ea0c36d5e6794a5654 --offline-writes-frozen --recipient-keys-delivered --migration-mode strict --lean-checker /mnt/code/lp_cover_crypt/formal/lean/.lake/build/bin/lp_policy_check
+cutover refused or interrupted: Command '['/tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain', 'verify-model', '/tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/correct.json', '/tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/source', '/tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/correct-stage', '46f279d3dff4343d00cc13b4c17a7bc5bbbde884ef9adbe9ccde9fb9efe576ae']' returned non-zero exit status 2.; inspect pointer and recovery intent before retrying
+$ /usr/bin/python3 -B /mnt/code/lp_cover_crypt/tools/migration_control.py activate --tool /tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain --plan /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/coupled.json --source /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/source --stage /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/coupled-stage --public /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/correlated-matrix-strict-True/public --pointer /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/correlated-matrix-strict-True/active.json --receipt /tmp/lp-rewrite-validation-msp9iiik/paired-classic-absorption/correlated-matrix-strict-True/intent.json --approval 06a44a96e9cdc5bff3f510288c26c0e7e1e36dd9ed51ad86b7046658b9936a59 --expect-current 906ea85e678b8d5ca9db0a2132bbd9199d7cb0fbfa7de1ea0c36d5e6794a5654 --offline-writes-frozen --recipient-keys-delivered --migration-mode strict --lean-checker /mnt/code/lp_cover_crypt/formal/lean/.lake/build/bin/lp_policy_check
+cutover refused or interrupted: Command '['/mnt/code/lp_cover_crypt/formal/lean/.lake/build/bin/lp_policy_check']' returned non-zero exit status 2.; inspect pointer and recovery intent before retrying
+$ /tmp/lp-rewrite-validation-msp9iiik/stock/target/release/examples/migrate_domain fixture /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/correct.json /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/source
+$ /tmp/lp-rewrite-validation-msp9iiik/normal-migration inspect /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/correct.json /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/source
+$ /tmp/lp-rewrite-validation-msp9iiik/normal-migration stage /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/correct.json /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/source /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/correct-stage c228eff5f3b32ec691112cb966bf65ca9aef668b108150bf782162b7f636fdfa
+$ /tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain inspect /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/correct.json /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/source
+migration refused: reviewed authorization disagrees with target compiler: probe/subject
+$ /tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain inspect /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/coupled.json /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/source
+$ /tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain stage /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/coupled.json /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/source /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/coupled-stage 4ad8b4b9831c7c0d83da2e6c969a09efd564e56df93241c5e860e829f42f310e
+$ /tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain verify-model /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/coupled.json /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/source /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/coupled-stage 4ad8b4b9831c7c0d83da2e6c969a09efd564e56df93241c5e860e829f42f310e
+$ /usr/bin/python3 -B /mnt/code/lp_cover_crypt/tools/migration_control.py activate --tool /tmp/lp-rewrite-validation-msp9iiik/normal-migration --plan /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/correct.json --source /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/source --stage /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/correct-stage --public /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/positive-control-compatibility-False/public --pointer /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/positive-control-compatibility-False/active.json --receipt /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/positive-control-compatibility-False/intent.json --approval c228eff5f3b32ec691112cb966bf65ca9aef668b108150bf782162b7f636fdfa --expect-current 8d7d17f3746a6b7da2bb8a4962f91f4df8be4dfb5836f8f056e2cffc6737a8f0 --offline-writes-frozen --recipient-keys-delivered --migration-mode compatibility
+$ /usr/bin/python3 -B /mnt/code/lp_cover_crypt/tools/migration_control.py activate --tool /tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain --plan /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/correct.json --source /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/source --stage /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/correct-stage --public /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/accurate-matrix-compatibility-False/public --pointer /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/accurate-matrix-compatibility-False/active.json --receipt /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/accurate-matrix-compatibility-False/intent.json --approval c228eff5f3b32ec691112cb966bf65ca9aef668b108150bf782162b7f636fdfa --expect-current 8d7d17f3746a6b7da2bb8a4962f91f4df8be4dfb5836f8f056e2cffc6737a8f0 --offline-writes-frozen --recipient-keys-delivered --migration-mode compatibility
+cutover refused or interrupted: Command '['/tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain', 'verify', '/tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/correct.json', '/tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/source', '/tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/correct-stage', 'c228eff5f3b32ec691112cb966bf65ca9aef668b108150bf782162b7f636fdfa']' returned non-zero exit status 2.; inspect pointer and recovery intent before retrying
+$ /usr/bin/python3 -B /mnt/code/lp_cover_crypt/tools/migration_control.py activate --tool /tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain --plan /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/coupled.json --source /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/source --stage /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/coupled-stage --public /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/correlated-matrix-compatibility-False/public --pointer /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/correlated-matrix-compatibility-False/active.json --receipt /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/correlated-matrix-compatibility-False/intent.json --approval 4ad8b4b9831c7c0d83da2e6c969a09efd564e56df93241c5e860e829f42f310e --expect-current 8d7d17f3746a6b7da2bb8a4962f91f4df8be4dfb5836f8f056e2cffc6737a8f0 --offline-writes-frozen --recipient-keys-delivered --migration-mode compatibility
+$ /usr/bin/python3 -B /mnt/code/lp_cover_crypt/tools/migration_control.py activate --tool /tmp/lp-rewrite-validation-msp9iiik/normal-migration --plan /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/correct.json --source /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/source --stage /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/correct-stage --public /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/positive-control-compatibility-True/public --pointer /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/positive-control-compatibility-True/active.json --receipt /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/positive-control-compatibility-True/intent.json --approval c228eff5f3b32ec691112cb966bf65ca9aef668b108150bf782162b7f636fdfa --expect-current 8d7d17f3746a6b7da2bb8a4962f91f4df8be4dfb5836f8f056e2cffc6737a8f0 --offline-writes-frozen --recipient-keys-delivered --migration-mode compatibility --lean-checker /mnt/code/lp_cover_crypt/formal/lean/.lake/build/bin/lp_policy_check
+$ /usr/bin/python3 -B /mnt/code/lp_cover_crypt/tools/migration_control.py activate --tool /tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain --plan /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/correct.json --source /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/source --stage /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/correct-stage --public /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/accurate-matrix-compatibility-True/public --pointer /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/accurate-matrix-compatibility-True/active.json --receipt /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/accurate-matrix-compatibility-True/intent.json --approval c228eff5f3b32ec691112cb966bf65ca9aef668b108150bf782162b7f636fdfa --expect-current 8d7d17f3746a6b7da2bb8a4962f91f4df8be4dfb5836f8f056e2cffc6737a8f0 --offline-writes-frozen --recipient-keys-delivered --migration-mode compatibility --lean-checker /mnt/code/lp_cover_crypt/formal/lean/.lake/build/bin/lp_policy_check
+cutover refused or interrupted: Command '['/tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain', 'verify-model', '/tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/correct.json', '/tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/source', '/tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/correct-stage', 'c228eff5f3b32ec691112cb966bf65ca9aef668b108150bf782162b7f636fdfa']' returned non-zero exit status 2.; inspect pointer and recovery intent before retrying
+$ /usr/bin/python3 -B /mnt/code/lp_cover_crypt/tools/migration_control.py activate --tool /tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain --plan /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/coupled.json --source /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/source --stage /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/coupled-stage --public /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/correlated-matrix-compatibility-True/public --pointer /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/correlated-matrix-compatibility-True/active.json --receipt /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/correlated-matrix-compatibility-True/intent.json --approval 4ad8b4b9831c7c0d83da2e6c969a09efd564e56df93241c5e860e829f42f310e --expect-current 8d7d17f3746a6b7da2bb8a4962f91f4df8be4dfb5836f8f056e2cffc6737a8f0 --offline-writes-frozen --recipient-keys-delivered --migration-mode compatibility --lean-checker /mnt/code/lp_cover_crypt/formal/lean/.lake/build/bin/lp_policy_check
+cutover refused or interrupted: Command '['/mnt/code/lp_cover_crypt/formal/lean/.lake/build/bin/lp_policy_check']' returned non-zero exit status 2.; inspect pointer and recovery intent before retrying
+$ /usr/bin/python3 -B /mnt/code/lp_cover_crypt/tools/migration_control.py activate --tool /tmp/lp-rewrite-validation-msp9iiik/normal-migration --plan /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/correct.json --source /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/source --stage /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/correct-stage --public /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/positive-control-strict-False/public --pointer /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/positive-control-strict-False/active.json --receipt /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/positive-control-strict-False/intent.json --approval c228eff5f3b32ec691112cb966bf65ca9aef668b108150bf782162b7f636fdfa --expect-current 8d7d17f3746a6b7da2bb8a4962f91f4df8be4dfb5836f8f056e2cffc6737a8f0 --offline-writes-frozen --recipient-keys-delivered --migration-mode strict
+$ /usr/bin/python3 -B /mnt/code/lp_cover_crypt/tools/migration_control.py activate --tool /tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain --plan /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/correct.json --source /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/source --stage /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/correct-stage --public /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/accurate-matrix-strict-False/public --pointer /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/accurate-matrix-strict-False/active.json --receipt /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/accurate-matrix-strict-False/intent.json --approval c228eff5f3b32ec691112cb966bf65ca9aef668b108150bf782162b7f636fdfa --expect-current 8d7d17f3746a6b7da2bb8a4962f91f4df8be4dfb5836f8f056e2cffc6737a8f0 --offline-writes-frozen --recipient-keys-delivered --migration-mode strict
+cutover refused or interrupted: Command '['/tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain', 'verify', '/tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/correct.json', '/tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/source', '/tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/correct-stage', 'c228eff5f3b32ec691112cb966bf65ca9aef668b108150bf782162b7f636fdfa']' returned non-zero exit status 2.; inspect pointer and recovery intent before retrying
+$ /usr/bin/python3 -B /mnt/code/lp_cover_crypt/tools/migration_control.py activate --tool /tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain --plan /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/coupled.json --source /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/source --stage /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/coupled-stage --public /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/correlated-matrix-strict-False/public --pointer /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/correlated-matrix-strict-False/active.json --receipt /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/correlated-matrix-strict-False/intent.json --approval 4ad8b4b9831c7c0d83da2e6c969a09efd564e56df93241c5e860e829f42f310e --expect-current 8d7d17f3746a6b7da2bb8a4962f91f4df8be4dfb5836f8f056e2cffc6737a8f0 --offline-writes-frozen --recipient-keys-delivered --migration-mode strict
+$ /usr/bin/python3 -B /mnt/code/lp_cover_crypt/tools/migration_control.py activate --tool /tmp/lp-rewrite-validation-msp9iiik/normal-migration --plan /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/correct.json --source /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/source --stage /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/correct-stage --public /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/positive-control-strict-True/public --pointer /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/positive-control-strict-True/active.json --receipt /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/positive-control-strict-True/intent.json --approval c228eff5f3b32ec691112cb966bf65ca9aef668b108150bf782162b7f636fdfa --expect-current 8d7d17f3746a6b7da2bb8a4962f91f4df8be4dfb5836f8f056e2cffc6737a8f0 --offline-writes-frozen --recipient-keys-delivered --migration-mode strict --lean-checker /mnt/code/lp_cover_crypt/formal/lean/.lake/build/bin/lp_policy_check
+$ /usr/bin/python3 -B /mnt/code/lp_cover_crypt/tools/migration_control.py activate --tool /tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain --plan /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/correct.json --source /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/source --stage /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/correct-stage --public /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/accurate-matrix-strict-True/public --pointer /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/accurate-matrix-strict-True/active.json --receipt /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/accurate-matrix-strict-True/intent.json --approval c228eff5f3b32ec691112cb966bf65ca9aef668b108150bf782162b7f636fdfa --expect-current 8d7d17f3746a6b7da2bb8a4962f91f4df8be4dfb5836f8f056e2cffc6737a8f0 --offline-writes-frozen --recipient-keys-delivered --migration-mode strict --lean-checker /mnt/code/lp_cover_crypt/formal/lean/.lake/build/bin/lp_policy_check
+cutover refused or interrupted: Command '['/tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain', 'verify-model', '/tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/correct.json', '/tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/source', '/tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/correct-stage', 'c228eff5f3b32ec691112cb966bf65ca9aef668b108150bf782162b7f636fdfa']' returned non-zero exit status 2.; inspect pointer and recovery intent before retrying
+$ /usr/bin/python3 -B /mnt/code/lp_cover_crypt/tools/migration_control.py activate --tool /tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain --plan /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/coupled.json --source /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/source --stage /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/coupled-stage --public /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/correlated-matrix-strict-True/public --pointer /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/correlated-matrix-strict-True/active.json --receipt /tmp/lp-rewrite-validation-msp9iiik/paired-classic-pooling/correlated-matrix-strict-True/intent.json --approval 4ad8b4b9831c7c0d83da2e6c969a09efd564e56df93241c5e860e829f42f310e --expect-current 8d7d17f3746a6b7da2bb8a4962f91f4df8be4dfb5836f8f056e2cffc6737a8f0 --offline-writes-frozen --recipient-keys-delivered --migration-mode strict --lean-checker /mnt/code/lp_cover_crypt/formal/lean/.lake/build/bin/lp_policy_check
+cutover refused or interrupted: Command '['/mnt/code/lp_cover_crypt/formal/lean/.lake/build/bin/lp_policy_check']' returned non-zero exit status 2.; inspect pointer and recovery intent before retrying
+$ /tmp/lp-rewrite-validation-msp9iiik/stock/target/release/examples/migrate_domain fixture /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/correct.json /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/source
+$ /tmp/lp-rewrite-validation-msp9iiik/normal-migration inspect /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/correct.json /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/source
+$ /tmp/lp-rewrite-validation-msp9iiik/normal-migration stage /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/correct.json /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/source /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/correct-stage 1464f010e191b83f43945abc4a861a71b3a1c0c113ed9c461f64737eb29fed41
+$ /tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain inspect /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/correct.json /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/source
+migration refused: reviewed authorization disagrees with target compiler: probe/subject
+$ /tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain inspect /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/coupled.json /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/source
+$ /tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain stage /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/coupled.json /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/source /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/coupled-stage 998998b5a16a44e1a29c72a7ba07cf5f365da8f230c9f95240eec010640977c2
+$ /tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain verify-model /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/coupled.json /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/source /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/coupled-stage 998998b5a16a44e1a29c72a7ba07cf5f365da8f230c9f95240eec010640977c2
+$ /usr/bin/python3 -B /mnt/code/lp_cover_crypt/tools/migration_control.py activate --tool /tmp/lp-rewrite-validation-msp9iiik/normal-migration --plan /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/correct.json --source /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/source --stage /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/correct-stage --public /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/positive-control-compatibility-False/public --pointer /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/positive-control-compatibility-False/active.json --receipt /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/positive-control-compatibility-False/intent.json --approval 1464f010e191b83f43945abc4a861a71b3a1c0c113ed9c461f64737eb29fed41 --expect-current b2153e996b05a4e2dad369ab46c839c5617117bcfc00a1b15dc276543ee03def --offline-writes-frozen --recipient-keys-delivered --migration-mode compatibility
+$ /usr/bin/python3 -B /mnt/code/lp_cover_crypt/tools/migration_control.py activate --tool /tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain --plan /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/correct.json --source /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/source --stage /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/correct-stage --public /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/accurate-matrix-compatibility-False/public --pointer /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/accurate-matrix-compatibility-False/active.json --receipt /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/accurate-matrix-compatibility-False/intent.json --approval 1464f010e191b83f43945abc4a861a71b3a1c0c113ed9c461f64737eb29fed41 --expect-current b2153e996b05a4e2dad369ab46c839c5617117bcfc00a1b15dc276543ee03def --offline-writes-frozen --recipient-keys-delivered --migration-mode compatibility
+cutover refused or interrupted: Command '['/tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain', 'verify', '/tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/correct.json', '/tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/source', '/tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/correct-stage', '1464f010e191b83f43945abc4a861a71b3a1c0c113ed9c461f64737eb29fed41']' returned non-zero exit status 2.; inspect pointer and recovery intent before retrying
+$ /usr/bin/python3 -B /mnt/code/lp_cover_crypt/tools/migration_control.py activate --tool /tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain --plan /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/coupled.json --source /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/source --stage /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/coupled-stage --public /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/correlated-matrix-compatibility-False/public --pointer /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/correlated-matrix-compatibility-False/active.json --receipt /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/correlated-matrix-compatibility-False/intent.json --approval 998998b5a16a44e1a29c72a7ba07cf5f365da8f230c9f95240eec010640977c2 --expect-current b2153e996b05a4e2dad369ab46c839c5617117bcfc00a1b15dc276543ee03def --offline-writes-frozen --recipient-keys-delivered --migration-mode compatibility
+$ /usr/bin/python3 -B /mnt/code/lp_cover_crypt/tools/migration_control.py activate --tool /tmp/lp-rewrite-validation-msp9iiik/normal-migration --plan /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/correct.json --source /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/source --stage /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/correct-stage --public /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/positive-control-compatibility-True/public --pointer /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/positive-control-compatibility-True/active.json --receipt /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/positive-control-compatibility-True/intent.json --approval 1464f010e191b83f43945abc4a861a71b3a1c0c113ed9c461f64737eb29fed41 --expect-current b2153e996b05a4e2dad369ab46c839c5617117bcfc00a1b15dc276543ee03def --offline-writes-frozen --recipient-keys-delivered --migration-mode compatibility --lean-checker /mnt/code/lp_cover_crypt/formal/lean/.lake/build/bin/lp_policy_check
+$ /usr/bin/python3 -B /mnt/code/lp_cover_crypt/tools/migration_control.py activate --tool /tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain --plan /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/correct.json --source /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/source --stage /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/correct-stage --public /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/accurate-matrix-compatibility-True/public --pointer /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/accurate-matrix-compatibility-True/active.json --receipt /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/accurate-matrix-compatibility-True/intent.json --approval 1464f010e191b83f43945abc4a861a71b3a1c0c113ed9c461f64737eb29fed41 --expect-current b2153e996b05a4e2dad369ab46c839c5617117bcfc00a1b15dc276543ee03def --offline-writes-frozen --recipient-keys-delivered --migration-mode compatibility --lean-checker /mnt/code/lp_cover_crypt/formal/lean/.lake/build/bin/lp_policy_check
+cutover refused or interrupted: Command '['/tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain', 'verify-model', '/tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/correct.json', '/tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/source', '/tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/correct-stage', '1464f010e191b83f43945abc4a861a71b3a1c0c113ed9c461f64737eb29fed41']' returned non-zero exit status 2.; inspect pointer and recovery intent before retrying
+$ /usr/bin/python3 -B /mnt/code/lp_cover_crypt/tools/migration_control.py activate --tool /tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain --plan /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/coupled.json --source /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/source --stage /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/coupled-stage --public /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/correlated-matrix-compatibility-True/public --pointer /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/correlated-matrix-compatibility-True/active.json --receipt /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/correlated-matrix-compatibility-True/intent.json --approval 998998b5a16a44e1a29c72a7ba07cf5f365da8f230c9f95240eec010640977c2 --expect-current b2153e996b05a4e2dad369ab46c839c5617117bcfc00a1b15dc276543ee03def --offline-writes-frozen --recipient-keys-delivered --migration-mode compatibility --lean-checker /mnt/code/lp_cover_crypt/formal/lean/.lake/build/bin/lp_policy_check
+cutover refused or interrupted: Command '['/mnt/code/lp_cover_crypt/formal/lean/.lake/build/bin/lp_policy_check']' returned non-zero exit status 2.; inspect pointer and recovery intent before retrying
+$ /usr/bin/python3 -B /mnt/code/lp_cover_crypt/tools/migration_control.py activate --tool /tmp/lp-rewrite-validation-msp9iiik/normal-migration --plan /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/correct.json --source /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/source --stage /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/correct-stage --public /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/positive-control-strict-False/public --pointer /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/positive-control-strict-False/active.json --receipt /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/positive-control-strict-False/intent.json --approval 1464f010e191b83f43945abc4a861a71b3a1c0c113ed9c461f64737eb29fed41 --expect-current b2153e996b05a4e2dad369ab46c839c5617117bcfc00a1b15dc276543ee03def --offline-writes-frozen --recipient-keys-delivered --migration-mode strict
+$ /usr/bin/python3 -B /mnt/code/lp_cover_crypt/tools/migration_control.py activate --tool /tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain --plan /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/correct.json --source /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/source --stage /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/correct-stage --public /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/accurate-matrix-strict-False/public --pointer /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/accurate-matrix-strict-False/active.json --receipt /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/accurate-matrix-strict-False/intent.json --approval 1464f010e191b83f43945abc4a861a71b3a1c0c113ed9c461f64737eb29fed41 --expect-current b2153e996b05a4e2dad369ab46c839c5617117bcfc00a1b15dc276543ee03def --offline-writes-frozen --recipient-keys-delivered --migration-mode strict
+cutover refused or interrupted: Command '['/tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain', 'verify', '/tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/correct.json', '/tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/source', '/tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/correct-stage', '1464f010e191b83f43945abc4a861a71b3a1c0c113ed9c461f64737eb29fed41']' returned non-zero exit status 2.; inspect pointer and recovery intent before retrying
+$ /usr/bin/python3 -B /mnt/code/lp_cover_crypt/tools/migration_control.py activate --tool /tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain --plan /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/coupled.json --source /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/source --stage /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/coupled-stage --public /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/correlated-matrix-strict-False/public --pointer /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/correlated-matrix-strict-False/active.json --receipt /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/correlated-matrix-strict-False/intent.json --approval 998998b5a16a44e1a29c72a7ba07cf5f365da8f230c9f95240eec010640977c2 --expect-current b2153e996b05a4e2dad369ab46c839c5617117bcfc00a1b15dc276543ee03def --offline-writes-frozen --recipient-keys-delivered --migration-mode strict
+$ /usr/bin/python3 -B /mnt/code/lp_cover_crypt/tools/migration_control.py activate --tool /tmp/lp-rewrite-validation-msp9iiik/normal-migration --plan /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/correct.json --source /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/source --stage /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/correct-stage --public /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/positive-control-strict-True/public --pointer /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/positive-control-strict-True/active.json --receipt /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/positive-control-strict-True/intent.json --approval 1464f010e191b83f43945abc4a861a71b3a1c0c113ed9c461f64737eb29fed41 --expect-current b2153e996b05a4e2dad369ab46c839c5617117bcfc00a1b15dc276543ee03def --offline-writes-frozen --recipient-keys-delivered --migration-mode strict --lean-checker /mnt/code/lp_cover_crypt/formal/lean/.lake/build/bin/lp_policy_check
+$ /usr/bin/python3 -B /mnt/code/lp_cover_crypt/tools/migration_control.py activate --tool /tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain --plan /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/correct.json --source /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/source --stage /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/correct-stage --public /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/accurate-matrix-strict-True/public --pointer /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/accurate-matrix-strict-True/active.json --receipt /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/accurate-matrix-strict-True/intent.json --approval 1464f010e191b83f43945abc4a861a71b3a1c0c113ed9c461f64737eb29fed41 --expect-current b2153e996b05a4e2dad369ab46c839c5617117bcfc00a1b15dc276543ee03def --offline-writes-frozen --recipient-keys-delivered --migration-mode strict --lean-checker /mnt/code/lp_cover_crypt/formal/lean/.lake/build/bin/lp_policy_check
+cutover refused or interrupted: Command '['/tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain', 'verify-model', '/tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/correct.json', '/tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/source', '/tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/correct-stage', '1464f010e191b83f43945abc4a861a71b3a1c0c113ed9c461f64737eb29fed41']' returned non-zero exit status 2.; inspect pointer and recovery intent before retrying
+$ /usr/bin/python3 -B /mnt/code/lp_cover_crypt/tools/migration_control.py activate --tool /tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain --plan /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/coupled.json --source /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/source --stage /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/coupled-stage --public /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/correlated-matrix-strict-True/public --pointer /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/correlated-matrix-strict-True/active.json --receipt /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-broadcast-fold/correlated-matrix-strict-True/intent.json --approval 998998b5a16a44e1a29c72a7ba07cf5f365da8f230c9f95240eec010640977c2 --expect-current b2153e996b05a4e2dad369ab46c839c5617117bcfc00a1b15dc276543ee03def --offline-writes-frozen --recipient-keys-delivered --migration-mode strict --lean-checker /mnt/code/lp_cover_crypt/formal/lean/.lake/build/bin/lp_policy_check
+cutover refused or interrupted: Command '['/mnt/code/lp_cover_crypt/formal/lean/.lake/build/bin/lp_policy_check']' returned non-zero exit status 2.; inspect pointer and recovery intent before retrying
+$ /tmp/lp-rewrite-validation-msp9iiik/stock/target/release/examples/migrate_domain fixture /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/correct.json /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/source
+$ /tmp/lp-rewrite-validation-msp9iiik/normal-migration inspect /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/correct.json /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/source
+$ /tmp/lp-rewrite-validation-msp9iiik/normal-migration stage /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/correct.json /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/source /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/correct-stage 7cc54e9d5548a33b3ed75452e8ef33b40cb7b02bf3a013c80242e6685f0f6a72
+$ /tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain inspect /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/correct.json /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/source
+migration refused: reviewed authorization disagrees with target compiler: probe/subject
+$ /tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain inspect /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/coupled.json /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/source
+$ /tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain stage /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/coupled.json /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/source /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/coupled-stage 0a334efc5c096d6e738076066d832aa33100d2dcdff7a77fb309e0e1290f1b0a
+$ /tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain verify-model /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/coupled.json /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/source /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/coupled-stage 0a334efc5c096d6e738076066d832aa33100d2dcdff7a77fb309e0e1290f1b0a
+$ /usr/bin/python3 -B /mnt/code/lp_cover_crypt/tools/migration_control.py activate --tool /tmp/lp-rewrite-validation-msp9iiik/normal-migration --plan /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/correct.json --source /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/source --stage /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/correct-stage --public /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/positive-control-compatibility-False/public --pointer /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/positive-control-compatibility-False/active.json --receipt /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/positive-control-compatibility-False/intent.json --approval 7cc54e9d5548a33b3ed75452e8ef33b40cb7b02bf3a013c80242e6685f0f6a72 --expect-current b2cb286caa2e99ae0585870b86444c4f6ed2c8ea9a535144cafa649d0cbd22af --offline-writes-frozen --recipient-keys-delivered --migration-mode compatibility
+$ /usr/bin/python3 -B /mnt/code/lp_cover_crypt/tools/migration_control.py activate --tool /tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain --plan /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/correct.json --source /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/source --stage /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/correct-stage --public /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/accurate-matrix-compatibility-False/public --pointer /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/accurate-matrix-compatibility-False/active.json --receipt /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/accurate-matrix-compatibility-False/intent.json --approval 7cc54e9d5548a33b3ed75452e8ef33b40cb7b02bf3a013c80242e6685f0f6a72 --expect-current b2cb286caa2e99ae0585870b86444c4f6ed2c8ea9a535144cafa649d0cbd22af --offline-writes-frozen --recipient-keys-delivered --migration-mode compatibility
+cutover refused or interrupted: Command '['/tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain', 'verify', '/tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/correct.json', '/tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/source', '/tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/correct-stage', '7cc54e9d5548a33b3ed75452e8ef33b40cb7b02bf3a013c80242e6685f0f6a72']' returned non-zero exit status 2.; inspect pointer and recovery intent before retrying
+$ /usr/bin/python3 -B /mnt/code/lp_cover_crypt/tools/migration_control.py activate --tool /tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain --plan /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/coupled.json --source /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/source --stage /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/coupled-stage --public /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/correlated-matrix-compatibility-False/public --pointer /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/correlated-matrix-compatibility-False/active.json --receipt /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/correlated-matrix-compatibility-False/intent.json --approval 0a334efc5c096d6e738076066d832aa33100d2dcdff7a77fb309e0e1290f1b0a --expect-current b2cb286caa2e99ae0585870b86444c4f6ed2c8ea9a535144cafa649d0cbd22af --offline-writes-frozen --recipient-keys-delivered --migration-mode compatibility
+$ /usr/bin/python3 -B /mnt/code/lp_cover_crypt/tools/migration_control.py activate --tool /tmp/lp-rewrite-validation-msp9iiik/normal-migration --plan /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/correct.json --source /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/source --stage /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/correct-stage --public /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/positive-control-compatibility-True/public --pointer /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/positive-control-compatibility-True/active.json --receipt /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/positive-control-compatibility-True/intent.json --approval 7cc54e9d5548a33b3ed75452e8ef33b40cb7b02bf3a013c80242e6685f0f6a72 --expect-current b2cb286caa2e99ae0585870b86444c4f6ed2c8ea9a535144cafa649d0cbd22af --offline-writes-frozen --recipient-keys-delivered --migration-mode compatibility --lean-checker /mnt/code/lp_cover_crypt/formal/lean/.lake/build/bin/lp_policy_check
+$ /usr/bin/python3 -B /mnt/code/lp_cover_crypt/tools/migration_control.py activate --tool /tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain --plan /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/correct.json --source /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/source --stage /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/correct-stage --public /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/accurate-matrix-compatibility-True/public --pointer /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/accurate-matrix-compatibility-True/active.json --receipt /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/accurate-matrix-compatibility-True/intent.json --approval 7cc54e9d5548a33b3ed75452e8ef33b40cb7b02bf3a013c80242e6685f0f6a72 --expect-current b2cb286caa2e99ae0585870b86444c4f6ed2c8ea9a535144cafa649d0cbd22af --offline-writes-frozen --recipient-keys-delivered --migration-mode compatibility --lean-checker /mnt/code/lp_cover_crypt/formal/lean/.lake/build/bin/lp_policy_check
+cutover refused or interrupted: Command '['/tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain', 'verify-model', '/tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/correct.json', '/tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/source', '/tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/correct-stage', '7cc54e9d5548a33b3ed75452e8ef33b40cb7b02bf3a013c80242e6685f0f6a72']' returned non-zero exit status 2.; inspect pointer and recovery intent before retrying
+$ /usr/bin/python3 -B /mnt/code/lp_cover_crypt/tools/migration_control.py activate --tool /tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain --plan /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/coupled.json --source /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/source --stage /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/coupled-stage --public /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/correlated-matrix-compatibility-True/public --pointer /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/correlated-matrix-compatibility-True/active.json --receipt /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/correlated-matrix-compatibility-True/intent.json --approval 0a334efc5c096d6e738076066d832aa33100d2dcdff7a77fb309e0e1290f1b0a --expect-current b2cb286caa2e99ae0585870b86444c4f6ed2c8ea9a535144cafa649d0cbd22af --offline-writes-frozen --recipient-keys-delivered --migration-mode compatibility --lean-checker /mnt/code/lp_cover_crypt/formal/lean/.lake/build/bin/lp_policy_check
+cutover refused or interrupted: Command '['/mnt/code/lp_cover_crypt/formal/lean/.lake/build/bin/lp_policy_check']' returned non-zero exit status 2.; inspect pointer and recovery intent before retrying
+$ /usr/bin/python3 -B /mnt/code/lp_cover_crypt/tools/migration_control.py activate --tool /tmp/lp-rewrite-validation-msp9iiik/normal-migration --plan /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/correct.json --source /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/source --stage /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/correct-stage --public /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/positive-control-strict-False/public --pointer /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/positive-control-strict-False/active.json --receipt /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/positive-control-strict-False/intent.json --approval 7cc54e9d5548a33b3ed75452e8ef33b40cb7b02bf3a013c80242e6685f0f6a72 --expect-current b2cb286caa2e99ae0585870b86444c4f6ed2c8ea9a535144cafa649d0cbd22af --offline-writes-frozen --recipient-keys-delivered --migration-mode strict
+$ /usr/bin/python3 -B /mnt/code/lp_cover_crypt/tools/migration_control.py activate --tool /tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain --plan /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/correct.json --source /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/source --stage /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/correct-stage --public /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/accurate-matrix-strict-False/public --pointer /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/accurate-matrix-strict-False/active.json --receipt /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/accurate-matrix-strict-False/intent.json --approval 7cc54e9d5548a33b3ed75452e8ef33b40cb7b02bf3a013c80242e6685f0f6a72 --expect-current b2cb286caa2e99ae0585870b86444c4f6ed2c8ea9a535144cafa649d0cbd22af --offline-writes-frozen --recipient-keys-delivered --migration-mode strict
+cutover refused or interrupted: Command '['/tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain', 'verify', '/tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/correct.json', '/tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/source', '/tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/correct-stage', '7cc54e9d5548a33b3ed75452e8ef33b40cb7b02bf3a013c80242e6685f0f6a72']' returned non-zero exit status 2.; inspect pointer and recovery intent before retrying
+$ /usr/bin/python3 -B /mnt/code/lp_cover_crypt/tools/migration_control.py activate --tool /tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain --plan /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/coupled.json --source /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/source --stage /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/coupled-stage --public /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/correlated-matrix-strict-False/public --pointer /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/correlated-matrix-strict-False/active.json --receipt /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/correlated-matrix-strict-False/intent.json --approval 0a334efc5c096d6e738076066d832aa33100d2dcdff7a77fb309e0e1290f1b0a --expect-current b2cb286caa2e99ae0585870b86444c4f6ed2c8ea9a535144cafa649d0cbd22af --offline-writes-frozen --recipient-keys-delivered --migration-mode strict
+$ /usr/bin/python3 -B /mnt/code/lp_cover_crypt/tools/migration_control.py activate --tool /tmp/lp-rewrite-validation-msp9iiik/normal-migration --plan /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/correct.json --source /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/source --stage /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/correct-stage --public /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/positive-control-strict-True/public --pointer /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/positive-control-strict-True/active.json --receipt /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/positive-control-strict-True/intent.json --approval 7cc54e9d5548a33b3ed75452e8ef33b40cb7b02bf3a013c80242e6685f0f6a72 --expect-current b2cb286caa2e99ae0585870b86444c4f6ed2c8ea9a535144cafa649d0cbd22af --offline-writes-frozen --recipient-keys-delivered --migration-mode strict --lean-checker /mnt/code/lp_cover_crypt/formal/lean/.lake/build/bin/lp_policy_check
+$ /usr/bin/python3 -B /mnt/code/lp_cover_crypt/tools/migration_control.py activate --tool /tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain --plan /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/correct.json --source /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/source --stage /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/correct-stage --public /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/accurate-matrix-strict-True/public --pointer /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/accurate-matrix-strict-True/active.json --receipt /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/accurate-matrix-strict-True/intent.json --approval 7cc54e9d5548a33b3ed75452e8ef33b40cb7b02bf3a013c80242e6685f0f6a72 --expect-current b2cb286caa2e99ae0585870b86444c4f6ed2c8ea9a535144cafa649d0cbd22af --offline-writes-frozen --recipient-keys-delivered --migration-mode strict --lean-checker /mnt/code/lp_cover_crypt/formal/lean/.lake/build/bin/lp_policy_check
+cutover refused or interrupted: Command '['/tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain', 'verify-model', '/tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/correct.json', '/tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/source', '/tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/correct-stage', '7cc54e9d5548a33b3ed75452e8ef33b40cb7b02bf3a013c80242e6685f0f6a72']' returned non-zero exit status 2.; inspect pointer and recovery intent before retrying
+$ /usr/bin/python3 -B /mnt/code/lp_cover_crypt/tools/migration_control.py activate --tool /tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain --plan /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/coupled.json --source /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/source --stage /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/coupled-stage --public /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/correlated-matrix-strict-True/public --pointer /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/correlated-matrix-strict-True/active.json --receipt /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-absorption/correlated-matrix-strict-True/intent.json --approval 0a334efc5c096d6e738076066d832aa33100d2dcdff7a77fb309e0e1290f1b0a --expect-current b2cb286caa2e99ae0585870b86444c4f6ed2c8ea9a535144cafa649d0cbd22af --offline-writes-frozen --recipient-keys-delivered --migration-mode strict --lean-checker /mnt/code/lp_cover_crypt/formal/lean/.lake/build/bin/lp_policy_check
+cutover refused or interrupted: Command '['/mnt/code/lp_cover_crypt/formal/lean/.lake/build/bin/lp_policy_check']' returned non-zero exit status 2.; inspect pointer and recovery intent before retrying
+$ /tmp/lp-rewrite-validation-msp9iiik/stock/target/release/examples/migrate_domain fixture /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/correct.json /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/source
+$ /tmp/lp-rewrite-validation-msp9iiik/normal-migration inspect /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/correct.json /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/source
+$ /tmp/lp-rewrite-validation-msp9iiik/normal-migration stage /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/correct.json /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/source /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/correct-stage a6fd6846824b1dadd679b93fe6307b4dd2f3bd09996a6bcaef11b9eb1702952b
+$ /tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain inspect /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/correct.json /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/source
+migration refused: reviewed authorization disagrees with target compiler: probe/subject
+$ /tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain inspect /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/coupled.json /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/source
+$ /tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain stage /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/coupled.json /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/source /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/coupled-stage ca4c5bd6d1063fd25d61e9d1e15808760c28a00d50ebfd3fd04af6ba24673a91
+$ /tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain verify-model /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/coupled.json /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/source /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/coupled-stage ca4c5bd6d1063fd25d61e9d1e15808760c28a00d50ebfd3fd04af6ba24673a91
+$ /usr/bin/python3 -B /mnt/code/lp_cover_crypt/tools/migration_control.py activate --tool /tmp/lp-rewrite-validation-msp9iiik/normal-migration --plan /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/correct.json --source /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/source --stage /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/correct-stage --public /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/positive-control-compatibility-False/public --pointer /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/positive-control-compatibility-False/active.json --receipt /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/positive-control-compatibility-False/intent.json --approval a6fd6846824b1dadd679b93fe6307b4dd2f3bd09996a6bcaef11b9eb1702952b --expect-current 069d5a01ad6f17ae7277eb46e714773b5802b5be651008df15e151eb810385d3 --offline-writes-frozen --recipient-keys-delivered --migration-mode compatibility
+$ /usr/bin/python3 -B /mnt/code/lp_cover_crypt/tools/migration_control.py activate --tool /tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain --plan /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/correct.json --source /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/source --stage /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/correct-stage --public /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/accurate-matrix-compatibility-False/public --pointer /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/accurate-matrix-compatibility-False/active.json --receipt /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/accurate-matrix-compatibility-False/intent.json --approval a6fd6846824b1dadd679b93fe6307b4dd2f3bd09996a6bcaef11b9eb1702952b --expect-current 069d5a01ad6f17ae7277eb46e714773b5802b5be651008df15e151eb810385d3 --offline-writes-frozen --recipient-keys-delivered --migration-mode compatibility
+cutover refused or interrupted: Command '['/tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain', 'verify', '/tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/correct.json', '/tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/source', '/tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/correct-stage', 'a6fd6846824b1dadd679b93fe6307b4dd2f3bd09996a6bcaef11b9eb1702952b']' returned non-zero exit status 2.; inspect pointer and recovery intent before retrying
+$ /usr/bin/python3 -B /mnt/code/lp_cover_crypt/tools/migration_control.py activate --tool /tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain --plan /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/coupled.json --source /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/source --stage /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/coupled-stage --public /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/correlated-matrix-compatibility-False/public --pointer /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/correlated-matrix-compatibility-False/active.json --receipt /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/correlated-matrix-compatibility-False/intent.json --approval ca4c5bd6d1063fd25d61e9d1e15808760c28a00d50ebfd3fd04af6ba24673a91 --expect-current 069d5a01ad6f17ae7277eb46e714773b5802b5be651008df15e151eb810385d3 --offline-writes-frozen --recipient-keys-delivered --migration-mode compatibility
+$ /usr/bin/python3 -B /mnt/code/lp_cover_crypt/tools/migration_control.py activate --tool /tmp/lp-rewrite-validation-msp9iiik/normal-migration --plan /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/correct.json --source /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/source --stage /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/correct-stage --public /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/positive-control-compatibility-True/public --pointer /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/positive-control-compatibility-True/active.json --receipt /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/positive-control-compatibility-True/intent.json --approval a6fd6846824b1dadd679b93fe6307b4dd2f3bd09996a6bcaef11b9eb1702952b --expect-current 069d5a01ad6f17ae7277eb46e714773b5802b5be651008df15e151eb810385d3 --offline-writes-frozen --recipient-keys-delivered --migration-mode compatibility --lean-checker /mnt/code/lp_cover_crypt/formal/lean/.lake/build/bin/lp_policy_check
+$ /usr/bin/python3 -B /mnt/code/lp_cover_crypt/tools/migration_control.py activate --tool /tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain --plan /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/correct.json --source /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/source --stage /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/correct-stage --public /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/accurate-matrix-compatibility-True/public --pointer /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/accurate-matrix-compatibility-True/active.json --receipt /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/accurate-matrix-compatibility-True/intent.json --approval a6fd6846824b1dadd679b93fe6307b4dd2f3bd09996a6bcaef11b9eb1702952b --expect-current 069d5a01ad6f17ae7277eb46e714773b5802b5be651008df15e151eb810385d3 --offline-writes-frozen --recipient-keys-delivered --migration-mode compatibility --lean-checker /mnt/code/lp_cover_crypt/formal/lean/.lake/build/bin/lp_policy_check
+cutover refused or interrupted: Command '['/tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain', 'verify-model', '/tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/correct.json', '/tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/source', '/tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/correct-stage', 'a6fd6846824b1dadd679b93fe6307b4dd2f3bd09996a6bcaef11b9eb1702952b']' returned non-zero exit status 2.; inspect pointer and recovery intent before retrying
+$ /usr/bin/python3 -B /mnt/code/lp_cover_crypt/tools/migration_control.py activate --tool /tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain --plan /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/coupled.json --source /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/source --stage /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/coupled-stage --public /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/correlated-matrix-compatibility-True/public --pointer /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/correlated-matrix-compatibility-True/active.json --receipt /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/correlated-matrix-compatibility-True/intent.json --approval ca4c5bd6d1063fd25d61e9d1e15808760c28a00d50ebfd3fd04af6ba24673a91 --expect-current 069d5a01ad6f17ae7277eb46e714773b5802b5be651008df15e151eb810385d3 --offline-writes-frozen --recipient-keys-delivered --migration-mode compatibility --lean-checker /mnt/code/lp_cover_crypt/formal/lean/.lake/build/bin/lp_policy_check
+cutover refused or interrupted: Command '['/mnt/code/lp_cover_crypt/formal/lean/.lake/build/bin/lp_policy_check']' returned non-zero exit status 2.; inspect pointer and recovery intent before retrying
+$ /usr/bin/python3 -B /mnt/code/lp_cover_crypt/tools/migration_control.py activate --tool /tmp/lp-rewrite-validation-msp9iiik/normal-migration --plan /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/correct.json --source /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/source --stage /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/correct-stage --public /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/positive-control-strict-False/public --pointer /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/positive-control-strict-False/active.json --receipt /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/positive-control-strict-False/intent.json --approval a6fd6846824b1dadd679b93fe6307b4dd2f3bd09996a6bcaef11b9eb1702952b --expect-current 069d5a01ad6f17ae7277eb46e714773b5802b5be651008df15e151eb810385d3 --offline-writes-frozen --recipient-keys-delivered --migration-mode strict
+$ /usr/bin/python3 -B /mnt/code/lp_cover_crypt/tools/migration_control.py activate --tool /tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain --plan /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/correct.json --source /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/source --stage /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/correct-stage --public /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/accurate-matrix-strict-False/public --pointer /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/accurate-matrix-strict-False/active.json --receipt /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/accurate-matrix-strict-False/intent.json --approval a6fd6846824b1dadd679b93fe6307b4dd2f3bd09996a6bcaef11b9eb1702952b --expect-current 069d5a01ad6f17ae7277eb46e714773b5802b5be651008df15e151eb810385d3 --offline-writes-frozen --recipient-keys-delivered --migration-mode strict
+cutover refused or interrupted: Command '['/tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain', 'verify', '/tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/correct.json', '/tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/source', '/tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/correct-stage', 'a6fd6846824b1dadd679b93fe6307b4dd2f3bd09996a6bcaef11b9eb1702952b']' returned non-zero exit status 2.; inspect pointer and recovery intent before retrying
+$ /usr/bin/python3 -B /mnt/code/lp_cover_crypt/tools/migration_control.py activate --tool /tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain --plan /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/coupled.json --source /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/source --stage /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/coupled-stage --public /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/correlated-matrix-strict-False/public --pointer /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/correlated-matrix-strict-False/active.json --receipt /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/correlated-matrix-strict-False/intent.json --approval ca4c5bd6d1063fd25d61e9d1e15808760c28a00d50ebfd3fd04af6ba24673a91 --expect-current 069d5a01ad6f17ae7277eb46e714773b5802b5be651008df15e151eb810385d3 --offline-writes-frozen --recipient-keys-delivered --migration-mode strict
+$ /usr/bin/python3 -B /mnt/code/lp_cover_crypt/tools/migration_control.py activate --tool /tmp/lp-rewrite-validation-msp9iiik/normal-migration --plan /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/correct.json --source /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/source --stage /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/correct-stage --public /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/positive-control-strict-True/public --pointer /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/positive-control-strict-True/active.json --receipt /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/positive-control-strict-True/intent.json --approval a6fd6846824b1dadd679b93fe6307b4dd2f3bd09996a6bcaef11b9eb1702952b --expect-current 069d5a01ad6f17ae7277eb46e714773b5802b5be651008df15e151eb810385d3 --offline-writes-frozen --recipient-keys-delivered --migration-mode strict --lean-checker /mnt/code/lp_cover_crypt/formal/lean/.lake/build/bin/lp_policy_check
+$ /usr/bin/python3 -B /mnt/code/lp_cover_crypt/tools/migration_control.py activate --tool /tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain --plan /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/correct.json --source /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/source --stage /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/correct-stage --public /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/accurate-matrix-strict-True/public --pointer /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/accurate-matrix-strict-True/active.json --receipt /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/accurate-matrix-strict-True/intent.json --approval a6fd6846824b1dadd679b93fe6307b4dd2f3bd09996a6bcaef11b9eb1702952b --expect-current 069d5a01ad6f17ae7277eb46e714773b5802b5be651008df15e151eb810385d3 --offline-writes-frozen --recipient-keys-delivered --migration-mode strict --lean-checker /mnt/code/lp_cover_crypt/formal/lean/.lake/build/bin/lp_policy_check
+cutover refused or interrupted: Command '['/tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain', 'verify-model', '/tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/correct.json', '/tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/source', '/tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/correct-stage', 'a6fd6846824b1dadd679b93fe6307b4dd2f3bd09996a6bcaef11b9eb1702952b']' returned non-zero exit status 2.; inspect pointer and recovery intent before retrying
+$ /usr/bin/python3 -B /mnt/code/lp_cover_crypt/tools/migration_control.py activate --tool /tmp/lp-rewrite-validation-msp9iiik/lp/target/release/examples/migrate_domain --plan /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/coupled.json --source /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/source --stage /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/coupled-stage --public /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/correlated-matrix-strict-True/public --pointer /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/correlated-matrix-strict-True/active.json --receipt /tmp/lp-rewrite-validation-msp9iiik/paired-hybridized-pooling/correlated-matrix-strict-True/intent.json --approval ca4c5bd6d1063fd25d61e9d1e15808760c28a00d50ebfd3fd04af6ba24673a91 --expect-current 069d5a01ad6f17ae7277eb46e714773b5802b5be651008df15e151eb810385d3 --offline-writes-frozen --recipient-keys-delivered --migration-mode strict --lean-checker /mnt/code/lp_cover_crypt/formal/lean/.lake/build/bin/lp_policy_check
+cutover refused or interrupted: Command '['/mnt/code/lp_cover_crypt/formal/lean/.lake/build/bin/lp_policy_check']' returned non-zero exit status 2.; inspect pointer and recovery intent before retrying

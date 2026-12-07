@@ -197,9 +197,26 @@ def rollback(pointer: Path, receipt: Path, approved_receipt: str) -> dict:
             "warning":"Only the local pointer was restored. Old authority can return; new-domain writes were not back-migrated."}
 
 
+def validate_lean_result(attestation: dict, approval: str, stage: str, pairs: int,
+                         kind: str = "lean") -> None:
+    if (kind not in ("lean", "reference")
+            or attestation.get("schema") != f"lp-{kind}-authorization-result-1"
+            or attestation.get("accepted") is not True
+            or attestation.get("binding_sha3_256") != approval
+            or attestation.get("stage_sha3_256") != stage
+            or attestation.get("checked_pairs") != pairs):
+        raise ValueError(f"{kind} authorization checker returned an invalid or stale result")
+
+
 def verify_stage(args) -> dict:
+    lean_checker = getattr(args, "lean_checker", None)
+    reference_checker = getattr(args, "reference_checker", None)
+    if lean_checker and reference_checker:
+        raise ValueError("select one authorization checker")
+    checker = lean_checker or reference_checker
+    checker_kind = "lean" if lean_checker else "reference"
     result = subprocess.run(
-        [str(args.tool.resolve()), "verify", str(args.plan.resolve()), str(args.source.resolve()),
+        [str(args.tool.resolve()), "verify-model" if checker else "verify", str(args.plan.resolve()), str(args.source.resolve()),
          str(args.stage.resolve()), args.approval],
         check=True, text=True, capture_output=True, timeout=120,
     )
@@ -211,6 +228,18 @@ def verify_stage(args) -> dict:
     seal_bytes = read_regular(args.stage / "stage.json")
     if digest(seal_bytes) != verified["stage_sha3_256"]:
         raise ValueError("stage changed since verification")
+    if checker:
+        evidence = verified.pop("lean_input")
+        if (evidence.get("binding_sha3_256") != args.approval
+                or evidence.get("stage_sha3_256") != verified["stage_sha3_256"]):
+            raise ValueError("checker input is not bound to this approval and stage")
+        encoded = encode(evidence)
+        checked = subprocess.run([str(checker.resolve())], input=encoded,
+                                 capture_output=True, check=True, timeout=120)
+        attestation = json.loads(checked.stdout)
+        validate_lean_result(attestation, args.approval, verified["stage_sha3_256"],
+                             len(verified["checks"]["authorization_decisions"]), checker_kind)
+        verified[f"{checker_kind}_authorization"] = {**attestation, "input_sha3_256":digest(encoded)}
     return verified
 
 
@@ -361,6 +390,11 @@ def main() -> None:
     activate.add_argument("--recipient-keys-delivered", action="store_true", required=True)
     activate.add_argument("--migration-mode", choices=("compatibility", "strict"),
                           help="Publish explicit dual-domain or LP-only admission; omitted retains the legacy single-pointer interface")
+    checkers = activate.add_mutually_exclusive_group()
+    checkers.add_argument("--lean-checker", type=Path,
+                          help="Require independent Lean authorization checking before public export and activation")
+    checkers.add_argument("--reference-checker", type=Path,
+                          help="Experimental unverified reference checker; never recorded as Lean verification")
     undo = commands.add_parser("rollback")
     for name in ("pointer", "receipt"):
         undo.add_argument(f"--{name}", type=Path, required=True)

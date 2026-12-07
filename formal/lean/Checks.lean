@@ -138,4 +138,35 @@ def executableChecks : List (String × Bool) :=
 example : executableChecks.all (fun c => c.2) = true := by decide
 #eval executableChecks
 
+namespace BoundBytes
+open Runtime
+
+def hierarchy : Fin 1 → Bool := fun _ => false
+def values : Fin 1 → List Value := fun _ => [.bottom, .concrete 1, .maximum]
+def entries : List (Wire.Entry 1) := [(0, (0, .concrete 1)), (127, (0, .maximum))]
+def grant : (domain hierarchy).Expr := .atom 0 (.concrete 1)
+def bottom : Wire.Right 1 := fun _ => .bottom
+def concrete : Wire.Right 1 := fun _ => .concrete 1
+def keys : List (List Nat × Wire.Right 1) := [([], bottom), ([0], concrete)]
+def ciphertexts : List (List Nat × Wire.Right 1) := [([0], concrete)]
+
+def cases : List (String × Bool) :=
+  [("composed_key_accept", BoundOutput.check hierarchy true values entries keys grant),
+   ("composed_ciphertext_accept", BoundOutput.check hierarchy false values entries ciphertexts grant),
+   ("composed_reject_alias", !BoundOutput.check hierarchy false values entries [([0], bottom)] grant),
+   ("composed_reject_missing", !BoundOutput.check hierarchy true values entries [([], bottom)] grant),
+   ("composed_reject_nonminimal", !BoundOutput.check hierarchy false values entries ciphertexts
+      (.disj grant .broadcast))]
+
+example : cases.all (fun c => c.2) = true := by decide +kernel
+
+theorem composed_nonvacuous : (domain hierarchy).SpecAuth grant grant := by
+  apply (BoundOutput.checked_authorization hierarchy values entries keys ciphertexts
+    grant grant (by decide) (by simp [Domain.RegisteredSource, grant, values])
+    (by decide +kernel) (by decide +kernel)).mp
+  exact ⟨[0], by decide, by decide⟩
+
+#eval cases
+end BoundBytes
+
 end LPCovercrypt.Checks

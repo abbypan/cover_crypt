@@ -121,6 +121,42 @@ impl Covercrypt {
         )
     }
 
+    /// Opt-in translation-validation hook. The callback must independently
+    /// validate the public source/structure and the complete encoded output.
+    /// Refusal occurs before key generation or MSK mutation. The accepted set is
+    /// moved directly into the core: there is no second compilation.
+    /// A callback that always accepts provides no validation guarantee.
+    pub fn generate_user_secret_key_checked<F>(
+        &self,
+        msk: &mut MasterSecretKey,
+        ap: &AccessPolicy,
+        check: F,
+    ) -> Result<UserSecretKey, Error>
+    where
+        F: FnOnce(&serde_json::Value) -> Result<(), Error>,
+    {
+        let rights = msk.access_structure.ap_to_usk_rights(ap)?;
+        check(&msk.access_structure.compilation_evidence(ap, &rights, true)?)?;
+        usk_keygen(&mut *self.rng.lock().expect("Mutex lock failed!"), msk, rights)
+    }
+
+    /// Validate the exact ciphertext compiler output before encapsulation.
+    /// The same immutable set is checked and passed to the core. The callback,
+    /// JSON/metadata bridge and byte decoder are trusted integration components.
+    pub fn encaps_checked<F>(
+        &self,
+        mpk: &MasterPublicKey,
+        ap: &AccessPolicy,
+        check: F,
+    ) -> Result<(Secret<SHARED_SECRET_LENGTH>, XEnc), Error>
+    where
+        F: FnOnce(&serde_json::Value) -> Result<(), Error>,
+    {
+        let rights = mpk.access_structure.ap_to_enc_rights(ap)?;
+        check(&mpk.access_structure.compilation_evidence(ap, &rights, false)?)?;
+        primitives::encaps(&mut *self.rng.lock().expect("Mutex lock failed!"), mpk, &rights)
+    }
+
     /// Refreshes the USK with respect to the given MSK.
     ///
     /// The USK is given all missing secrets since the first secret hold by the
@@ -224,5 +260,78 @@ impl<const KEY_LENGTH: usize, E: AE<KEY_LENGTH, Error = Error>> PkeAc<KEY_LENGTH
                 E::decrypt(&key, &ctx.1)
             })
             .transpose()
+    }
+}
+
+#[cfg(test)]
+mod checked_tests {
+    use super::*;
+    use crate::{EncryptionHint, QualifiedAttribute};
+    use cosmian_crypto_core::bytes_ser_de::Serializable;
+
+    fn fixture(hint: EncryptionHint) -> (Covercrypt, MasterSecretKey, MasterPublicKey) {
+        let cc = Covercrypt::default();
+        let (mut msk, _) = cc.setup().unwrap();
+        msk.access_structure.add_anarchy("DPT".into()).unwrap();
+        for v in ["DEV", "MKG"] {
+            msk.access_structure.add_attribute(QualifiedAttribute::new("DPT", v), hint, None).unwrap();
+        }
+        let mpk = cc.update_msk(&mut msk).unwrap();
+        (cc, msk, mpk)
+    }
+
+    #[test]
+    fn checked_issuance_refusal_is_before_msk_mutation() {
+        let (cc, mut msk, _) = fixture(EncryptionHint::Classic);
+        let before = msk.serialize().unwrap();
+        let mut calls = 0;
+        assert!(cc.generate_user_secret_key_checked(&mut msk, &AccessPolicy::parse("DPT::DEV").unwrap(), |e| {
+            calls += 1;
+            assert_eq!(e["role"], "key");
+            Err(Error::OperationNotPermitted("test refusal".into()))
+        }).is_err());
+        assert_eq!(calls, 1);
+        assert_eq!(*before, *msk.serialize().unwrap());
+    }
+
+    #[test]
+    fn checked_compilation_validates_before_callback() {
+        let (cc, mut msk, mpk) = fixture(EncryptionHint::Classic);
+        let ap = AccessPolicy::parse("DPT::DEV || (DPT::DEV && DPT::MKG)").unwrap();
+        assert!(cc.generate_user_secret_key_checked(&mut msk, &ap, |_| panic!("invalid source reached callback")).is_err());
+        assert!(cc.encaps_checked(&mpk, &ap, |_| panic!("invalid source reached callback")).is_err());
+    }
+
+    #[test]
+    fn checked_compilation_passes_actual_sets_to_core() {
+        for hint in [EncryptionHint::Classic, EncryptionHint::Hybridized] {
+            let (cc, mut msk, mpk) = fixture(hint);
+            for source in ["DPT::DEV", "DPT::$", "DPT::DEV || *", "*"] {
+                let ap = AccessPolicy::parse(source).unwrap();
+                let mut y = msk.access_structure.ap_to_usk_rights(&ap).unwrap().iter()
+                    .map(|r| r.to_vec()).collect::<Vec<_>>();
+                y.sort();
+                let mut x = mpk.access_structure.ap_to_enc_rights(&ap).unwrap().iter()
+                    .map(|r| r.to_vec()).collect::<Vec<_>>();
+                x.sort();
+                let mut calls = 0;
+                let usk = cc.generate_user_secret_key_checked(&mut msk, &ap, |e| {
+                    calls += 1;
+                    assert_eq!(e["encoded_rights"], serde_json::json!(y));
+                    Ok(())
+                }).unwrap();
+                let (s, enc) = cc.encaps_checked(&mpk, &ap, |e| {
+                    calls += 1;
+                    assert_eq!(e["role"], "ciphertext");
+                    assert_eq!(e["encoded_rights"], serde_json::json!(x));
+                    Ok(())
+                }).unwrap();
+                assert_eq!(calls, 2);
+                #[cfg(feature = "test-utils")]
+                assert_eq!(usk.count(), y.len());
+                assert_eq!(enc.count(), x.len());
+                assert_eq!(*cc.decaps(&usk, &enc).unwrap().unwrap(), *s);
+            }
+        }
     }
 }

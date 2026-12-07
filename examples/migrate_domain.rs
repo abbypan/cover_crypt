@@ -646,6 +646,71 @@ fn verify(p: &Prepared, target: &Path, approved: &str) -> Result<Value> {
         "binding_sha3_256":p.binding,"checks":checks}),
     )
 }
+
+// Preserve the parsed tree rather than exporting normalized compiler clauses.
+// This adapter resolves names for an independent, executable Lean specification.
+fn resolved_policy(plan: &Plan, source: &str) -> Result<Value> {
+    fn resolve(plan: &Plan, p: &AccessPolicy) -> Result<Value> {
+        Ok(match p {
+            AccessPolicy::Broadcast => json!({"op":"broadcast"}),
+            AccessPolicy::Term(a) => {
+                let d = plan.dimensions.iter().position(|d| d.name == a.dimension)
+                    .ok_or("unresolved model dimension")?;
+                let dimension = &plan.dimensions[d];
+                let value = if a.name == "$" { dimension.attributes.len() + 1 } else {
+                    dimension.attributes.iter().position(|v| v == &a.name)
+                        .ok_or("unresolved model attribute")? + 1
+                };
+                json!({"op":"atom","dimension":d,"value":value})
+            }
+            AccessPolicy::Conjunction(a,b) => json!({"op":"and",
+                "left":resolve(plan,a)?,"right":resolve(plan,b)?}),
+            AccessPolicy::Disjunction(a,b) => json!({"op":"or",
+                "left":resolve(plan,a)?,"right":resolve(plan,b)?}),
+        })
+    }
+    resolve(plan, &policy(source)?)
+}
+
+fn verify_model(p: &Prepared, target: &Path, approved: &str) -> Result<Value> {
+    let mut verified = verify(p, target, approved)?;
+    let users = p.plan.users.iter().map(|u| Ok(json!({"id":u.id,
+        "issued":u.target_policy.is_some(),
+        "policy":resolved_policy(&p.plan,u.target_policy.as_deref().unwrap_or("*"))?})))
+        .collect::<Result<Vec<_>>>()?;
+    let objects = p.plan.documents.iter().map(|d| Ok(json!({"id":d.id,
+        "policy":resolved_policy(&p.plan,&d.target_policy)?})))
+        .collect::<Result<Vec<_>>>()?;
+    let observed_rows = verified["checks"]["authorization_decisions"].as_array()
+        .ok_or("missing observed matrix")?;
+    let mut target_rows = vec![];
+    let mut old_rows = vec![];
+    let mut observed = vec![];
+    for u in &p.plan.users {
+        let mut targets = vec![];
+        let mut old = vec![];
+        let mut actual = vec![];
+        for d in &p.plan.documents {
+            targets.push(d.allowed_users.contains(&u.id));
+            let prior = p.decisions.iter().find(|r| r["user"] == u.id && r["document"] == d.id)
+                .ok_or("incomplete old matrix")?;
+            old.push(prior["old_accepts"].as_bool().ok_or("invalid old decision")?);
+            let checked = observed_rows.iter().find(|r| r["user"] == u.id && r["document"] == d.id)
+                .ok_or("incomplete observed matrix")?;
+            actual.push(checked["accepted"].as_bool().ok_or("invalid observed decision")?);
+        }
+        target_rows.push(targets);
+        old_rows.push(old);
+        observed.push(actual);
+    }
+    verified["lean_input"] = json!({"schema":"lp-lean-authorization-input-1",
+        "binding_sha3_256":p.binding,"stage_sha3_256":verified["stage_sha3_256"],
+        "dimensions":p.plan.dimensions.iter().map(|d| json!({
+            "hierarchy":d.kind=="hierarchy","attributes":d.attributes.len()})).collect::<Vec<_>>(),
+        "users":users,"objects":objects,"target":target_rows,"old":old_rows,
+        "observed":observed,"relation":p.relation["contract"]});
+    Ok(verified)
+}
 fn fixture_plaintext(id: &str, size: Option<usize>) -> Result<Zeroizing<Vec<u8>>> {
     if let Some(size) = size {
         require(
@@ -735,7 +800,11 @@ fn main() {
                 let p = prepare(Path::new(&args[1]),Path::new(&args[2]))?;
                 verify(&p,Path::new(&args[3]),&args[4])
             }
-            _ => Err("usage: migrate_domain inspect PLAN SOURCE | stage PLAN SOURCE NEW_STAGE APPROVAL [--fail-after N] | verify PLAN SOURCE STAGE APPROVAL | probe KEY CIPHERTEXT | fixture PLAN NEW_SOURCE [--payload-bytes N] (stock binary only)".into()),
+            Some("verify-model") if args.len()==5 => {
+                let p = prepare(Path::new(&args[1]),Path::new(&args[2]))?;
+                verify_model(&p,Path::new(&args[3]),&args[4])
+            }
+            _ => Err("usage: migrate_domain inspect PLAN SOURCE | stage PLAN SOURCE NEW_STAGE APPROVAL [--fail-after N] | verify[-model] PLAN SOURCE STAGE APPROVAL | probe KEY CIPHERTEXT | fixture PLAN NEW_SOURCE [--payload-bytes N] (stock binary only)".into()),
         }
     })();
     match result {

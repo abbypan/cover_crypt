@@ -1,0 +1,1440 @@
+{
+  "schema": "lp-output-semantic-faults-1",
+  "completed_utc": "2026-12-07T06:40:27.875890+00:00",
+  "base_revision": "2025a737edebe724b95b24b51d909779da9abad4",
+  "rows": [
+    {
+      "mode": "classic",
+      "fault": "broadcast-fold",
+      "source_pair": {
+        "key": "DPT::DEV || *",
+        "ciphertext": "DPT::DEV"
+      },
+      "source_permits": true,
+      "output_delta": {
+        "added": [],
+        "removed": [
+          [
+            4
+          ]
+        ]
+      },
+      "original_key_output": {
+        "schema": "lp-compiled-output-1",
+        "role": "key",
+        "dimensions": [
+          {
+            "name": "DPT",
+            "hierarchy": false,
+            "attributes": 2,
+            "attribute_ids": [
+              4,
+              5,
+              3
+            ]
+          },
+          {
+            "name": "SEC",
+            "hierarchy": true,
+            "attributes": 2,
+            "attribute_ids": [
+              1,
+              2,
+              0
+            ]
+          }
+        ],
+        "policy": {
+          "op": "or",
+          "left": {
+            "op": "atom",
+            "dimension": 0,
+            "value": 1
+          },
+          "right": {
+            "op": "broadcast"
+          }
+        },
+        "encoded_rights": [
+          [],
+          [
+            4
+          ]
+        ]
+      },
+      "mutant_key_output": {
+        "schema": "lp-compiled-output-1",
+        "role": "key",
+        "dimensions": [
+          {
+            "name": "DPT",
+            "hierarchy": false,
+            "attributes": 2,
+            "attribute_ids": [
+              4,
+              5,
+              3
+            ]
+          },
+          {
+            "name": "SEC",
+            "hierarchy": true,
+            "attributes": 2,
+            "attribute_ids": [
+              1,
+              2,
+              0
+            ]
+          }
+        ],
+        "policy": {
+          "op": "or",
+          "left": {
+            "op": "atom",
+            "dimension": 0,
+            "value": 1
+          },
+          "right": {
+            "op": "broadcast"
+          }
+        },
+        "encoded_rights": [
+          []
+        ]
+      },
+      "ciphertext_output": {
+        "schema": "lp-compiled-output-1",
+        "role": "ciphertext",
+        "dimensions": [
+          {
+            "name": "DPT",
+            "hierarchy": false,
+            "attributes": 2,
+            "attribute_ids": [
+              4,
+              5,
+              3
+            ]
+          },
+          {
+            "name": "SEC",
+            "hierarchy": true,
+            "attributes": 2,
+            "attribute_ids": [
+              1,
+              2,
+              0
+            ]
+          }
+        ],
+        "policy": {
+          "op": "atom",
+          "dimension": 0,
+          "value": 1
+        },
+        "encoded_rights": [
+          [
+            4
+          ]
+        ]
+      },
+      "original_checked": {
+        "pair": {
+          "key": "DPT::DEV || *",
+          "ciphertext": "DPT::DEV"
+        },
+        "issued": true,
+        "encapsulated": true,
+        "decrypts": true,
+        "attestations": [
+          {
+            "accepted": true,
+            "checked_rights": 2,
+            "request_id": "4ff8546957f7d26b2fed2bdfa5abaf3a6877c35a627603262eda925d5149dd88",
+            "role": "key",
+            "schema": "lp-compiled-output-result-1",
+            "universe_rights": 16
+          },
+          {
+            "accepted": true,
+            "checked_rights": 1,
+            "request_id": "0997978394ce4f9a8147591accc6d5460837583e81931bb3b31af01bdb999fde",
+            "role": "ciphertext",
+            "schema": "lp-compiled-output-result-1",
+            "universe_rights": 16
+          }
+        ]
+      },
+      "mutant_unchecked": {
+        "pair": {
+          "key": "DPT::DEV || *",
+          "ciphertext": "DPT::DEV"
+        },
+        "issued": true,
+        "encapsulated": true,
+        "decrypts": false,
+        "attestations": []
+      },
+      "mutant_checked": {
+        "pair": {
+          "key": "DPT::DEV || *",
+          "ciphertext": "DPT::DEV"
+        },
+        "issued": false,
+        "msk_unchanged": true,
+        "error": "Operation not permitted: output checker rejected or returned a stale result"
+      },
+      "unaffected_control": {
+        "pair": {
+          "key": "SEC::MED",
+          "ciphertext": "SEC::LOW"
+        },
+        "issued": true,
+        "encapsulated": true,
+        "decrypts": true,
+        "attestations": [
+          {
+            "accepted": true,
+            "checked_rights": 3,
+            "request_id": "bed2182ca899171aa007043a0133a9c612c020da9ca60f4483150fdf143f8f8f",
+            "role": "key",
+            "schema": "lp-compiled-output-result-1",
+            "universe_rights": 16
+          },
+          {
+            "accepted": true,
+            "checked_rights": 1,
+            "request_id": "dd3c916b9e5614fb5a613573a4a78f7264ce3755be9399e103cc014361b47d70",
+            "role": "ciphertext",
+            "schema": "lp-compiled-output-result-1",
+            "universe_rights": 16
+          }
+        ]
+      }
+    },
+    {
+      "mode": "classic",
+      "fault": "absorption",
+      "source_pair": {
+        "key": "DPT::DEV || (DPT::DEV && SEC::MED)",
+        "ciphertext": "SEC::LOW"
+      },
+      "source_permits": true,
+      "output_delta": {
+        "added": [],
+        "removed": [
+          [
+            1
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2
+          ],
+          [
+            2,
+            4
+          ]
+        ]
+      },
+      "original_key_output": {
+        "schema": "lp-compiled-output-1",
+        "role": "key",
+        "dimensions": [
+          {
+            "name": "DPT",
+            "hierarchy": false,
+            "attributes": 2,
+            "attribute_ids": [
+              4,
+              5,
+              3
+            ]
+          },
+          {
+            "name": "SEC",
+            "hierarchy": true,
+            "attributes": 2,
+            "attribute_ids": [
+              1,
+              2,
+              0
+            ]
+          }
+        ],
+        "policy": {
+          "op": "or",
+          "left": {
+            "op": "atom",
+            "dimension": 0,
+            "value": 1
+          },
+          "right": {
+            "op": "and",
+            "left": {
+              "op": "atom",
+              "dimension": 0,
+              "value": 1
+            },
+            "right": {
+              "op": "atom",
+              "dimension": 1,
+              "value": 2
+            }
+          }
+        },
+        "encoded_rights": [
+          [],
+          [
+            1
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            4
+          ]
+        ]
+      },
+      "mutant_key_output": {
+        "schema": "lp-compiled-output-1",
+        "role": "key",
+        "dimensions": [
+          {
+            "name": "DPT",
+            "hierarchy": false,
+            "attributes": 2,
+            "attribute_ids": [
+              4,
+              5,
+              3
+            ]
+          },
+          {
+            "name": "SEC",
+            "hierarchy": true,
+            "attributes": 2,
+            "attribute_ids": [
+              1,
+              2,
+              0
+            ]
+          }
+        ],
+        "policy": {
+          "op": "or",
+          "left": {
+            "op": "atom",
+            "dimension": 0,
+            "value": 1
+          },
+          "right": {
+            "op": "and",
+            "left": {
+              "op": "atom",
+              "dimension": 0,
+              "value": 1
+            },
+            "right": {
+              "op": "atom",
+              "dimension": 1,
+              "value": 2
+            }
+          }
+        },
+        "encoded_rights": [
+          [],
+          [
+            4
+          ]
+        ]
+      },
+      "ciphertext_output": {
+        "schema": "lp-compiled-output-1",
+        "role": "ciphertext",
+        "dimensions": [
+          {
+            "name": "DPT",
+            "hierarchy": false,
+            "attributes": 2,
+            "attribute_ids": [
+              4,
+              5,
+              3
+            ]
+          },
+          {
+            "name": "SEC",
+            "hierarchy": true,
+            "attributes": 2,
+            "attribute_ids": [
+              1,
+              2,
+              0
+            ]
+          }
+        ],
+        "policy": {
+          "op": "atom",
+          "dimension": 1,
+          "value": 1
+        },
+        "encoded_rights": [
+          [
+            1
+          ]
+        ]
+      },
+      "original_checked": {
+        "pair": {
+          "key": "DPT::DEV || (DPT::DEV && SEC::MED)",
+          "ciphertext": "SEC::LOW"
+        },
+        "issued": true,
+        "encapsulated": true,
+        "decrypts": true,
+        "attestations": [
+          {
+            "accepted": true,
+            "checked_rights": 6,
+            "request_id": "c145d57f16b276f627a14bf1c663d63cbf9397859fe13c8e17607bcbe8332e28",
+            "role": "key",
+            "schema": "lp-compiled-output-result-1",
+            "universe_rights": 16
+          },
+          {
+            "accepted": true,
+            "checked_rights": 1,
+            "request_id": "dd3c916b9e5614fb5a613573a4a78f7264ce3755be9399e103cc014361b47d70",
+            "role": "ciphertext",
+            "schema": "lp-compiled-output-result-1",
+            "universe_rights": 16
+          }
+        ]
+      },
+      "mutant_unchecked": {
+        "pair": {
+          "key": "DPT::DEV || (DPT::DEV && SEC::MED)",
+          "ciphertext": "SEC::LOW"
+        },
+        "issued": true,
+        "encapsulated": true,
+        "decrypts": false,
+        "attestations": []
+      },
+      "mutant_checked": {
+        "pair": {
+          "key": "DPT::DEV || (DPT::DEV && SEC::MED)",
+          "ciphertext": "SEC::LOW"
+        },
+        "issued": false,
+        "msk_unchanged": true,
+        "error": "Operation not permitted: output checker rejected or returned a stale result"
+      },
+      "unaffected_control": {
+        "pair": {
+          "key": "SEC::MED",
+          "ciphertext": "SEC::LOW"
+        },
+        "issued": true,
+        "encapsulated": true,
+        "decrypts": true,
+        "attestations": [
+          {
+            "accepted": true,
+            "checked_rights": 3,
+            "request_id": "bed2182ca899171aa007043a0133a9c612c020da9ca60f4483150fdf143f8f8f",
+            "role": "key",
+            "schema": "lp-compiled-output-result-1",
+            "universe_rights": 16
+          },
+          {
+            "accepted": true,
+            "checked_rights": 1,
+            "request_id": "dd3c916b9e5614fb5a613573a4a78f7264ce3755be9399e103cc014361b47d70",
+            "role": "ciphertext",
+            "schema": "lp-compiled-output-result-1",
+            "universe_rights": 16
+          }
+        ]
+      }
+    },
+    {
+      "mode": "classic",
+      "fault": "pooling",
+      "source_pair": {
+        "key": "DPT::DEV || SEC::MED",
+        "ciphertext": "DPT::DEV && SEC::LOW"
+      },
+      "source_permits": false,
+      "output_delta": {
+        "added": [
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "removed": []
+      },
+      "original_key_output": {
+        "schema": "lp-compiled-output-1",
+        "role": "key",
+        "dimensions": [
+          {
+            "name": "DPT",
+            "hierarchy": false,
+            "attributes": 2,
+            "attribute_ids": [
+              4,
+              5,
+              3
+            ]
+          },
+          {
+            "name": "SEC",
+            "hierarchy": true,
+            "attributes": 2,
+            "attribute_ids": [
+              1,
+              2,
+              0
+            ]
+          }
+        ],
+        "policy": {
+          "op": "or",
+          "left": {
+            "op": "atom",
+            "dimension": 0,
+            "value": 1
+          },
+          "right": {
+            "op": "atom",
+            "dimension": 1,
+            "value": 2
+          }
+        },
+        "encoded_rights": [
+          [],
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            4
+          ]
+        ]
+      },
+      "mutant_key_output": {
+        "schema": "lp-compiled-output-1",
+        "role": "key",
+        "dimensions": [
+          {
+            "name": "DPT",
+            "hierarchy": false,
+            "attributes": 2,
+            "attribute_ids": [
+              4,
+              5,
+              3
+            ]
+          },
+          {
+            "name": "SEC",
+            "hierarchy": true,
+            "attributes": 2,
+            "attribute_ids": [
+              1,
+              2,
+              0
+            ]
+          }
+        ],
+        "policy": {
+          "op": "or",
+          "left": {
+            "op": "atom",
+            "dimension": 0,
+            "value": 1
+          },
+          "right": {
+            "op": "atom",
+            "dimension": 1,
+            "value": 2
+          }
+        },
+        "encoded_rights": [
+          [],
+          [
+            1
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            4
+          ]
+        ]
+      },
+      "ciphertext_output": {
+        "schema": "lp-compiled-output-1",
+        "role": "ciphertext",
+        "dimensions": [
+          {
+            "name": "DPT",
+            "hierarchy": false,
+            "attributes": 2,
+            "attribute_ids": [
+              4,
+              5,
+              3
+            ]
+          },
+          {
+            "name": "SEC",
+            "hierarchy": true,
+            "attributes": 2,
+            "attribute_ids": [
+              1,
+              2,
+              0
+            ]
+          }
+        ],
+        "policy": {
+          "op": "and",
+          "left": {
+            "op": "atom",
+            "dimension": 0,
+            "value": 1
+          },
+          "right": {
+            "op": "atom",
+            "dimension": 1,
+            "value": 1
+          }
+        },
+        "encoded_rights": [
+          [
+            1,
+            4
+          ]
+        ]
+      },
+      "original_checked": {
+        "pair": {
+          "key": "DPT::DEV || SEC::MED",
+          "ciphertext": "DPT::DEV && SEC::LOW"
+        },
+        "issued": true,
+        "encapsulated": true,
+        "decrypts": false,
+        "attestations": [
+          {
+            "accepted": true,
+            "checked_rights": 4,
+            "request_id": "d28a11b43a5e68672c97d4decbad2d10b30e36d69f26d3c968ecaf52b84b1a0e",
+            "role": "key",
+            "schema": "lp-compiled-output-result-1",
+            "universe_rights": 16
+          },
+          {
+            "accepted": true,
+            "checked_rights": 1,
+            "request_id": "48808ee5e3acc11bd3cb253681812f1b76a7477bfc223ef73a519d3d3c0a4f6e",
+            "role": "ciphertext",
+            "schema": "lp-compiled-output-result-1",
+            "universe_rights": 16
+          }
+        ]
+      },
+      "mutant_unchecked": {
+        "pair": {
+          "key": "DPT::DEV || SEC::MED",
+          "ciphertext": "DPT::DEV && SEC::LOW"
+        },
+        "issued": true,
+        "encapsulated": true,
+        "decrypts": true,
+        "attestations": []
+      },
+      "mutant_checked": {
+        "pair": {
+          "key": "DPT::DEV || SEC::MED",
+          "ciphertext": "DPT::DEV && SEC::LOW"
+        },
+        "issued": false,
+        "msk_unchanged": true,
+        "error": "Operation not permitted: output checker rejected or returned a stale result"
+      },
+      "unaffected_control": {
+        "pair": {
+          "key": "SEC::MED",
+          "ciphertext": "SEC::LOW"
+        },
+        "issued": true,
+        "encapsulated": true,
+        "decrypts": true,
+        "attestations": [
+          {
+            "accepted": true,
+            "checked_rights": 3,
+            "request_id": "bed2182ca899171aa007043a0133a9c612c020da9ca60f4483150fdf143f8f8f",
+            "role": "key",
+            "schema": "lp-compiled-output-result-1",
+            "universe_rights": 16
+          },
+          {
+            "accepted": true,
+            "checked_rights": 1,
+            "request_id": "dd3c916b9e5614fb5a613573a4a78f7264ce3755be9399e103cc014361b47d70",
+            "role": "ciphertext",
+            "schema": "lp-compiled-output-result-1",
+            "universe_rights": 16
+          }
+        ]
+      }
+    },
+    {
+      "mode": "hybridized",
+      "fault": "broadcast-fold",
+      "source_pair": {
+        "key": "DPT::DEV || *",
+        "ciphertext": "DPT::DEV"
+      },
+      "source_permits": true,
+      "output_delta": {
+        "added": [],
+        "removed": [
+          [
+            4
+          ]
+        ]
+      },
+      "original_key_output": {
+        "schema": "lp-compiled-output-1",
+        "role": "key",
+        "dimensions": [
+          {
+            "name": "DPT",
+            "hierarchy": false,
+            "attributes": 2,
+            "attribute_ids": [
+              4,
+              5,
+              3
+            ]
+          },
+          {
+            "name": "SEC",
+            "hierarchy": true,
+            "attributes": 2,
+            "attribute_ids": [
+              1,
+              2,
+              0
+            ]
+          }
+        ],
+        "policy": {
+          "op": "or",
+          "left": {
+            "op": "atom",
+            "dimension": 0,
+            "value": 1
+          },
+          "right": {
+            "op": "broadcast"
+          }
+        },
+        "encoded_rights": [
+          [],
+          [
+            4
+          ]
+        ]
+      },
+      "mutant_key_output": {
+        "schema": "lp-compiled-output-1",
+        "role": "key",
+        "dimensions": [
+          {
+            "name": "DPT",
+            "hierarchy": false,
+            "attributes": 2,
+            "attribute_ids": [
+              4,
+              5,
+              3
+            ]
+          },
+          {
+            "name": "SEC",
+            "hierarchy": true,
+            "attributes": 2,
+            "attribute_ids": [
+              1,
+              2,
+              0
+            ]
+          }
+        ],
+        "policy": {
+          "op": "or",
+          "left": {
+            "op": "atom",
+            "dimension": 0,
+            "value": 1
+          },
+          "right": {
+            "op": "broadcast"
+          }
+        },
+        "encoded_rights": [
+          []
+        ]
+      },
+      "ciphertext_output": {
+        "schema": "lp-compiled-output-1",
+        "role": "ciphertext",
+        "dimensions": [
+          {
+            "name": "DPT",
+            "hierarchy": false,
+            "attributes": 2,
+            "attribute_ids": [
+              4,
+              5,
+              3
+            ]
+          },
+          {
+            "name": "SEC",
+            "hierarchy": true,
+            "attributes": 2,
+            "attribute_ids": [
+              1,
+              2,
+              0
+            ]
+          }
+        ],
+        "policy": {
+          "op": "atom",
+          "dimension": 0,
+          "value": 1
+        },
+        "encoded_rights": [
+          [
+            4
+          ]
+        ]
+      },
+      "original_checked": {
+        "pair": {
+          "key": "DPT::DEV || *",
+          "ciphertext": "DPT::DEV"
+        },
+        "issued": true,
+        "encapsulated": true,
+        "decrypts": true,
+        "attestations": [
+          {
+            "accepted": true,
+            "checked_rights": 2,
+            "request_id": "4ff8546957f7d26b2fed2bdfa5abaf3a6877c35a627603262eda925d5149dd88",
+            "role": "key",
+            "schema": "lp-compiled-output-result-1",
+            "universe_rights": 16
+          },
+          {
+            "accepted": true,
+            "checked_rights": 1,
+            "request_id": "0997978394ce4f9a8147591accc6d5460837583e81931bb3b31af01bdb999fde",
+            "role": "ciphertext",
+            "schema": "lp-compiled-output-result-1",
+            "universe_rights": 16
+          }
+        ]
+      },
+      "mutant_unchecked": {
+        "pair": {
+          "key": "DPT::DEV || *",
+          "ciphertext": "DPT::DEV"
+        },
+        "issued": true,
+        "encapsulated": true,
+        "decrypts": false,
+        "attestations": []
+      },
+      "mutant_checked": {
+        "pair": {
+          "key": "DPT::DEV || *",
+          "ciphertext": "DPT::DEV"
+        },
+        "issued": false,
+        "msk_unchanged": true,
+        "error": "Operation not permitted: output checker rejected or returned a stale result"
+      },
+      "unaffected_control": {
+        "pair": {
+          "key": "SEC::MED",
+          "ciphertext": "SEC::LOW"
+        },
+        "issued": true,
+        "encapsulated": true,
+        "decrypts": true,
+        "attestations": [
+          {
+            "accepted": true,
+            "checked_rights": 3,
+            "request_id": "bed2182ca899171aa007043a0133a9c612c020da9ca60f4483150fdf143f8f8f",
+            "role": "key",
+            "schema": "lp-compiled-output-result-1",
+            "universe_rights": 16
+          },
+          {
+            "accepted": true,
+            "checked_rights": 1,
+            "request_id": "dd3c916b9e5614fb5a613573a4a78f7264ce3755be9399e103cc014361b47d70",
+            "role": "ciphertext",
+            "schema": "lp-compiled-output-result-1",
+            "universe_rights": 16
+          }
+        ]
+      }
+    },
+    {
+      "mode": "hybridized",
+      "fault": "absorption",
+      "source_pair": {
+        "key": "DPT::DEV || (DPT::DEV && SEC::MED)",
+        "ciphertext": "SEC::LOW"
+      },
+      "source_permits": true,
+      "output_delta": {
+        "added": [],
+        "removed": [
+          [
+            1
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2
+          ],
+          [
+            2,
+            4
+          ]
+        ]
+      },
+      "original_key_output": {
+        "schema": "lp-compiled-output-1",
+        "role": "key",
+        "dimensions": [
+          {
+            "name": "DPT",
+            "hierarchy": false,
+            "attributes": 2,
+            "attribute_ids": [
+              4,
+              5,
+              3
+            ]
+          },
+          {
+            "name": "SEC",
+            "hierarchy": true,
+            "attributes": 2,
+            "attribute_ids": [
+              1,
+              2,
+              0
+            ]
+          }
+        ],
+        "policy": {
+          "op": "or",
+          "left": {
+            "op": "atom",
+            "dimension": 0,
+            "value": 1
+          },
+          "right": {
+            "op": "and",
+            "left": {
+              "op": "atom",
+              "dimension": 0,
+              "value": 1
+            },
+            "right": {
+              "op": "atom",
+              "dimension": 1,
+              "value": 2
+            }
+          }
+        },
+        "encoded_rights": [
+          [],
+          [
+            1
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            4
+          ]
+        ]
+      },
+      "mutant_key_output": {
+        "schema": "lp-compiled-output-1",
+        "role": "key",
+        "dimensions": [
+          {
+            "name": "DPT",
+            "hierarchy": false,
+            "attributes": 2,
+            "attribute_ids": [
+              4,
+              5,
+              3
+            ]
+          },
+          {
+            "name": "SEC",
+            "hierarchy": true,
+            "attributes": 2,
+            "attribute_ids": [
+              1,
+              2,
+              0
+            ]
+          }
+        ],
+        "policy": {
+          "op": "or",
+          "left": {
+            "op": "atom",
+            "dimension": 0,
+            "value": 1
+          },
+          "right": {
+            "op": "and",
+            "left": {
+              "op": "atom",
+              "dimension": 0,
+              "value": 1
+            },
+            "right": {
+              "op": "atom",
+              "dimension": 1,
+              "value": 2
+            }
+          }
+        },
+        "encoded_rights": [
+          [],
+          [
+            4
+          ]
+        ]
+      },
+      "ciphertext_output": {
+        "schema": "lp-compiled-output-1",
+        "role": "ciphertext",
+        "dimensions": [
+          {
+            "name": "DPT",
+            "hierarchy": false,
+            "attributes": 2,
+            "attribute_ids": [
+              4,
+              5,
+              3
+            ]
+          },
+          {
+            "name": "SEC",
+            "hierarchy": true,
+            "attributes": 2,
+            "attribute_ids": [
+              1,
+              2,
+              0
+            ]
+          }
+        ],
+        "policy": {
+          "op": "atom",
+          "dimension": 1,
+          "value": 1
+        },
+        "encoded_rights": [
+          [
+            1
+          ]
+        ]
+      },
+      "original_checked": {
+        "pair": {
+          "key": "DPT::DEV || (DPT::DEV && SEC::MED)",
+          "ciphertext": "SEC::LOW"
+        },
+        "issued": true,
+        "encapsulated": true,
+        "decrypts": true,
+        "attestations": [
+          {
+            "accepted": true,
+            "checked_rights": 6,
+            "request_id": "c145d57f16b276f627a14bf1c663d63cbf9397859fe13c8e17607bcbe8332e28",
+            "role": "key",
+            "schema": "lp-compiled-output-result-1",
+            "universe_rights": 16
+          },
+          {
+            "accepted": true,
+            "checked_rights": 1,
+            "request_id": "dd3c916b9e5614fb5a613573a4a78f7264ce3755be9399e103cc014361b47d70",
+            "role": "ciphertext",
+            "schema": "lp-compiled-output-result-1",
+            "universe_rights": 16
+          }
+        ]
+      },
+      "mutant_unchecked": {
+        "pair": {
+          "key": "DPT::DEV || (DPT::DEV && SEC::MED)",
+          "ciphertext": "SEC::LOW"
+        },
+        "issued": true,
+        "encapsulated": true,
+        "decrypts": false,
+        "attestations": []
+      },
+      "mutant_checked": {
+        "pair": {
+          "key": "DPT::DEV || (DPT::DEV && SEC::MED)",
+          "ciphertext": "SEC::LOW"
+        },
+        "issued": false,
+        "msk_unchanged": true,
+        "error": "Operation not permitted: output checker rejected or returned a stale result"
+      },
+      "unaffected_control": {
+        "pair": {
+          "key": "SEC::MED",
+          "ciphertext": "SEC::LOW"
+        },
+        "issued": true,
+        "encapsulated": true,
+        "decrypts": true,
+        "attestations": [
+          {
+            "accepted": true,
+            "checked_rights": 3,
+            "request_id": "bed2182ca899171aa007043a0133a9c612c020da9ca60f4483150fdf143f8f8f",
+            "role": "key",
+            "schema": "lp-compiled-output-result-1",
+            "universe_rights": 16
+          },
+          {
+            "accepted": true,
+            "checked_rights": 1,
+            "request_id": "dd3c916b9e5614fb5a613573a4a78f7264ce3755be9399e103cc014361b47d70",
+            "role": "ciphertext",
+            "schema": "lp-compiled-output-result-1",
+            "universe_rights": 16
+          }
+        ]
+      }
+    },
+    {
+      "mode": "hybridized",
+      "fault": "pooling",
+      "source_pair": {
+        "key": "DPT::DEV || SEC::MED",
+        "ciphertext": "DPT::DEV && SEC::LOW"
+      },
+      "source_permits": false,
+      "output_delta": {
+        "added": [
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "removed": []
+      },
+      "original_key_output": {
+        "schema": "lp-compiled-output-1",
+        "role": "key",
+        "dimensions": [
+          {
+            "name": "DPT",
+            "hierarchy": false,
+            "attributes": 2,
+            "attribute_ids": [
+              4,
+              5,
+              3
+            ]
+          },
+          {
+            "name": "SEC",
+            "hierarchy": true,
+            "attributes": 2,
+            "attribute_ids": [
+              1,
+              2,
+              0
+            ]
+          }
+        ],
+        "policy": {
+          "op": "or",
+          "left": {
+            "op": "atom",
+            "dimension": 0,
+            "value": 1
+          },
+          "right": {
+            "op": "atom",
+            "dimension": 1,
+            "value": 2
+          }
+        },
+        "encoded_rights": [
+          [],
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            4
+          ]
+        ]
+      },
+      "mutant_key_output": {
+        "schema": "lp-compiled-output-1",
+        "role": "key",
+        "dimensions": [
+          {
+            "name": "DPT",
+            "hierarchy": false,
+            "attributes": 2,
+            "attribute_ids": [
+              4,
+              5,
+              3
+            ]
+          },
+          {
+            "name": "SEC",
+            "hierarchy": true,
+            "attributes": 2,
+            "attribute_ids": [
+              1,
+              2,
+              0
+            ]
+          }
+        ],
+        "policy": {
+          "op": "or",
+          "left": {
+            "op": "atom",
+            "dimension": 0,
+            "value": 1
+          },
+          "right": {
+            "op": "atom",
+            "dimension": 1,
+            "value": 2
+          }
+        },
+        "encoded_rights": [
+          [],
+          [
+            1
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            4
+          ]
+        ]
+      },
+      "ciphertext_output": {
+        "schema": "lp-compiled-output-1",
+        "role": "ciphertext",
+        "dimensions": [
+          {
+            "name": "DPT",
+            "hierarchy": false,
+            "attributes": 2,
+            "attribute_ids": [
+              4,
+              5,
+              3
+            ]
+          },
+          {
+            "name": "SEC",
+            "hierarchy": true,
+            "attributes": 2,
+            "attribute_ids": [
+              1,
+              2,
+              0
+            ]
+          }
+        ],
+        "policy": {
+          "op": "and",
+          "left": {
+            "op": "atom",
+            "dimension": 0,
+            "value": 1
+          },
+          "right": {
+            "op": "atom",
+            "dimension": 1,
+            "value": 1
+          }
+        },
+        "encoded_rights": [
+          [
+            1,
+            4
+          ]
+        ]
+      },
+      "original_checked": {
+        "pair": {
+          "key": "DPT::DEV || SEC::MED",
+          "ciphertext": "DPT::DEV && SEC::LOW"
+        },
+        "issued": true,
+        "encapsulated": true,
+        "decrypts": false,
+        "attestations": [
+          {
+            "accepted": true,
+            "checked_rights": 4,
+            "request_id": "d28a11b43a5e68672c97d4decbad2d10b30e36d69f26d3c968ecaf52b84b1a0e",
+            "role": "key",
+            "schema": "lp-compiled-output-result-1",
+            "universe_rights": 16
+          },
+          {
+            "accepted": true,
+            "checked_rights": 1,
+            "request_id": "48808ee5e3acc11bd3cb253681812f1b76a7477bfc223ef73a519d3d3c0a4f6e",
+            "role": "ciphertext",
+            "schema": "lp-compiled-output-result-1",
+            "universe_rights": 16
+          }
+        ]
+      },
+      "mutant_unchecked": {
+        "pair": {
+          "key": "DPT::DEV || SEC::MED",
+          "ciphertext": "DPT::DEV && SEC::LOW"
+        },
+        "issued": true,
+        "encapsulated": true,
+        "decrypts": true,
+        "attestations": []
+      },
+      "mutant_checked": {
+        "pair": {
+          "key": "DPT::DEV || SEC::MED",
+          "ciphertext": "DPT::DEV && SEC::LOW"
+        },
+        "issued": false,
+        "msk_unchanged": true,
+        "error": "Operation not permitted: output checker rejected or returned a stale result"
+      },
+      "unaffected_control": {
+        "pair": {
+          "key": "SEC::MED",
+          "ciphertext": "SEC::LOW"
+        },
+        "issued": true,
+        "encapsulated": true,
+        "decrypts": true,
+        "attestations": [
+          {
+            "accepted": true,
+            "checked_rights": 3,
+            "request_id": "bed2182ca899171aa007043a0133a9c612c020da9ca60f4483150fdf143f8f8f",
+            "role": "key",
+            "schema": "lp-compiled-output-result-1",
+            "universe_rights": 16
+          },
+          {
+            "accepted": true,
+            "checked_rights": 1,
+            "request_id": "dd3c916b9e5614fb5a613573a4a78f7264ce3755be9399e103cc014361b47d70",
+            "role": "ciphertext",
+            "schema": "lp-compiled-output-result-1",
+            "universe_rights": 16
+          }
+        ]
+      }
+    }
+  ],
+  "scope": "Three existing key-compiler semantic rewrites, each in both uniform encryption modes. Source trees, registry bindings, ciphertext compilation, hook, checker and cryptographic core are unchanged. Without checking, real decryptions violate the source contract; checking refuses before key generation and MSK mutation. Unaffected controls also run in every mutant. Targeted synthetic faults, not deployed vulnerabilities, broad fault coverage, or new performance measurements."
+}

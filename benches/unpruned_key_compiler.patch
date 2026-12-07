@@ -1,0 +1,15 @@
+--- a/src/abe_policy/access_structure.rs
++++ b/src/abe_policy/access_structure.rs
+@@ -413,9 +413,8 @@
+     /// Returns the union of the lower closures of maximal key generators.
+     fn generate_complementary_rights(&self, ap: &AccessPolicy) -> Result<HashSet<Right>, Error> {
+-        // Never prune before validation: a dominating valid branch must not
+-        // conceal unknown names or incomparable occurrences in another branch.
+-        let points = self
+-            .maximal_key_clauses(ap)?
++        // BENCHMARK ONLY: restore the previous expand-then-deduplicate path.
++        let points = ap
++            .to_dnf()
+             .iter()
+             .map(|qas| self.generate_complementary_points(qas))
+             .try_fold(HashSet::new(), |mut acc, ids| {
